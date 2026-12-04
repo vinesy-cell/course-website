@@ -1,7 +1,7 @@
 import { run } from "./lib/process.mjs";
 
 const managedPaths = [
-  "public/workbench",
+  "public/project-workbench",
   "scripts/sync-workbench.mjs",
   "scripts/publish-workbench.mjs",
   "package.json",
@@ -40,4 +40,4 @@ await run("git", ["commit", "-m", message]);
 const branch = (await run("git", ["branch", "--show-current"])).stdout.trim() || "main";
 await run("git", ["push", "-u", "origin", branch]);
 
-console.log("手机只读工作台已同步并推送，部署平台将更新 /workbench/。");
+console.log("手机只读工作台已同步并推送，部署平台将更新 /project-workbench/。");

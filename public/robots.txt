@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /project-workbench/
+Disallow: /workbench/login/
+Disallow: /workbench/intake/
+Disallow: /workbench/scene-matrix/
 
 User-agent: OAI-SearchBot
 Allow: /
