@@ -206,11 +206,17 @@ function renderServices(data) {
           <ul class="service-deliverables">
             ${item.deliverables.map((deliverable) => `<li>${iconCheck}<span>${escapeHtml(deliverable)}</span></li>`).join("")}
           </ul>
+          <p class="service-price">
+            <strong>${escapeHtml(item.price)}</strong>${item.priceUnit ? `<span>${escapeHtml(item.priceUnit)}</span>` : ""}
+          </p>
           <a class="service-link" href="#contact">聊聊这个方向 ${iconArrow}</a>
         </article>
       `,
     )
     .join("");
+
+  const priceNote = document.querySelector("[data-services-price-note]");
+  if (priceNote) priceNote.textContent = data.services.priceNote || "";
 
   document.querySelector("[data-services-addons]").innerHTML = `
     <li class="addon-title">其他合作方式</li>
@@ -338,23 +344,6 @@ function renderInsights(data) {
     )
     .join("");
 
-  const stickerNames = {
-    "2026-08-16_075_复盘型观点_问题送对地方能力才会长出来.png": "问题送对地方，能力才会长出来",
-    "2026-08-19_078_AI落地误区_例外不沉淀就会重复救火.png": "例外不沉淀，就会重复救火",
-    "2026-08-21_080_方法框架_四项记录判断能力有没有留下.png": "四项记录，判断能力有没有留下",
-    "2026-08-25_084_企业AI场景_企业第一次来园区先把第一件事做成.png": "企业第一次来园区，先把第一件事做成",
-  };
-  const stickers = (data.stickers || []).slice(0, 4);
-  document.querySelector("[data-sticker-strip]").innerHTML = stickers
-    .map(
-      (file) => `
-        <figure class="sticker-card">
-          <img src="./assets/stickers/${encodeURIComponent(file)}" alt="${escapeHtml(stickerNames[file] || "李凯思考笔记观点卡片")}" loading="lazy" />
-          <figcaption>${escapeHtml(stickerNames[file] || "观点卡片")}</figcaption>
-        </figure>
-      `,
-    )
-    .join("");
 }
 
 function renderContact(data) {

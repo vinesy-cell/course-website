@@ -1,6 +1,6 @@
 {
   "contentRoot": "",
-  "publicPrices": false,
+  "publicPrices": true,
   "siteName": "李凯思考笔记",
   "siteTitle": "把 AI 放进真实业务现场",
   "adminPort": 4174,

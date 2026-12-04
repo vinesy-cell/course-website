@@ -141,14 +141,18 @@ if ((data.about?.credentials || []).length < 8) {
   process.exit(1);
 }
 
-const stickers = data.stickers || [];
-if (stickers.length > 10 || new Set(stickers).size !== stickers.length) {
-  console.error("首页观点图片必须不超过 10 张且不能重复");
+if (data.meta?.publicPrices !== true) {
+  console.error("当前公开版本应展示服务价格，请把 meta.publicPrices 设为 true");
   process.exit(1);
 }
 
-if (/[¥￥]/.test(serialized) || data.meta?.publicPrices === true) {
-  console.error("当前公开版本不应展示具体价格");
+if ((data.services?.items || []).some((item) => !String(item.price || "").trim())) {
+  console.error("四条服务线都应标注公开价格");
+  process.exit(1);
+}
+
+if (!String(data.services?.priceNote || "").trim()) {
+  console.error("缺少服务价格说明");
   process.exit(1);
 }
 
