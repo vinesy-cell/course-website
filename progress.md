@@ -55,3 +55,10 @@
   - 观点区移除两条无法直接打开原文的占位链接，改为 6 篇均可验证的公众号原文：11-25、11-18、11-11、10-21、10-04、08-28；说明改为“只选能直接打开公众号原文的 6 篇”。
   - 逐条用移动 UA 验证 6 个原文链接的标题与 `create_time`，全部可访问。
   - `npm run build` 与 `npm run check` 通过；本轮提交并推送后，旧域名 `https://lkaiopc.com/` 已显示新版内容。
+
+- 2026-12-05 第七轮：导航顺序与六图授课区
+  - 主导航与首屏 quicknav 统一为“你的卡点 → 我的方法 → 关于我 → 服务与合作 → 课程 → 研究 → 观点”，与页面 04 关于我 → 05 服务与合作的章节顺序一致。
+  - 授课区由 3 图扩为 6 图，每行 6 张：临创联盟、海宁元安里、杭州数字港、浙大城市学院、湖州黑客松、浙江大学博士生会；新增 3 张 1200×800 WebP，桌面卡片约 198px 宽，≤1100px 变 3 列、≤640px 变 2 列。
+  - 文案改为“照片优先选择不突出学员正脸的画面；涉及客户名称、内部资料与未授权人像的照片不对外展示”。
+  - `npm run build` 与 `npm run check` 通过；1440px 与 390px 截图验收通过；已提交 `42601d1` 并推送 `main`，旧域名 `https://lkaiopc.com/` 已显示六图版本。
+  - 域名绑定：尝试用仓库 Actions 的 `GITHUB_TOKEN` 调用 Pages 设置接口，仍返回 `Resource not accessible by integration`（403）；`www.micangai.com` 尚未在 GitHub Pages 后台生效，当前 Custom domain 仍为 `lkaiopc.com`。需要仓库管理员授权后，在 Settings → Pages 改为 `www.micangai.com` 并开启 HTTPS。
