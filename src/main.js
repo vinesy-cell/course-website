@@ -30,7 +30,7 @@ function renderNavigation(data) {
   mobile.innerHTML = `
     <nav aria-label="移动端导航">${links}</nav>
     <div class="mobile-nav-actions">
-      <a class="button button--orange" href="#contact">预约一次诊断 ${iconArrow}</a>
+      <a class="button button--orange" href="#contact">预约认知课 ${iconArrow}</a>
       <a class="mobile-nav-workbench" href="./workbench/">进入个人工作台 ${iconArrow}</a>
     </div>
   `;
@@ -193,7 +193,7 @@ function renderServices(data) {
   document.querySelector("[data-services-grid]").innerHTML = data.services.items
     .map(
       (item) => `
-        <article class="service-card" data-reveal>
+        <article class="service-card${item.featured ? " service-card--featured" : ""}" data-reveal>
           <p class="service-trigger">${escapeHtml(item.trigger || "")}</p>
           <div class="service-top">
             <span class="service-no">${escapeHtml(item.no)}</span>
@@ -209,7 +209,7 @@ function renderServices(data) {
           <p class="service-price">
             <strong>${escapeHtml(item.price)}</strong>${item.priceUnit ? `<span>${escapeHtml(item.priceUnit)}</span>` : ""}
           </p>
-          <a class="service-link" href="#contact">聊聊这个方向 ${iconArrow}</a>
+          <a class="service-link" href="#contact">${escapeHtml(item.ctaLabel || "聊聊这个方向")} ${iconArrow}</a>
         </article>
       `,
     )

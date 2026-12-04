@@ -31,3 +31,12 @@
   - 全站 canonical、OG、JSON-LD、sitemap、robots、README 与发布文档统一改为 `https://www.micangai.com`；`public/CNAME` 改为 `www.micangai.com`。
   - 阿里云 DNS 已为 `www.micangai.com` 添加 `CNAME -> vinesy-cell.github.io`，解析已生效。
   - 当前阻塞：GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`；Actions 的 `GITHUB_TOKEN` 无仓库管理员权限，调用 Pages 设置接口返回 403。需要仓库管理员在 Settings → Pages 将 Custom domain 改为 `www.micangai.com` 并开启 HTTPS，之后新域名才会签证书并生效。
+
+- 2026-12-04 第四轮：认知课价格锚点
+  - 确认“认知课”落在第一张服务线“主题分享与企业内训”，标准交付为 3 小时；价格从 `2 万 / 天起` 改为 `1 万 / 场起`，半天/全天、人数与交付物另计。
+  - 第二张“AI 场景诊断与闭门研讨”保持 `2 万 / 场起`，标签由“推荐”改为“第二步”；第一张标签改为“建议从这里开始”，并加橙色描边与浅色底作为默认入口。
+  - 第三张标签改为“第三步”，价格保持 `5 万起`；第四张保持 `定制报价`，对应“定制”标签。
+  - 服务区导语改为“多数团队先从 1 万的 3 小时认知课开始”；服务 CTA、头部 CTA、移动端 CTA、浮动 CTA 统一改为“预约认知课/预约这堂课”，不再默认引导诊断。
+  - 删除 addons 中与第一张服务线重复的“企业 AI 应用内训定制”；新增 FAQ“认知课和场景诊断怎么选”，并把“不接只要求站台”改成允许单独认知课、但明确不承诺落地的表述。
+  - 联系区文案从“不用先定预算”改为“可以先按公开的起步价判断量级”，表单改为可预约认知课或留下真实问题。
+  - `npm run build` 与 `npm run check` 通过；1440px 桌面与 390px 移动端已截图验收。
