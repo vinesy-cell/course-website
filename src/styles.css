@@ -3938,8 +3938,8 @@ a:hover .arrow,
 
 .teaching-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .teaching-card {
@@ -3962,22 +3962,23 @@ a:hover .arrow,
 .teaching-card figcaption {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px 16px;
+  gap: 3px;
+  padding: 10px 10px 12px;
 }
 
 .teaching-card strong {
   color: var(--blue-900);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .teaching-card span {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
+  font-size: 8.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 
 .teaching-note {
@@ -4003,19 +4004,21 @@ a:hover .arrow,
   letter-spacing: 0.12em;
 }
 
+@media (max-width: 1100px) {
+  .teaching-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .teaching-gallery-head {
     grid-template-columns: 1fr;
     align-items: start;
   }
-
-  .teaching-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
   .teaching-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

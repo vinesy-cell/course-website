@@ -18,12 +18,12 @@
       "href": "#method"
     },
     {
-      "label": "服务与合作",
-      "href": "#services"
-    },
-    {
       "label": "关于我",
       "href": "#about"
+    },
+    {
+      "label": "服务与合作",
+      "href": "#services"
     },
     {
       "label": "课程",
@@ -100,12 +100,12 @@
         "href": "#method"
       },
       {
-        "label": "服务与合作",
-        "href": "#services"
-      },
-      {
         "label": "关于我",
         "href": "#about"
+      },
+      {
+        "label": "服务与合作",
+        "href": "#services"
       },
       {
         "label": "研究框架",
