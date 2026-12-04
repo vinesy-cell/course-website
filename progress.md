@@ -19,7 +19,7 @@
   - 新增 problems / stats / faq / contact.agenda 内容；服务卡增加“如果 · ……”触发句；桌面服务区改为四列，平板两列、手机一列。
   - 章节头统一居中；关于区改为大肖像 + 右侧引用/自述/资历 chips；联系区改为“先聊 30 分钟”叙事 + 四项议程 + 二维码 + 表单。
   - 移除滚动 reveal 作为内容显示前提，避免锚点跳转或脚本异常时卡片不可见；新增 `public/favicon.svg` 并为所有页面补 favicon。
-- 当前状态：`npm run build` 与 `npm run check` 通过；1440px 桌面、390px 移动端已完成截图验收；本轮改动待提交推送。
+- 当前状态：`npm run build` 与 `npm run check` 通过；1440px 桌面、390px 移动端已完成截图验收；本轮改动已提交 `3555206` 并推送 `main`；GitHub Pages 已更新，线上首页与 mobile 首屏已验证。
 - 已同步：VI 规范文档、VI 手册、Logo 设计 Brief 已从 V1 青绿金更新为 V2 浙大蓝 / 阿里橙 / 飞书绿。
 - 已知边界：macOS Chrome headless 最小窗口约 500px，390px 截图会被裁切，移动端验收以 500px 为准；超高整页截图需加 `--virtual-time-budget=6000`。
 - 远程整合：`public/workbench` 旧项目台已迁移到 `public/project-workbench`，新站继续占用 `/workbench/`；旧项目台加 `noindex,nofollow`，并从 sitemap 移除、在 robots 中 disallow。
