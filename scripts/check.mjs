@@ -20,6 +20,7 @@ const required = [
   "dist/robots.txt",
   "dist/sitemap.xml",
   "dist/assets/portrait.jpg",
+  "dist/assets/portrait-about.jpg",
   "dist/assets/微信二维码_李凯_IMG_9523.JPG",
   "dist/assets/公众号二维码_李凯思考笔记_IMG_9524.JPG",
   "dist/assets/logos/zju-official.png",
