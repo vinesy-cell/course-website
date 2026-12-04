@@ -23,3 +23,11 @@
 - 已同步：VI 规范文档、VI 手册、Logo 设计 Brief 已从 V1 青绿金更新为 V2 浙大蓝 / 阿里橙 / 飞书绿。
 - 已知边界：macOS Chrome headless 最小窗口约 500px，390px 截图会被裁切，移动端验收以 500px 为准；超高整页截图需加 `--virtual-time-budget=6000`。
 - 远程整合：`public/workbench` 旧项目台已迁移到 `public/project-workbench`，新站继续占用 `/workbench/`；旧项目台加 `noindex,nofollow`，并从 sitemap 移除、在 robots 中 disallow。
+
+- 2026-12-04 第三轮：服务报价、观点区与域名切换
+  - 首页移除“日更观点”卡片带及其数据、渲染和校验；保留 `#insights` 的 6 篇近期文章与公众号/视频号入口。
+  - 四条服务线新增公开起步价：主题分享与企业内训 `2 万 / 天起`、AI 场景诊断与闭门研讨 `2 万 / 场起`、行动工作坊与小闭环验证 `5 万起`、30–90 天顾问陪跑 `定制报价`；增加价格说明“按人数、场景复杂度与交付物调整，最终以书面方案为准”。
+  - `site.config.json` 与 `content/site-data.json` 的 `publicPrices` 改为 `true`，校验脚本改为检查四条服务线均有价格与价格说明。
+  - 全站 canonical、OG、JSON-LD、sitemap、robots、README 与发布文档统一改为 `https://www.micangai.com`；`public/CNAME` 改为 `www.micangai.com`。
+  - 阿里云 DNS 已为 `www.micangai.com` 添加 `CNAME -> vinesy-cell.github.io`，解析已生效。
+  - 当前阻塞：GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`；Actions 的 `GITHUB_TOKEN` 无仓库管理员权限，调用 Pages 设置接口返回 403。需要仓库管理员在 Settings → Pages 将 Custom domain 改为 `www.micangai.com` 并开启 HTTPS，之后新域名才会签证书并生效。
