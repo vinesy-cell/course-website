@@ -2894,3 +2894,1038 @@ a:hover .arrow,
     transform: none;
   }
 }
+
+/* ============================================================
+   V3 · 个人品牌叙事版式
+   首屏人物 + 问题—方法—数据—关于—服务—内容—FAQ—联系
+   ============================================================ */
+
+/* ─── 首屏：人物成为背景，而不是相框里的配图 ─── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  padding: 0;
+  background:
+    radial-gradient(1100px 680px at 78% 18%, rgba(31, 111, 208, 0.28), transparent 62%),
+    linear-gradient(118deg, #001a3a 0%, #002a56 52%, #00305f 100%);
+}
+
+.hero-grid-bg {
+  z-index: 0;
+  opacity: 0.58;
+}
+
+.hero-photo {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 56%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(-30px 0 60px rgba(0, 12, 30, 0.3));
+}
+
+.hero-shade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #001a3a 0%, rgba(0, 26, 58, 0.96) 34%, rgba(0, 26, 58, 0.62) 54%, rgba(0, 26, 58, 0) 76%),
+    linear-gradient(0deg, #001a3a 0%, rgba(0, 26, 58, 0.5) 12%, transparent 32%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: min(var(--max), calc(100% - 64px));
+  padding: 92px 0 54px;
+}
+
+.hero-copy {
+  max-width: 650px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5.6vw, 76px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.hero-positioning {
+  max-width: 620px;
+  margin: 26px 0 0;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.9vw, 36px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 590px;
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-description {
+  max-width: 570px;
+  margin: 12px 0 0;
+  color: var(--blue-200);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--blue-100);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.hero-badges li::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+.hero-quicknav {
+  position: relative;
+  z-index: 3;
+  width: min(var(--max), calc(100% - 64px));
+  padding: 0 0 26px;
+}
+
+.hero-quicknav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-quicknav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  line-height: 1.2;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.hero-quicknav a span {
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.hero-quicknav a:first-child {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--white);
+}
+
+.hero-quicknav a:first-child span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-quicknav a:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--white);
+}
+
+/* ─── 章节头：统一居中，先讲一件事 ─── */
+.section-head--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto 56px;
+  padding-top: 0;
+  border-top: 0;
+  text-align: center;
+}
+
+.section-head--center .section-head-left {
+  width: 100%;
+}
+
+.section-head--center .section-index {
+  margin: 0 8px 12px 0;
+}
+
+.section-head--center .section-label {
+  margin: 0 0 12px;
+}
+
+.section-head--center .section-title {
+  max-width: 920px;
+  margin: 0 auto;
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+
+.section-head--center .section-intro {
+  max-width: 700px;
+  margin: 18px auto 0;
+}
+
+/* ─── 01 问题 ─── */
+.section--problems {
+  background: var(--white);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.problem-card {
+  position: relative;
+  grid-column: span 2;
+  overflow: hidden;
+  padding: 30px 26px 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.problem-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.problem-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.problem-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.problem-no {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: rgba(0, 63, 136, 0.08);
+  font-family: var(--font-display);
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.problem-card h3 {
+  position: relative;
+  max-width: 92%;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.problem-card p {
+  position: relative;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.problem-conclusion {
+  max-width: 780px;
+  margin: 38px auto 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.problem-conclusion strong {
+  color: var(--orange);
+}
+
+/* ─── 03 数据 ─── */
+.section--stats {
+  background: var(--blue-50);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.stats-grid .stat {
+  padding: 34px 24px 38px;
+  border-left: 1px solid var(--line);
+}
+
+.stats-grid .stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.stats-grid .stat-value strong {
+  color: var(--blue-900);
+  font-size: clamp(42px, 4.8vw, 62px);
+}
+
+.stats-grid .stat-value span {
+  color: var(--orange);
+}
+
+.stats-grid .stat-label {
+  max-width: 220px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stats-grid .stat-index {
+  color: var(--blue-300);
+}
+
+/* ─── 信任条：像客户文字云，而不是 logo 墙 ─── */
+.trust-strip {
+  padding: 34px 0 38px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.trust-inner {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.trust-logos {
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+.trust-note {
+  flex: 0 0 auto;
+  max-width: 640px;
+  text-align: center;
+}
+
+/* ─── 04 关于：大肖像 + 右侧叙事 ─── */
+.section--about {
+  background: var(--paper);
+}
+
+.about-layout {
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.about-side {
+  position: static;
+}
+
+.about-portrait {
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-portrait::before {
+  left: -10px;
+  width: 4px;
+  background: var(--orange);
+}
+
+.about-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.about-portrait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 6px 6px;
+}
+
+.about-portrait-meta span {
+  padding: 0;
+  color: var(--blue-800);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.about-portrait-meta strong {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about-main {
+  padding-top: 4px;
+}
+
+.about-quote {
+  margin-top: 0;
+  font-size: clamp(20px, 2.2vw, 27px);
+}
+
+.about-copy {
+  max-width: none;
+  margin-top: 24px;
+}
+
+.about-credentials--chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0 26px;
+  padding: 0;
+  border-top: 0;
+}
+
+.about-credentials--chips li {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ─── 05 服务：先用“如果”让读者对号入座 ─── */
+.section--services {
+  background: var(--white);
+}
+
+.service-trigger {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--orange-600);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+/* ─── 06 工作范围 ─── */
+.section--work {
+  background: var(--paper);
+}
+
+/* ─── 07 课程 / 08 研究 / 09 观点 ─── */
+.section--courses {
+  background: var(--white);
+}
+
+.section--research {
+  background: var(--blue-50);
+}
+
+.section--insights {
+  background: var(--paper);
+}
+
+/* ─── 10 FAQ ─── */
+.section--faq {
+  background: var(--white);
+}
+
+.faq-list {
+  max-width: 880px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  flex: 0 0 auto;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  content: "+";
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  max-width: 720px;
+  padding: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ─── 11 联系：先聊 30 分钟，再决定要不要做 ─── */
+.section--contact {
+  padding-top: 96px;
+}
+
+.section--contact .section-head--center {
+  margin-bottom: 50px;
+}
+
+.contact-layout {
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.8fr);
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.contact-text {
+  max-width: 620px;
+  margin: 0;
+}
+
+.contact-agenda-title {
+  margin: 32px 0 0;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.contact-agenda {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-light);
+  list-style: none;
+}
+
+.contact-agenda li {
+  display: flex;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.contact-agenda li > span {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.contact-agenda p {
+  margin: 0;
+  color: var(--blue-100);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.contact-methods {
+  margin-top: 28px;
+}
+
+.contact-main .contact-qr {
+  margin-top: 26px;
+}
+
+/* ─── 移动端 ─── */
+@media (max-width: 980px) {
+  .hero {
+    min-height: 780px;
+    padding: 0;
+  }
+
+  .hero-inner {
+    align-items: flex-end;
+    padding: 45vh 0 28px;
+  }
+
+  .hero-photo {
+    right: -8%;
+    width: 92%;
+    height: 56%;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(0, 26, 58, 0) 0%, rgba(0, 26, 58, 0.1) 30%, rgba(0, 26, 58, 0.9) 58%, #001a3a 78%),
+      linear-gradient(0deg, #001a3a 0%, transparent 34%);
+  }
+
+  .hero-copy {
+    max-width: 640px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 7vw, 58px);
+  }
+
+  .hero-positioning {
+    font-size: clamp(21px, 3.6vw, 28px);
+  }
+
+  .hero-quicknav nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .hero-quicknav nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-quicknav a {
+    flex: 0 0 auto;
+  }
+
+  .problem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .problem-card,
+  .problem-card:nth-child(4),
+  .problem-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid .stat {
+    padding: 26px 20px 30px;
+  }
+
+  .stats-grid .stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stats-grid .stat:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-side {
+    display: block;
+  }
+
+  .about-portrait {
+    max-width: 380px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-agenda {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-inner {
+    padding: 42vh 0 22px;
+  }
+
+  .hero-photo {
+    right: -12%;
+    width: 104%;
+    height: 54%;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 11vw, 50px);
+  }
+
+  .hero-positioning {
+    margin-top: 18px;
+    font-size: 20px;
+  }
+
+  .hero-lead {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .hero-description {
+    font-size: 12.5px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .hero-badges li {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .hero-quicknav {
+    padding-bottom: 18px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .section-head--center {
+    margin-bottom: 38px;
+  }
+
+  .section-head--center .section-title {
+    font-size: clamp(27px, 8vw, 36px);
+  }
+
+  .section-head--center .section-intro {
+    margin-top: 14px;
+  }
+
+  .problem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-card {
+    padding: 24px 20px 26px;
+  }
+
+  .problem-no {
+    font-size: 58px;
+  }
+
+  .problem-conclusion {
+    margin-top: 28px;
+    font-size: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid .stat {
+    padding: 22px 14px 24px;
+  }
+
+  .stats-grid .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stats-grid .stat-value strong {
+    font-size: 40px;
+  }
+
+  .stats-grid .stat-label {
+    font-size: 11px;
+  }
+
+  .about-portrait {
+    max-width: 100%;
+  }
+
+  .about-credentials--chips li {
+    font-size: 10px;
+  }
+
+  .faq-item summary {
+    padding: 18px 0;
+    font-size: 14px;
+  }
+
+  .contact-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-method:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .contact-form {
+    padding: 24px 20px;
+  }
+}
+
+/* ─── 修正：关于页肖像按 4:5 自适应，不继承 HTML height ─── */
+.about-portrait img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+/* ─── 移动端首屏：肖像在上，文字在下 ─── */
+@media (max-width: 980px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-photo {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: clamp(320px, 52vh, 470px);
+  }
+
+  .hero-photo img {
+    object-position: center bottom;
+  }
+
+  .hero-photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 26, 58, 0) 52%, #001a3a 100%);
+    content: "";
+  }
+
+  .hero-shade {
+    display: none;
+  }
+
+  .hero-inner {
+    flex: 0 0 auto;
+    align-items: flex-start;
+    padding: 26px 0 28px;
+  }
+
+  .hero-quicknav {
+    padding-bottom: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-photo {
+    height: clamp(300px, 48vh, 410px);
+  }
+
+  .hero-inner {
+    padding: 24px 0 22px;
+  }
+}
+
+/* ─── 细节修正：问题序号、章节标题换行、信任条、移动端 ─── */
+.problem-no {
+  top: auto;
+  right: 14px;
+  bottom: -6px;
+  font-size: 72px;
+  color: rgba(0, 63, 136, 0.06);
+}
+
+.trust-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.trust-logos {
+  gap: 16px 26px;
+}
+
+.trust-logos span:last-child {
+  font-size: 12px;
+}
+
+.trust-note {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .section-head--center .section-title {
+    text-wrap: normal;
+  }
+
+  .hero-description {
+    display: none;
+  }
+
+  .hero-quicknav nav {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .problem-no {
+    right: 12px;
+    bottom: -8px;
+    font-size: 64px;
+  }
+}
+
+/* 没有 JS 触发时，内容也必须可见 */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 桌面端四条服务线并排，贴近参考站的“四列服务卡”节奏 */
+@media (min-width: 1101px) {
+  .services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .service-card {
+    padding: 26px 22px;
+  }
+
+  .service-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .service-format {
+    flex: 0 0 100%;
+    margin: 2px 0 0;
+    text-align: left;
+  }
+
+  .service-card h3 {
+    font-size: 21px;
+  }
+
+  .service-audience {
+    font-size: 10px;
+  }
+
+  .service-desc {
+    font-size: 12px;
+  }
+
+  .service-deliverables li {
+    font-size: 11.5px;
+  }
+
+  .service-trigger {
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}

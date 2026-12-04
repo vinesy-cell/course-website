@@ -57,7 +57,8 @@
         ]
       }
     </script>
-    <link rel="preload" href="./assets/portrait.jpg" as="image" />
+    <link rel="preload" href="./assets/hero-portrait.webp" as="image" type="image/webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./main.js" type="module"></script>
   </head>
@@ -91,66 +92,47 @@
       <!-- ===== 首屏 ===== -->
       <section class="hero" id="top">
         <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-photo" aria-hidden="true">
+          <img src="./assets/hero-portrait.webp" alt="" width="1200" height="1500" fetchpriority="high" />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
         <div class="container hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow" data-hero-eyebrow>MICANG AI · 李凯思考笔记</p>
+            <p class="eyebrow" data-hero-eyebrow>李凯 · 个人主页 / MICANG AI</p>
             <h1 class="hero-title" data-hero-title></h1>
+            <p class="hero-positioning" data-hero-positioning></p>
             <p class="hero-lead" data-hero-lead></p>
             <p class="hero-description" data-hero-description></p>
             <div class="hero-actions" data-hero-actions></div>
             <ul class="hero-badges" data-hero-badges></ul>
           </div>
-
-          <div class="hero-visual">
-            <div class="portrait-frame" data-hero-portrait>
-              <div class="portrait-mat">
-                <img src="./assets/portrait.jpg" alt="李凯，AI 企业应用实践专家" width="1080" height="1350" />
-              </div>
-              <div class="portrait-caption" data-hero-caption></div>
-              <span class="portrait-index" aria-hidden="true">LK / 01</span>
-            </div>
-            <div class="hero-note" aria-hidden="true">
-              <span class="hero-note-dot"></span>
-              <span>杭州 · 可远程 / 可到现场</span>
-            </div>
-          </div>
         </div>
-
-        <div class="container hero-stats-wrap">
-          <div class="hero-stats" data-hero-stats></div>
+        <div class="container hero-quicknav">
+          <nav data-hero-quicknav aria-label="页面快速导航"></nav>
         </div>
       </section>
 
-      <!-- ===== 信任条 ===== -->
-      <section class="trust-strip" aria-label="机构与认证">
-        <div class="container trust-inner">
-          <p class="trust-label" data-trust-label></p>
-          <ul class="trust-logos" data-trust-logos></ul>
-          <p class="trust-note" data-trust-note></p>
-        </div>
-      </section>
-
-      <!-- ===== 现在做的事 ===== -->
-      <section class="section section--work" id="work">
+      <!-- ===== 01 问题 ===== -->
+      <section class="section section--problems" id="problems">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--center">
             <div class="section-head-left">
-              <p class="section-index" data-work-index></p>
-              <p class="section-label" data-work-label></p>
-              <h2 class="section-title" data-work-title></h2>
+              <p class="section-index" data-problems-index></p>
+              <p class="section-label" data-problems-label></p>
+              <h2 class="section-title" data-problems-title></h2>
             </div>
-            <p class="section-intro" data-work-intro></p>
+            <p class="section-intro" data-problems-intro></p>
           </div>
-          <div class="work-grid" data-work-grid></div>
+          <div class="problem-grid" data-problems-grid></div>
+          <p class="problem-conclusion" data-problems-conclusion></p>
         </div>
       </section>
 
-      <!-- ===== 工作方法 ===== -->
+      <!-- ===== 02 方法 ===== -->
       <section class="section section--method" id="method">
         <div class="method-grid-bg" aria-hidden="true"></div>
         <div class="container">
-          <div class="section-head section-head--light">
+          <div class="section-head section-head--center section-head--light">
             <div class="section-head-left">
               <p class="section-index" data-method-index></p>
               <p class="section-label" data-method-label></p>
@@ -163,10 +145,65 @@
         </div>
       </section>
 
-      <!-- ===== 服务与合作 ===== -->
+      <!-- ===== 03 数据 ===== -->
+      <section class="section section--stats" id="stats">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="section-head-left">
+              <p class="section-index" data-stats-index></p>
+              <p class="section-label" data-stats-label></p>
+              <h2 class="section-title" data-stats-title></h2>
+            </div>
+            <p class="section-intro" data-stats-intro></p>
+          </div>
+          <div class="stats-grid" data-stats-grid></div>
+        </div>
+      </section>
+
+      <!-- ===== 信任条 ===== -->
+      <section class="trust-strip" aria-label="机构与认证">
+        <div class="container trust-inner">
+          <p class="trust-label" data-trust-label></p>
+          <ul class="trust-logos" data-trust-logos></ul>
+          <p class="trust-note" data-trust-note></p>
+        </div>
+      </section>
+
+      <!-- ===== 04 关于 ===== -->
+      <section class="section section--about" id="about">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="section-head-left">
+              <p class="section-index" data-about-index></p>
+              <p class="section-label" data-about-label></p>
+              <h2 class="section-title" data-about-title></h2>
+            </div>
+          </div>
+
+          <div class="about-layout">
+            <div class="about-side">
+              <div class="about-portrait">
+                <img src="./assets/portrait-about.jpg" alt="李凯，AI 企业应用实践专家" width="1080" height="1350" decoding="async" />
+                <div class="about-portrait-meta">
+                  <span>李凯 Max LI</span>
+                  <strong data-about-role></strong>
+                </div>
+              </div>
+            </div>
+            <div class="about-main">
+              <blockquote class="about-quote" data-about-quote></blockquote>
+              <div class="about-copy" data-about-copy></div>
+              <ul class="about-credentials about-credentials--chips" data-about-credentials></ul>
+              <a class="text-link" href="./about/">阅读完整介绍 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 05 服务 ===== -->
       <section class="section section--services" id="services">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--center">
             <div class="section-head-left">
               <p class="section-index" data-services-index></p>
               <p class="section-label" data-services-label></p>
@@ -182,10 +219,25 @@
         </div>
       </section>
 
-      <!-- ===== 课程地图 ===== -->
+      <!-- ===== 06 工作范围 ===== -->
+      <section class="section section--work" id="work">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="section-head-left">
+              <p class="section-index" data-work-index></p>
+              <p class="section-label" data-work-label></p>
+              <h2 class="section-title" data-work-title></h2>
+            </div>
+            <p class="section-intro" data-work-intro></p>
+          </div>
+          <div class="work-grid" data-work-grid></div>
+        </div>
+      </section>
+
+      <!-- ===== 07 课程 ===== -->
       <section class="section section--courses" id="courses">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--center">
             <div class="section-head-left">
               <p class="section-index" data-courses-index></p>
               <p class="section-label" data-courses-label></p>
@@ -201,10 +253,10 @@
         </div>
       </section>
 
-      <!-- ===== 研究框架 ===== -->
+      <!-- ===== 08 研究 ===== -->
       <section class="section section--research" id="research">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--center">
             <div class="section-head-left">
               <p class="section-index" data-research-index></p>
               <p class="section-label" data-research-label></p>
@@ -218,32 +270,10 @@
         </div>
       </section>
 
-      <!-- ===== 关于 ===== -->
-      <section class="section section--about" id="about">
-        <div class="container about-layout">
-          <div class="about-side">
-            <div class="about-portrait">
-              <img src="./assets/portrait-about.jpg" alt="李凯，AI 企业应用实践专家" width="1080" height="1350" loading="lazy" />
-              <span>李凯 Max LI</span>
-            </div>
-            <ul class="about-credentials" data-about-credentials></ul>
-          </div>
-          <div class="about-main">
-            <p class="section-index" data-about-index></p>
-            <p class="section-label" data-about-label></p>
-            <h2 class="section-title" data-about-title></h2>
-            <blockquote class="about-quote" data-about-quote></blockquote>
-            <div class="about-copy" data-about-copy></div>
-            <div class="about-timeline" data-about-timeline></div>
-            <a class="text-link" href="./about/">阅读完整介绍 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== 观点 ===== -->
+      <!-- ===== 09 观点 ===== -->
       <section class="section section--insights" id="insights">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--center">
             <div class="section-head-left">
               <p class="section-index" data-insights-index></p>
               <p class="section-label" data-insights-label></p>
@@ -263,36 +293,60 @@
         </div>
       </section>
 
-      <!-- ===== 联系 ===== -->
+      <!-- ===== 10 常见问题 ===== -->
+      <section class="section section--faq" id="faq">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="section-head-left">
+              <p class="section-index" data-faq-index></p>
+              <p class="section-label" data-faq-label></p>
+              <h2 class="section-title" data-faq-title></h2>
+            </div>
+            <p class="section-intro" data-faq-intro></p>
+          </div>
+          <div class="faq-list" data-faq-list></div>
+        </div>
+      </section>
+
+      <!-- ===== 11 联系 ===== -->
       <section class="section section--contact" id="contact">
         <div class="contact-grid-bg" aria-hidden="true"></div>
-        <div class="container contact-layout">
-          <div class="contact-main">
-            <p class="section-index" data-contact-index></p>
-            <p class="section-label" data-contact-label></p>
-            <h2 class="section-title" data-contact-title></h2>
-            <p class="contact-text" data-contact-text></p>
-
-            <div class="contact-methods" data-contact-methods></div>
-
-            <div class="contact-qr" data-contact-qr></div>
+        <div class="container">
+          <div class="section-head section-head--center section-head--light">
+            <div class="section-head-left">
+              <p class="section-index" data-contact-index></p>
+              <p class="section-label" data-contact-label></p>
+              <h2 class="section-title" data-contact-title></h2>
+            </div>
           </div>
 
-          <div class="contact-form-wrap">
-            <form class="contact-form" data-contact-form novalidate>
-              <p class="form-kicker">PROJECT INTAKE · 01</p>
-              <h3>留下一个真实问题</h3>
-              <p class="form-sub">留下基本信息和你正在面对的问题，我会先做一次初步判断。</p>
-              <div class="form-grid">
-                <label>姓名<input name="name" autocomplete="name" required placeholder="怎么称呼你" /></label>
-                <label>联系方式<input name="contact" autocomplete="tel" required placeholder="手机或邮箱" /></label>
-                <label class="form-wide">公司 / 机构<input name="company" autocomplete="organization" placeholder="你的公司或团队" /></label>
-                <label class="form-wide">想解决的问题<textarea name="problem" rows="4" required placeholder="用几句话描述正在发生的事，最好带上一个具体场景"></textarea></label>
-              </div>
-              <button class="button button--orange form-submit" type="submit">保存并复制邮箱 <span aria-hidden="true">→</span></button>
-              <p class="form-status" data-form-status role="status"></p>
-              <p class="form-note" data-form-note></p>
-            </form>
+          <div class="contact-layout">
+            <div class="contact-main">
+              <p class="contact-text" data-contact-text></p>
+
+              <p class="contact-agenda-title">这 30 分钟会聊什么</p>
+              <ul class="contact-agenda" data-contact-agenda></ul>
+
+              <div class="contact-methods" data-contact-methods></div>
+              <div class="contact-qr" data-contact-qr></div>
+            </div>
+
+            <div class="contact-form-wrap">
+              <form class="contact-form" data-contact-form novalidate>
+                <p class="form-kicker">PROJECT INTAKE · 01</p>
+                <h3>留下一个真实问题</h3>
+                <p class="form-sub">留下基本信息和你正在面对的问题，我会先做一次初步判断。</p>
+                <div class="form-grid">
+                  <label>姓名<input name="name" autocomplete="name" required placeholder="怎么称呼你" /></label>
+                  <label>联系方式<input name="contact" autocomplete="tel" required placeholder="手机或邮箱" /></label>
+                  <label class="form-wide">公司 / 机构<input name="company" autocomplete="organization" placeholder="你的公司或团队" /></label>
+                  <label class="form-wide">想解决的问题<textarea name="problem" rows="4" required placeholder="用几句话描述正在发生的事，最好带上一个具体场景"></textarea></label>
+                </div>
+                <button class="button button--orange form-submit" type="submit">保存并复制邮箱 <span aria-hidden="true">→</span></button>
+                <p class="form-status" data-form-status role="status"></p>
+                <p class="form-note" data-form-note></p>
+              </form>
+            </div>
           </div>
         </div>
       </section>

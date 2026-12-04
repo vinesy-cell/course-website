@@ -13,7 +13,13 @@
   - 新头像 `public/assets/portrait.jpg`（从旧主视觉裁切，768×960）。
   - 工作台改为 6 个模块，更新全宽深蓝 hero 与一深一白卡片结构。
   - 新增 1200×630 社交分享封面；修复移动端研究表格换行、宽表滑动提示与工作台模块导航换行。
-- 当前状态：`npm run build` 与 `npm run check` 通过；桌面与 500px 移动端已完成截图验收；2026-12-04 已推送 `main`，GitHub Actions 构建并部署到 `https://lkaiopc.com/`。线上首页、关于页、两篇研究页、`/workbench/`、`/project-workbench/`、`robots.txt`、`sitemap.xml`、`og-cover.jpg` 均已验证 200。
+- 2026-12-04 第二轮版式改版（参考 chenlingjun.com 的叙事层次）：
+  - 首页改为 11 个章节：全幅人物首屏 → 你的卡点 → 工作方法 → 数据 → 机构信任 → 关于 → 四条服务线 → 六条工作线 → 课程地图 → 研究框架 → 近期观点 → FAQ → 联系。
+  - 首屏从“右侧相框肖像”改为“人物全幅背景 + 第一人称问候 + 定位句 + 双 CTA + 信任 chips + 锚点胶囊”；新增透明人物 `public/assets/hero-portrait.webp`（1200×1500，约 171KB）。
+  - 新增 problems / stats / faq / contact.agenda 内容；服务卡增加“如果 · ……”触发句；桌面服务区改为四列，平板两列、手机一列。
+  - 章节头统一居中；关于区改为大肖像 + 右侧引用/自述/资历 chips；联系区改为“先聊 30 分钟”叙事 + 四项议程 + 二维码 + 表单。
+  - 移除滚动 reveal 作为内容显示前提，避免锚点跳转或脚本异常时卡片不可见；新增 `public/favicon.svg` 并为所有页面补 favicon。
+- 当前状态：`npm run build` 与 `npm run check` 通过；1440px 桌面、390px 移动端已完成截图验收；本轮改动待提交推送。
 - 已同步：VI 规范文档、VI 手册、Logo 设计 Brief 已从 V1 青绿金更新为 V2 浙大蓝 / 阿里橙 / 飞书绿。
 - 已知边界：macOS Chrome headless 最小窗口约 500px，390px 截图会被裁切，移动端验收以 500px 为准；超高整页截图需加 `--virtual-time-budget=6000`。
 - 远程整合：`public/workbench` 旧项目台已迁移到 `public/project-workbench`，新站继续占用 `/workbench/`；旧项目台加 `noindex,nofollow`，并从 sitemap 移除、在 robots 中 disallow。

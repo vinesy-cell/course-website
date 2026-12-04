@@ -20,6 +20,7 @@ const required = [
   "dist/robots.txt",
   "dist/sitemap.xml",
   "dist/assets/portrait.jpg",
+  "dist/assets/hero-portrait.webp",
   "dist/assets/portrait-about.jpg",
   "dist/assets/微信二维码_李凯_IMG_9523.JPG",
   "dist/assets/公众号二维码_李凯思考笔记_IMG_9524.JPG",
@@ -105,6 +106,21 @@ if ((data.services?.items || []).length !== 4) {
   process.exit(1);
 }
 
+if ((data.problems?.items || []).length !== 5) {
+  console.error("问题区应有 5 个典型卡点");
+  process.exit(1);
+}
+
+if ((data.stats?.items || []).length !== 4) {
+  console.error("数据区应有 4 项数字");
+  process.exit(1);
+}
+
+if ((data.faq?.items || []).length < 5) {
+  console.error("FAQ 至少应有 5 个问题");
+  process.exit(1);
+}
+
 if ((data.work?.items || []).length !== 6) {
   console.error("现在做的事应有 6 个方向");
   process.exit(1);
@@ -142,7 +158,7 @@ if (!data.meta?.company?.includes("杭州下河迷仓文化创意有限公司"))
 }
 
 const mainHtml = fs.readFileSync(path.join(projectRoot, "dist", "index.html"), "utf8");
-for (const anchor of ["work", "method", "services", "courses", "research", "insights", "contact"]) {
+for (const anchor of ["problems", "method", "stats", "about", "services", "work", "courses", "research", "insights", "faq", "contact"]) {
   if (!mainHtml.includes(`id="${anchor}"`)) {
     console.error(`首页缺少章节锚点：#${anchor}`);
     process.exit(1);

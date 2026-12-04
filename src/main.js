@@ -41,13 +41,15 @@ function renderHero(data) {
   document.querySelector("[data-hero-eyebrow]").textContent = hero.eyebrow;
 
   const title = hero.titleLines
-    .map((line) =>
-      escapeHtml(line)
-        .replace("真实业务", '<span class="hl-orange">真实业务</span>')
-        .replace("可执行的系统", '<span class="hl-underline">可执行的系统</span>'),
+    .map((line, index) =>
+      index === 1 ? `<span class="hl-orange">${escapeHtml(line)}</span>` : escapeHtml(line),
     )
     .join("<br />");
   document.querySelector("[data-hero-title]").innerHTML = title;
+  const positioning = (hero.positioningLines || [hero.positioning || hero.title])
+    .map((line) => escapeHtml(line))
+    .join("<br />");
+  document.querySelector("[data-hero-positioning]").innerHTML = positioning;
   document.querySelector("[data-hero-lead]").textContent = hero.lead;
   document.querySelector("[data-hero-description]").textContent = hero.description;
 
@@ -57,27 +59,21 @@ function renderHero(data) {
   `;
 
   document.querySelector("[data-hero-badges]").innerHTML = hero.badges
-    .map((badge) => `<li>${iconCheck}<span>${escapeHtml(badge)}</span></li>`)
+    .map((badge) => `<li>${escapeHtml(badge)}</li>`)
     .join("");
 
-  const caption = hero.portraitCaption;
-  document.querySelector("[data-hero-caption]").innerHTML = `
-    <strong>${escapeHtml(caption.name)}</strong>
-    <span>${escapeHtml(caption.role)}</span>
-    <small>${escapeHtml(caption.company)}</small>
-  `;
-
-  document.querySelector("[data-hero-stats]").innerHTML = hero.stats
-    .map(
-      (stat, index) => `
-        <div class="stat">
-          <p class="stat-value"><strong>${escapeHtml(stat.value)}</strong><span>${escapeHtml(stat.unit)}</span></p>
-          <p class="stat-label">${escapeHtml(stat.label)}</p>
-          <span class="stat-index" aria-hidden="true">0${index + 1}</span>
-        </div>
-      `,
-    )
-    .join("");
+  const quicknav = document.querySelector("[data-hero-quicknav]");
+  if (quicknav) {
+    quicknav.innerHTML = (hero.quicknav || [])
+      .map(
+        (item, index) => `
+          <a href="${escapeHtml(item.href)}">
+            <span aria-hidden="true">0${index + 1}</span>${escapeHtml(item.label)}
+          </a>
+        `,
+      )
+      .join("");
+  }
 }
 
 function renderTrust(data) {
@@ -93,6 +89,53 @@ function renderTrust(data) {
     )
     .join("");
   document.querySelector("[data-trust-note]").textContent = data.trust.note;
+}
+
+function renderProblems(data) {
+  const problems = data.problems;
+  renderSectionHead("problems", problems);
+  document.querySelector("[data-problems-grid]").innerHTML = problems.items
+    .map(
+      (item) => `
+        <article class="problem-card" data-reveal>
+          <span class="problem-no" aria-hidden="true">${escapeHtml(item.no)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description)}</p>
+        </article>
+      `,
+    )
+    .join("");
+  const conclusion = document.querySelector("[data-problems-conclusion]");
+  conclusion.innerHTML = escapeHtml(problems.conclusion).replace("工具层", "<strong>工具层</strong>");
+}
+
+function renderStats(data) {
+  renderSectionHead("stats", data.stats);
+  document.querySelector("[data-stats-grid]").innerHTML = data.stats.items
+    .map(
+      (stat, index) => `
+        <div class="stat" data-reveal>
+          <p class="stat-value"><strong>${escapeHtml(stat.value)}</strong><span>${escapeHtml(stat.unit)}</span></p>
+          <p class="stat-label">${escapeHtml(stat.label)}</p>
+          <span class="stat-index" aria-hidden="true">0${index + 1}</span>
+        </div>
+      `,
+    )
+    .join("");
+}
+
+function renderFaq(data) {
+  renderSectionHead("faq", data.faq);
+  document.querySelector("[data-faq-list]").innerHTML = data.faq.items
+    .map(
+      (item, index) => `
+        <details class="faq-item" ${index === 0 ? "open" : ""} data-reveal>
+          <summary>${escapeHtml(item.q)}</summary>
+          <div class="faq-answer">${escapeHtml(item.a)}</div>
+        </details>
+      `,
+    )
+    .join("");
 }
 
 function renderSectionHead(prefix, section) {
@@ -151,6 +194,7 @@ function renderServices(data) {
     .map(
       (item) => `
         <article class="service-card" data-reveal>
+          <p class="service-trigger">${escapeHtml(item.trigger || "")}</p>
           <div class="service-top">
             <span class="service-no">${escapeHtml(item.no)}</span>
             <span class="chip tone-orange">${escapeHtml(item.level)}</span>
@@ -257,20 +301,10 @@ function renderAbout(data) {
   document.querySelector("[data-about-copy]").innerHTML = data.about.paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
     .join("");
+  document.querySelector("[data-about-role]").textContent = data.about.role || "";
   document.querySelector("[data-about-credentials]").innerHTML = data.about.credentials
     .slice(0, 8)
     .map((item) => `<li>${escapeHtml(item)}</li>`)
-    .join("");
-  document.querySelector("[data-about-timeline]").innerHTML = data.about.timeline
-    .map(
-      (item) => `
-        <div class="about-phase">
-          <span>${escapeHtml(item.no)}</span>
-          <strong>${escapeHtml(item.title)}</strong>
-          <p>${escapeHtml(item.description)}</p>
-        </div>
-      `,
-    )
     .join("");
 }
 
@@ -305,13 +339,10 @@ function renderInsights(data) {
     .join("");
 
   const stickerNames = {
-    "01_AI进招商先看企业任务.jpg": "先看企业任务，再谈 AI 工具",
-    "02_KPI不改AI只是新摆设.jpg": "KPI 不改，AI 只是新摆设",
-    "03_先拆高频流程再做AI闭环.jpg": "先拆高频流程，再做 AI 闭环",
-    "04_小需求正在变成新入口.jpg": "小需求正在变成新入口",
-    "05_人少不等于价值小.jpg": "人少不等于价值小",
-    "06_真正稀缺的不是执行力而是组织力.jpg": "真正稀缺的不是执行力，而是组织力",
-    "07_每天看一上午的报表AI用十分钟.jpg": "每天看一上午的报表，AI 用十分钟",
+    "2026-08-16_075_复盘型观点_问题送对地方能力才会长出来.png": "问题送对地方，能力才会长出来",
+    "2026-08-19_078_AI落地误区_例外不沉淀就会重复救火.png": "例外不沉淀，就会重复救火",
+    "2026-08-21_080_方法框架_四项记录判断能力有没有留下.png": "四项记录，判断能力有没有留下",
+    "2026-08-25_084_企业AI场景_企业第一次来园区先把第一件事做成.png": "企业第一次来园区，先把第一件事做成",
   };
   const stickers = (data.stickers || []).slice(0, 4);
   document.querySelector("[data-sticker-strip]").innerHTML = stickers
@@ -332,6 +363,17 @@ function renderContact(data) {
   document.querySelector("[data-contact-label]").textContent = contact.label;
   document.querySelector("[data-contact-title]").textContent = contact.title;
   document.querySelector("[data-contact-text]").textContent = contact.text;
+
+  document.querySelector("[data-contact-agenda]").innerHTML = (contact.agenda || [])
+    .map(
+      (item, index) => `
+        <li>
+          <span aria-hidden="true">0${index + 1}</span>
+          <p>${escapeHtml(item)}</p>
+        </li>
+      `,
+    )
+    .join("");
 
   document.querySelector("[data-contact-methods]").innerHTML = `
     <a class="contact-method" href="tel:${escapeHtml(contact.phone)}">
@@ -437,26 +479,7 @@ function setupInteractions() {
     sections.forEach((item) => sectionObserver.observe(item.target));
   }
 
-  // 滚动出现
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((element, index) => {
-      element.classList.add("reveal");
-      element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 45}ms`);
-      revealObserver.observe(element);
-    });
-  }
-
+  // 内容默认可见：滚动动画只作为增强，不作为显示前提
   // 咨询表单：本地保存 + 复制邮箱
   const form = document.querySelector("[data-contact-form]");
   if (form) {
@@ -503,14 +526,17 @@ async function main() {
   document.title = `${data.meta.siteName}｜${data.meta.title}`;
   renderNavigation(data);
   renderHero(data);
-  renderTrust(data);
-  renderWork(data);
+  renderProblems(data);
   renderMethod(data);
+  renderStats(data);
+  renderTrust(data);
+  renderAbout(data);
   renderServices(data);
+  renderWork(data);
   renderCourses(data);
   renderResearch(data);
-  renderAbout(data);
   renderInsights(data);
+  renderFaq(data);
   renderContact(data);
   renderFooter(data);
   setupInteractions();
