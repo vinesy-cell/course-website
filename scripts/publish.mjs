@@ -37,7 +37,7 @@ if (!(await hasRemote())) {
 await run("git", ["add", "."]);
 
 if (await hasChanges()) {
-  const message = `content: sync course website ${new Date()
+  const message = `site: update personal brand site ${new Date()
     .toISOString()
     .slice(0, 16)}`;
   await run("git", ["commit", "-m", message]);

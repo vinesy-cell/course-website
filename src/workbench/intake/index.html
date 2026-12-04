@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#002A56" />
+    <meta name="description" content="李凯思考笔记案例录入工作台，支持本地保存与导出。" />
+    <title>案例录入工作台｜李凯思考笔记</title>
+    <link rel="stylesheet" href="../../workbench.css" />
+    <script>
+      const STORAGE_KEY = "lk-case-draft-v1";
+      const fields = ["industry", "problem", "approach", "result"];
+      function readDraft() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+      }
+      function saveDraft() {
+        const draft = Object.fromEntries(fields.map((id) => [id, document.getElementById(id).value.trim()]));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+        document.querySelector("[data-save-note]").textContent = "已保存到本机浏览器";
+      }
+      function exportDraft() {
+        const draft = readDraft();
+        const markdown = `# 案例草稿\n\n## 客户类型或行业\n${draft.industry || "待补充"}\n\n## 遇到的问题\n${draft.problem || "待补充"}\n\n## 你做了什么\n${draft.approach || "待补充"}\n\n## 最终结果\n${draft.result || "待补充"}\n`;
+        const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob); link.download = "李凯思考笔记-案例草稿.md"; link.click(); URL.revokeObjectURL(link.href);
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        const draft = readDraft(); fields.forEach((id) => { document.getElementById(id).value = draft[id] || ""; });
+        document.querySelector("[data-save]").addEventListener("click", saveDraft);
+        document.querySelector("[data-export]").addEventListener("click", () => { saveDraft(); exportDraft(); });
+      });
+    </script>
+  </head>
+  <body class="workbench-page">
+    <header class="workbench-header">
+      <div class="workbench-brand"><a class="workbench-logo" href="../../" aria-label="返回首页"><span>LK</span><strong>李凯思考笔记</strong></a><span class="workbench-divider">·</span><span class="workbench-name">案例录入</span></div>
+      <nav class="workbench-actions" aria-label="页面操作"><a href="../">回工作台 <span aria-hidden="true">→</span></a><a class="workbench-back" href="../../">回主站 <span aria-hidden="true">→</span></a></nav>
+    </header>
+    <main class="intake-page">
+      <p class="workbench-kicker">CASE INTAKE · LOCAL DRAFT</p>
+      <h1>把一个项目<br /><em>写成可复用案例</em></h1>
+      <p class="intake-lede">现在没有时间也没关系。先保存一个草稿，之后再逐项补充。内容只保存在当前浏览器，导出后可交给网站内容维护。</p>
+      <form class="intake-form" onsubmit="event.preventDefault(); saveDraft();">
+        <label for="industry">客户类型或行业<textarea id="industry" placeholder="例如：某制造企业 / 某产业园区"></textarea></label>
+        <label for="problem">遇到的问题<textarea id="problem" placeholder="客户当时最需要解决什么？"></textarea></label>
+        <label for="approach">你做了什么<textarea id="approach" placeholder="你如何诊断、设计和推进？"></textarea></label>
+        <label for="result">最终结果<textarea id="result" placeholder="有哪些可观察的变化？没有数据也可以先写事实"></textarea></label>
+        <div class="intake-actions"><span data-save-note>尚未保存</span><button type="button" data-save>保存草稿</button><button type="button" class="button secondary" data-export>导出 Markdown</button></div>
+      </form>
+    </main>
+    <footer class="workbench-footer"><span>李凯思考笔记 · 案例录入工作台</span><span><a href="../">回工作台</a> · 草稿保存在本机</span></footer>
+  </body>
+</html>

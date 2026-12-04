@@ -1,64 +1,58 @@
-# 课程网站与网站机器人
+# 李凯个人网站与工作台
 
-这个仓库将 Obsidian 内容源转换为可发布的静态课程网站，并提供一个本地“网站机器人后台”完成同步、构建、预览和发布。
+这是 `lkaiopc.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口，对内保留个人工作台与知识资产页。
+
+## 当前定位
+
+- 李凯 Max LI，AI 企业应用实践专家，MICANG AI 创始人。
+- 运营主体：杭州下河迷仓文化创意有限公司。
+- 网站不是课程售卖页，主线是：先认知，再场景，后验证。
+- 对外统一口径：浙江大学 MBA；曾任全国性产业地产集团副总裁；20 年产业地产、园区运营与组织管理；服务企业与产业客户 500+；参与或主导产业及政府相关项目 20+；参与并操盘十亿级主题产业园区项目。
+- 不使用“AI 企业培训师”“数字化转型专家”“组织效能提升讲师”“浙江大学工商管理硕士”等旧口径；不写益思芯任职关系。
 
 ## 系统结构
 
 ```text
-Obsidian 内容源
-  -> scripts/sync-content.mjs
-  -> content/site-data.json
+content/site-data.json     全站内容单一事实源
   -> scripts/build.mjs
-  -> dist 静态网站
+  -> dist 静态网站（src + public + content）
   -> Git 推送
-  -> GitHub Pages 自动部署
+  -> GitHub Pages（lkaiopc.com）
 ```
 
-## 常用入口
-
-- 网站机器人后台：`http://localhost:4174`
-- 本地网站预览：`http://localhost:4174/preview/`
-- 内容源：`/Users/maxlee/Documents/MAXNOTE/02_项目办公室/04_课程网站`
-- 网站工程：`/Users/maxlee/Documents/MAXNOTE/02_项目办公室/04_课程网站/06_网站工程`
-
-> 2026-07-01，网站工程已从独立目录迁入 Obsidian。原仓库完整 `main` 分支历史保存在 `00_历史与备份/course-website-main-2026-07-01.bundle`。
+旧版 Obsidian 内容同步仍保留在 `scripts/sync-content.mjs`。`site.config.json` 的 `contentRoot` 默认留空，脚本会跳过同步，直接使用 `content/site-data.json`，不阻塞构建与发布。只有显式配置外部内容源时才执行旧版同步。
 
 ## 常用命令
 
 ```bash
-npm run robot          # 启动后台并实时监听内容变化
-npm run content:sync   # 只同步内容
-npm run build          # 构建网站
-npm run check          # 检查关键内容和禁用口径
-npm run publish        # 同步、构建、提交并推送发布
-npm run robot:install  # 安装 macOS 常驻后台服务
-npm run robot:uninstall
+npm run build          # 构建 dist
+npm run check          # 校验关键文案、服务、课程、研究框架、禁用口径
+npm run dev            # 本地预览（127.0.0.1:4173）
+npm run publish        # content:sync -> build -> check -> commit -> push
+npm run robot          # 启动本地网站后台（4174）
 ```
 
 ## 内容怎么更新
 
-优先编辑：
+优先编辑 `content/site-data.json`，再改 `src/main.js` 的渲染逻辑与对应页面样式。
 
-- `00_项目管理/01_当前状态与决策清单.md`
-- `02_网站结构与文案/02_首页内容骨架.md`
-- `01_网站资料清单/02_公开联系方式与二维码.md`
+- 首页：`src/index.html` + `src/main.js` + `src/styles.css`
+- 关于页：`src/about/index.html` + `src/knowledge.css`
+- 研究页：`src/research/`
+- 工作台：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
+- 站点配置：`site.config.json`（价格默认不公开）
 
-机器人运行时，文件变化会自动触发内容同步、网站构建和检查。
+## 视觉规范
 
-## 公网发布
-
-仓库内已经配置 GitHub Pages workflow。首次发布前：
-
-1. 在 GitHub 创建远程仓库。
-2. 在本地执行 `git remote add origin <远程仓库地址>`。
-3. 在 GitHub 仓库设置中将 Pages 的 Source 设为 `GitHub Actions`。
-4. 运行 `npm run publish` 或在后台点击“发布上线”。
-
-配置远程仓库后，如需每次内容变化自动推送上线，将 `site.config.json` 中的 `autoPublish` 改为 `true`。
+- 浙大蓝 70%：`#003F88`，深色大面积 `#002A56` / `#001A3A`
+- 阿里橙 20%：`#FF6A00`，用于 CTA、关键数字、序号、强调线
+- 飞书绿 10%：`#34C724`，用于状态点、勾选、可预约标签
+- 纸色 `#F7FAFE`，墨色 `#081C2F`，正文灰 `#5C6F82`
+- 标题宋体，正文苹方，标签等宽字体
 
 ## 默认公开边界
 
 - 不公开数字价格。
-- 不公开未授权客户案例。
-- 不使用“在读”“AI企业培训师”等禁用口径。
-- 未核实数字背书不上网站。
+- 不公开未授权客户名称、项目数据和效果数字。
+- 研究框架标注成熟度，不包装成已规模验证的平台。
+- 未核实数字不上网站。

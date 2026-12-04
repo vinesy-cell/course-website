@@ -6,54 +6,10 @@ const escapeHtml = (value = "") =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-// 先转义，再对关键词加高亮标记（安全：HTML已转义后才插入span）
-const highlight = (text) =>
-  escapeHtml(text)
-    .replace(/\bAI\b/g, '<span class="kw">AI</span>')
-    .replace(/浙江大学/g, '<span class="kw">浙江大学</span>')
-    .replace(/副总裁/g, '<span class="kw">副总裁</span>')
-    .replace(/MBA/g, '<span class="kw">MBA</span>')
-    .replace(/20年/g, '<span class="kw">20年</span>');
+const iconArrow = '<span class="arrow" aria-hidden="true">→</span>';
+const iconCheck = '<span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.2 8.4l3 3.1 6.6-6.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
-// 背书标志映射（关键词从长到短排列，避免短的先匹配）
-const CREDENTIAL_LOGOS = [
-  { keyword: "浙大城市学院", domain: "zucc.edu.cn",   ext: "svg" },
-  { keyword: "杭州市临平区小创园区联盟", domain: "linping-innovation-alliance", ext: "png", className: "credential-logo--alliance" },
-  { keyword: "浙江大学",     domain: "zju-official",  ext: "png", className: "credential-logo--zju" },
-  { keyword: "科大讯飞",     domain: "iflytek.com",   ext: "png" },
-  { keyword: "阿里巴巴",     domain: "alibaba.com",   ext: "png" },
-  { keyword: "蚂蚁集团",     domain: "antgroup.com",  ext: "svg" },
-  { keyword: "商汤集团",     domain: "sensetime.com", ext: "png" },
-];
-
-const credentialIcon = (text) => {
-  const match = CREDENTIAL_LOGOS.find(({ keyword }) => text.includes(keyword));
-  if (match) {
-    return `<img class="credential-logo ${match.className || ""}" src="./assets/logos/${match.domain}.${match.ext}" alt="${match.keyword}" loading="lazy">`;
-  }
-  return `<span class="credential-star" aria-hidden="true">★</span>`;
-};
-
-const list = (items = []) =>
-  `<ul class="clean-list">${items
-    .map((item) => `<li>${escapeHtml(item)}</li>`)
-    .join("")}</ul>`;
-
-const sectionHeader = (label, title, intro = "") => `
-  <p class="section-label">${escapeHtml(label)}</p>
-  <h2 class="section-title">${escapeHtml(title)}</h2>
-  ${intro ? `<p class="section-intro">${escapeHtml(intro)}</p>` : ""}
-`;
-
-const navigationTargets = {
-  课程方案: "#topics",
-  场景工作坊: "#delivery",
-  实践方法: "#practice",
-  合作方式: "#cooperation",
-  讲师介绍: "#instructor",
-  思想与洞察: "#insights",
-  联系: "#contact",
-};
+const toneClass = (tone = "blue") => `tone-${["green", "orange", "blue"].includes(tone) ? tone : "blue"}`;
 
 async function loadData() {
   const response = await fetch("./site-data.json", { cache: "no-store" });
@@ -62,105 +18,107 @@ async function loadData() {
 }
 
 function renderNavigation(data) {
-  const nav = document.querySelector(".site-nav");
-  nav.innerHTML = data.navigation
+  const nav = document.querySelector("[data-nav]");
+  const mobile = document.querySelector("[data-mobile-nav]");
+  if (!nav || !mobile) return;
+
+  const links = data.navigation
+    .map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`)
+    .join("");
+
+  nav.innerHTML = links;
+  mobile.innerHTML = `
+    <nav aria-label="移动端导航">${links}</nav>
+    <div class="mobile-nav-actions">
+      <a class="button button--orange" href="#contact">预约一次诊断 ${iconArrow}</a>
+      <a class="mobile-nav-workbench" href="./workbench/">进入个人工作台 ${iconArrow}</a>
+    </div>
+  `;
+}
+
+function renderHero(data) {
+  const hero = data.hero;
+  document.querySelector("[data-hero-eyebrow]").textContent = hero.eyebrow;
+
+  const title = hero.titleLines
+    .map((line) =>
+      escapeHtml(line)
+        .replace("真实业务", '<span class="hl-orange">真实业务</span>')
+        .replace("可执行的系统", '<span class="hl-underline">可执行的系统</span>'),
+    )
+    .join("<br />");
+  document.querySelector("[data-hero-title]").innerHTML = title;
+  document.querySelector("[data-hero-lead]").textContent = hero.lead;
+  document.querySelector("[data-hero-description]").textContent = hero.description;
+
+  document.querySelector("[data-hero-actions]").innerHTML = `
+    <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}">${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
+    <a class="button button--ghost" href="${escapeHtml(hero.secondaryCta.href)}">${escapeHtml(hero.secondaryCta.label)}</a>
+  `;
+
+  document.querySelector("[data-hero-badges]").innerHTML = hero.badges
+    .map((badge) => `<li>${iconCheck}<span>${escapeHtml(badge)}</span></li>`)
+    .join("");
+
+  const caption = hero.portraitCaption;
+  document.querySelector("[data-hero-caption]").innerHTML = `
+    <strong>${escapeHtml(caption.name)}</strong>
+    <span>${escapeHtml(caption.role)}</span>
+    <small>${escapeHtml(caption.company)}</small>
+  `;
+
+  document.querySelector("[data-hero-stats]").innerHTML = hero.stats
     .map(
-      (item) =>
-        `<a href="${navigationTargets[item] || "#top"}">${escapeHtml(item)}</a>`,
+      (stat, index) => `
+        <div class="stat">
+          <p class="stat-value"><strong>${escapeHtml(stat.value)}</strong><span>${escapeHtml(stat.unit)}</span></p>
+          <p class="stat-label">${escapeHtml(stat.label)}</p>
+          <span class="stat-index" aria-hidden="true">0${index + 1}</span>
+        </div>
+      `,
     )
     .join("");
 }
 
-function renderHero(data) {
-  const hero = document.querySelector(".hero-copy");
-  const visual = document.querySelector(".hero-visual");
-  hero.innerHTML = `
-    <p class="hero-kicker">AI × 真实业务场景</p>
-    <h1>${data.hero.title.split("\n").map(escapeHtml).join("<br>")}</h1>
-    <p class="hero-subtitle">${escapeHtml(data.hero.subtitle)}</p>
-    <p class="hero-instructor">${escapeHtml(data.hero.instructor)}</p>
-    <div class="hero-actions">
-      <a class="button" href="#contact">带着真实问题沟通</a>
-      <a class="button secondary" href="#courses">查看课程方案</a>
-    </div>
-  `;
-
-  // 内容同步阶段已筛选最近 10 张并去重；复制一组用于无缝循环。
-  if (data.stickers && data.stickers.length > 0) {
-    visual.classList.add("sticker-mode");
-    const items = data.stickers
-      .map((file, index) => `<img src="./assets/stickers/${encodeURIComponent(file)}" alt="李凯思考笔记近期观点 ${index + 1}" ${index === 0 ? "" : 'loading="lazy"'} />`)
-      .join("");
-    visual.innerHTML = `<div class="sticker-track-wrap"><div class="sticker-track">${items}${items}</div></div><p class="hero-gallery-caption"><span>近期观点</span><span>最近 ${data.stickers.length} 张 · 持续更新</span></p>`;
-  }
-}
-
-function renderPain(data) {
-  const section = document.querySelector("#pain");
-  section.innerHTML = `
-    ${sectionHeader("01 / 为什么现在需要", "AI 不缺工具，缺的是进入真实任务的路径", data.pain.intro)}
-    <div class="pain-list">
-      ${data.pain.items
-        .map(
-          (item, index) => `
-            <div class="pain-item">
-              <span class="pain-number">${String(index + 1).padStart(2, "0")}</span>
-              <span>${escapeHtml(item)}</span>
-            </div>
-          `,
-        )
-        .join("")}
-    </div>
-  `;
-}
-
-function renderCourseCatalog(data) {
-  const section = document.querySelector("#topics");
-  if (!data.catalog || data.catalog.length === 0) {
-    section.hidden = true;
-    return;
-  }
-  section.innerHTML = `
-    ${sectionHeader("02 / 课程全景", "从认知建立到场景落地，按业务方向选择适合的课程")}
-    <div class="catalog-grid">
-      ${data.catalog
-        .map(
-          (cat) => `
-            <div class="catalog-card catalog-card--${escapeHtml(cat.color)}">
-              <p class="catalog-category">${escapeHtml(cat.name)}篇</p>
-              <ul class="catalog-list">
-                ${cat.courses.map((c) => `<li>《${escapeHtml(c)}》</li>`).join("")}
-              </ul>
-            </div>
-          `,
-        )
-        .join("")}
-    </div>
-  `;
-}
-
-function renderCourses(data) {
-  const section = document.querySelector("#courses");
-  const header = `<p class="courses-sublabel">精选展开 · 适合对象 · 交付成果</p>`;
-  section.innerHTML = header + data.courses
+function renderTrust(data) {
+  document.querySelector("[data-trust-label]").textContent = data.trust.label;
+  document.querySelector("[data-trust-logos]").innerHTML = data.trust.items
     .map(
-      (course, index) => `
-        <article class="course-block" data-reveal>
-          <div>
-            <span class="course-index">${String(index + 1).padStart(2, "0")}</span>
-            ${course.category ? `<span class="insight-tag insight-tag--${escapeHtml(course.categoryColor)}">${escapeHtml(course.category)}</span>` : ""}
-            <h3>《${escapeHtml(course.title)}》</h3>
-            <p>${escapeHtml(course.description)}</p>
+      (item) => `
+        <li>
+          <span class="trust-mark" aria-hidden="true"></span>
+          <span>${escapeHtml(item.name)}</span>
+        </li>
+      `,
+    )
+    .join("");
+  document.querySelector("[data-trust-note]").textContent = data.trust.note;
+}
+
+function renderSectionHead(prefix, section) {
+  document.querySelector(`[data-${prefix}-index]`).textContent = section.index;
+  document.querySelector(`[data-${prefix}-label]`).textContent = section.label;
+  document.querySelector(`[data-${prefix}-title]`).textContent = section.title;
+  const intro = document.querySelector(`[data-${prefix}-intro]`);
+  if (intro) intro.textContent = section.intro;
+}
+
+function renderWork(data) {
+  renderSectionHead("work", data.work);
+  document.querySelector("[data-work-grid]").innerHTML = data.work.items
+    .map(
+      (item, index) => `
+        <article class="work-card ${index === 0 ? "work-card--featured" : ""}" data-reveal>
+          <div class="work-card-top">
+            <span class="work-no">${escapeHtml(item.no)}</span>
+            <span class="chip ${toneClass(item.tagTone)}">${escapeHtml(item.tag)}</span>
           </div>
-          <div class="course-details">
-            <div class="detail-group">
-              <h4>适合谁</h4>
-              ${list(course.audience)}
-            </div>
-            <div class="detail-group">
-              <h4>能带走什么</h4>
-              ${list(course.outcomes)}
-            </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description)}</p>
+          ${index === 0 ? '<p class="work-card-quote">课程不是终点。能执行的任务、被验证的流程，才是。</p>' : ""}
+          <div class="work-card-foot">
+            <span>${escapeHtml(item.meta)}</span>
+            <a href="#services" aria-label="查看与${escapeHtml(item.title)}相关的服务">${iconArrow}</a>
           </div>
         </article>
       `,
@@ -168,196 +126,376 @@ function renderCourses(data) {
     .join("");
 }
 
-function renderDelivery(data) {
-  const section = document.querySelector("#delivery");
-  section.innerHTML = `
-    ${sectionHeader("03 / 交付方式", "不止讲完一堂课，更要留下可执行的成果")}
-    <div class="delivery-grid">
-      <div class="delivery-steps">
-        ${data.delivery.formats
-          .map((item, index) => {
-            const sep = item.indexOf("：");
-            const name = sep > -1 ? item.slice(0, sep) : item;
-            const desc = sep > -1 ? item.slice(sep + 1) : "";
-            return `
-              <div class="delivery-step">
-                <span>${String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <strong class="delivery-format-name">${escapeHtml(name)}</strong>
-                  ${desc ? `<p class="delivery-format-desc">${escapeHtml(desc)}</p>` : ""}
-                </div>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-      <div class="delivery-table">
-        ${data.delivery.content
-          .map(
-            (item) => `
-              <div class="delivery-row">
-                <strong>${escapeHtml(item["形式"])}</strong>
-                <span>${escapeHtml(item["可开展内容"])}</span>
-              </div>
-            `,
-          )
-          .join("")}
-      </div>
+function renderMethod(data) {
+  renderSectionHead("method", data.method);
+  document.querySelector("[data-method-steps]").innerHTML = data.method.steps
+    .map(
+      (step) => `
+        <article class="method-step" data-reveal>
+          <span class="method-node" aria-hidden="true"></span>
+          <span class="method-no">${escapeHtml(step.no)}</span>
+          <h3>${escapeHtml(step.title)}</h3>
+          <p class="method-format">${escapeHtml(step.format)}</p>
+          <p class="method-desc">${escapeHtml(step.description)}</p>
+          <p class="method-output"><span>交付</span>${escapeHtml(step.output)}</p>
+        </article>
+      `,
+    )
+    .join("");
+  document.querySelector("[data-method-quote]").innerHTML = `<p>${escapeHtml(data.method.quote)}</p>`;
+}
+
+function renderServices(data) {
+  renderSectionHead("services", data.services);
+  document.querySelector("[data-services-grid]").innerHTML = data.services.items
+    .map(
+      (item) => `
+        <article class="service-card" data-reveal>
+          <div class="service-top">
+            <span class="service-no">${escapeHtml(item.no)}</span>
+            <span class="chip tone-orange">${escapeHtml(item.level)}</span>
+            <span class="service-format">${escapeHtml(item.format)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="service-audience">${escapeHtml(item.audience)}</p>
+          <p class="service-desc">${escapeHtml(item.description)}</p>
+          <ul class="service-deliverables">
+            ${item.deliverables.map((deliverable) => `<li>${iconCheck}<span>${escapeHtml(deliverable)}</span></li>`).join("")}
+          </ul>
+          <a class="service-link" href="#contact">聊聊这个方向 ${iconArrow}</a>
+        </article>
+      `,
+    )
+    .join("");
+
+  document.querySelector("[data-services-addons]").innerHTML = `
+    <li class="addon-title">其他合作方式</li>
+    ${data.services.addons.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+  `;
+
+  const callout = data.services.callout;
+  document.querySelector("[data-services-callout]").innerHTML = `
+    <div>
+      <p class="callout-kicker">START HERE</p>
+      <h3>${escapeHtml(callout.title)}</h3>
+      <p>${escapeHtml(callout.text)}</p>
     </div>
+    <a class="button button--light" href="${escapeHtml(callout.cta.href)}">${escapeHtml(callout.cta.label)} ${iconArrow}</a>
   `;
 }
 
-function renderPractice(data) {
-  const section = document.querySelector("#practice");
-  if (!data.practice || data.practice.length === 0) {
-    section.hidden = true;
-    return;
-  }
-  section.innerHTML = `
-    ${sectionHeader("04 / 实践方法", "从理解复杂问题，到跑出最小闭环")}
-    <div class="practice-grid">
-      ${data.practice
-        .map(
-          (item, index) => `
-            <article class="practice-card">
-              <span class="practice-index">${String(index + 1).padStart(2, "0")}</span>
-              <h3>${escapeHtml(item.title)}</h3>
-              <p>${escapeHtml(item.description)}</p>
-            </article>
-          `,
-        )
-        .join("")}
-    </div>
-  `;
+function renderCourses(data) {
+  renderSectionHead("courses", data.courses);
+  const tones = {
+    企业经营: "orange",
+    产业园区: "blue",
+    办公效能: "blue",
+    技术进阶: "green",
+    认知与趋势: "orange",
+    政企协同: "blue",
+  };
+  document.querySelector("[data-course-grid]").innerHTML = data.courses.items
+    .map(
+      (course) => `
+        <article class="course-card course-card--${tones[course.category] || "blue"}" data-reveal>
+          <div class="course-top">
+            <span class="course-no">${escapeHtml(course.no)}</span>
+            <span class="chip ${toneClass(tones[course.category] || "blue")}">${escapeHtml(course.category)}</span>
+          </div>
+          <h3>${escapeHtml(course.title)}</h3>
+          <p class="course-desc">${escapeHtml(course.description)}</p>
+          <p class="course-audience"><span>适合</span>${escapeHtml(course.audience)}</p>
+          <ul class="course-outcomes">
+            ${course.outcomes.map((outcome) => `<li>${escapeHtml(outcome)}</li>`).join("")}
+          </ul>
+        </article>
+      `,
+    )
+    .join("");
+  document.querySelector("[data-courses-note]").textContent = data.courses.note;
 }
 
-function renderCooperation(data) {
-  const section = document.querySelector("#cooperation");
-  section.innerHTML = `
-    ${sectionHeader("05 / 合作方式", "从诊断建立判断，到工作坊形成行动", data.cooperation.intro)}
-    <div class="plan-list">
-      ${data.cooperation.plans
-        .map(
-          (plan) => `
-            <article class="plan">
-              <p class="plan-level">${escapeHtml(plan.level || "按场景定制")}</p>
-              <h3>${escapeHtml(plan.title)}</h3>
-              ${data.meta.publicPrices && plan.price ? `<p class="plan-price">${escapeHtml(plan.price)}</p>` : ""}
-              <p class="plan-description">${escapeHtml(plan.description)}</p>
-              ${list(plan.includes)}
-              <a class="button" href="#contact">带着真实问题沟通</a>
-            </article>
-          `,
-        )
-        .join("")}
+function renderResearch(data) {
+  renderSectionHead("research", data.research);
+  document.querySelector("[data-research-grid]").innerHTML = data.research.items
+    .map(
+      (item, index) => `
+        <article class="research-card ${index === 0 ? "research-card--featured" : ""}" data-reveal>
+          <div class="research-top">
+            <span class="research-no">${escapeHtml(item.no)}</span>
+            <span class="chip ${index === 0 ? "tone-green" : "tone-blue"}">${escapeHtml(item.maturity)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="research-status">${escapeHtml(item.status)}</p>
+          <p class="research-desc">${escapeHtml(item.description)}</p>
+          <ul class="research-tags">
+            ${(item.tags || []).map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}
+          </ul>
+          <a class="research-link" href="${escapeHtml(item.href)}">${escapeHtml(item.linkLabel)} ${iconArrow}</a>
+        </article>
+      `,
+    )
+    .join("");
+
+  const theme = data.research.theme;
+  document.querySelector("[data-research-theme]").innerHTML = `
+    <div>
+      <p class="theme-kicker">CORE THESIS · 持续研究</p>
+      <h3>${escapeHtml(theme.title)}</h3>
+      <p>${escapeHtml(theme.description)}</p>
     </div>
-    <p class="upgrade-note">可选升级：${escapeHtml(data.cooperation.upgrades.join("；"))}</p>
+    <ul class="theme-tags">${theme.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
   `;
+  document.querySelector("[data-research-boundary]").textContent = data.research.boundary;
 }
 
-function renderInstructor(data) {
-  const section = document.querySelector("#instructor");
-  section.innerHTML = `
-    <div class="instructor-copy">
-      ${sectionHeader("06 / 讲师介绍", "从园区与组织实践出发，让 AI 进入业务现场")}
-      ${data.instructor.paragraphs.map((item) => `<p>${highlight(item)}</p>`).join("")}
-      <p class="instructor-research">${escapeHtml(data.instructor.research)}</p>
-      <p class="credentials-label">部分认证与专业背书</p>
-      <ul class="credential-list">
-        ${data.instructor.credentials
-          .map((item) => `<li>${credentialIcon(item)}<span>${escapeHtml(item)}</span></li>`)
-          .join("")}
-      </ul>
-    </div>
-    <figure class="poster-frame">
-      <img src="./assets/${encodeURIComponent(data.assets.coursePoster)}" alt="李凯讲师海报" />
-      <figcaption><strong>李凯 Max</strong><span>AI 应用与数字化转型专家</span></figcaption>
-    </figure>
-  `;
+function renderAbout(data) {
+  document.querySelector("[data-about-index]").textContent = data.about.index;
+  document.querySelector("[data-about-label]").textContent = data.about.label;
+  document.querySelector("[data-about-title]").textContent = data.about.title;
+  document.querySelector("[data-about-quote]").textContent = data.about.quote;
+  document.querySelector("[data-about-copy]").innerHTML = data.about.paragraphs
+    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+    .join("");
+  document.querySelector("[data-about-credentials]").innerHTML = data.about.credentials
+    .slice(0, 8)
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join("");
+  document.querySelector("[data-about-timeline]").innerHTML = data.about.timeline
+    .map(
+      (item) => `
+        <div class="about-phase">
+          <span>${escapeHtml(item.no)}</span>
+          <strong>${escapeHtml(item.title)}</strong>
+          <p>${escapeHtml(item.description)}</p>
+        </div>
+      `,
+    )
+    .join("");
 }
 
 function renderInsights(data) {
-  const section = document.querySelector("#insights");
-  if (!data.insights || data.insights.length === 0) {
-    section.hidden = true;
-    return;
-  }
-  section.innerHTML = `
-    ${sectionHeader("07 / 思想与洞察", "产业园区与 AI 落地的持续研究与观察")}
-    <div class="insight-grid">
-      ${data.insights
-        .map(
-          (item) => `
-            ${item.url ? `<a class="insight-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">` : `<article class="insight-card">`}
-              <div class="insight-meta">
-                <span class="insight-tag insight-tag--${escapeHtml(item.color)}">${escapeHtml(item.category)}</span>
-                <span class="insight-date">${escapeHtml(item.date)}</span>
-              </div>
-              <h3>${escapeHtml(item.title)}</h3>
-              ${item.excerpt ? `<p>${escapeHtml(item.excerpt)}</p>` : ""}
-              <span class="insight-read">${item.url ? "阅读全文 →" : "已发布归档 · 公众号查看"}</span>
-            ${item.url ? "</a>" : "</article>"}
-          `,
-        )
-        .join("")}
-    </div>
-    <p class="insight-follow">
-      更多内容见公众号
-      <strong>「李凯思考笔记」</strong>
-    </p>
-  `;
+  renderSectionHead("insights", data.insights);
+  document.querySelector("[data-insight-grid]").innerHTML = data.insights.items
+    .slice(0, 6)
+    .map(
+      (item) => `
+        <a class="insight-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener" data-reveal>
+          <div class="insight-meta">
+            <span class="chip tone-blue">${escapeHtml(item.category)}</span>
+            <time>${escapeHtml(item.date)}</time>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.excerpt || "")}</p>
+          <span class="insight-read">阅读全文 ${iconArrow}</span>
+        </a>
+      `,
+    )
+    .join("");
+
+  document.querySelector("[data-insight-channels]").innerHTML = data.insights.channels
+    .map(
+      (channel) => `
+        <div class="channel">
+          <span>${escapeHtml(channel.name)}</span>
+          <strong>${escapeHtml(channel.value)}</strong>
+        </div>
+      `,
+    )
+    .join("");
+
+  const stickerNames = {
+    "01_AI进招商先看企业任务.jpg": "先看企业任务，再谈 AI 工具",
+    "02_KPI不改AI只是新摆设.jpg": "KPI 不改，AI 只是新摆设",
+    "03_先拆高频流程再做AI闭环.jpg": "先拆高频流程，再做 AI 闭环",
+    "04_小需求正在变成新入口.jpg": "小需求正在变成新入口",
+    "05_人少不等于价值小.jpg": "人少不等于价值小",
+    "06_真正稀缺的不是执行力而是组织力.jpg": "真正稀缺的不是执行力，而是组织力",
+    "07_每天看一上午的报表AI用十分钟.jpg": "每天看一上午的报表，AI 用十分钟",
+  };
+  const stickers = (data.stickers || []).slice(0, 4);
+  document.querySelector("[data-sticker-strip]").innerHTML = stickers
+    .map(
+      (file) => `
+        <figure class="sticker-card">
+          <img src="./assets/stickers/${encodeURIComponent(file)}" alt="${escapeHtml(stickerNames[file] || "李凯思考笔记观点卡片")}" loading="lazy" />
+          <figcaption>${escapeHtml(stickerNames[file] || "观点卡片")}</figcaption>
+        </figure>
+      `,
+    )
+    .join("");
 }
 
 function renderContact(data) {
-  const section = document.querySelector("#contact");
-  section.innerHTML = `
-    <div class="contact-layout">
-      <div>
-        ${sectionHeader("08 / 联系", "先把一个真实问题说清楚")}
-        <p>${escapeHtml(data.conversion.paragraphs[0] || "")}</p>
-        <div class="contact-links">
-          <a href="tel:${escapeHtml(data.contacts.phone)}"><span>电话</span><strong>${escapeHtml(data.contacts.phone)}</strong></a>
-          <a href="mailto:${escapeHtml(data.contacts.email)}"><span>邮箱</span><strong>${escapeHtml(data.contacts.email)}</strong></a>
-        </div>
-      </div>
-      <div class="qr-grid">
-        <div class="qr-card">
-          <img src="./assets/${encodeURIComponent(data.assets.wechatQr)}" alt="添加李凯微信二维码" />
-          <span>扫码添加李凯微信</span>
-        </div>
-        <div class="qr-card">
-          <img src="./assets/${encodeURIComponent(data.assets.accountQr)}" alt="李凯思考笔记公众号二维码" />
-          <span>关注「李凯思考笔记」</span>
-        </div>
-      </div>
+  const contact = data.contact;
+  document.querySelector("[data-contact-index]").textContent = contact.index;
+  document.querySelector("[data-contact-label]").textContent = contact.label;
+  document.querySelector("[data-contact-title]").textContent = contact.title;
+  document.querySelector("[data-contact-text]").textContent = contact.text;
+
+  document.querySelector("[data-contact-methods]").innerHTML = `
+    <a class="contact-method" href="tel:${escapeHtml(contact.phone)}">
+      <span>电话</span><strong>${escapeHtml(contact.phone)}</strong>
+    </a>
+    <a class="contact-method" href="mailto:${escapeHtml(contact.email)}">
+      <span>邮箱</span><strong>${escapeHtml(contact.email)}</strong>
+    </a>
+    <div class="contact-method">
+      <span>所在与方式</span><strong>${escapeHtml(contact.location)}</strong>
+    </div>
+    <div class="contact-method">
+      <span>档期</span><strong class="availability"><i></i>${escapeHtml(contact.availability)}</strong>
     </div>
   `;
+
+  document.querySelector("[data-contact-qr]").innerHTML = `
+    <figure>
+      <img src="./${escapeHtml(contact.qr.wechat)}" alt="添加李凯微信二维码" loading="lazy" />
+      <figcaption>${escapeHtml(contact.wechat)}</figcaption>
+    </figure>
+    <figure>
+      <img src="./${escapeHtml(contact.qr.account)}" alt="李凯思考笔记公众号二维码" loading="lazy" />
+      <figcaption>关注「${escapeHtml(contact.account)}」</figcaption>
+    </figure>
+  `;
+
+  document.querySelector("[data-form-note]").textContent = contact.formNote;
+}
+
+function renderFooter(data) {
+  document.querySelector("[data-footer-tagline]").textContent = data.footer.tagline;
+  document.querySelector("[data-footer-company]").textContent = data.footer.company;
+  document.querySelector("[data-footer-copyright]").textContent = data.footer.copyright;
+  document.querySelector("[data-footer-links]").innerHTML = data.footer.links
+    .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
+    .join("");
 }
 
 function setupInteractions() {
+  const header = document.querySelector("[data-header]");
   const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".site-nav");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  nav.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  });
+  const mobileNav = document.querySelector("[data-mobile-nav]");
+  const floating = document.querySelector("[data-floating-cta]");
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+  const closeMobile = () => {
+    if (!toggle || !mobileNav) return;
+    mobileNav.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
+  };
+
+  if (toggle && mobileNav) {
+    toggle.addEventListener("click", () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
+    });
+    mobileNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeMobile();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeMobile();
+    });
+  }
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 24);
+    if (floating) {
+      const contact = document.querySelector("#contact");
+      const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
+      floating.classList.toggle("is-visible", y > 720 && !nearContact);
+      floating.setAttribute("aria-hidden", String(!(y > 720 && !nearContact)));
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 当前章节导航高亮
+  const navLinks = [...document.querySelectorAll(".site-nav a")];
+  const sections = navLinks
+    .map((link) => {
+      const hash = link.getAttribute("href");
+      if (!hash || !hash.startsWith("#")) return null;
+      const target = document.querySelector(hash);
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => link.classList.remove("is-active"));
+          const active = sections.find((item) => item.target === entry.target);
+          if (active) active.link.classList.add("is-active");
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
+    );
+    sections.forEach((item) => sectionObserver.observe(item.target));
+  }
+
+  // 滚动出现
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((element, index) => {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 45}ms`);
+      revealObserver.observe(element);
+    });
+  }
+
+  // 咨询表单：本地保存 + 复制邮箱
+  const form = document.querySelector("[data-contact-form]");
+  if (form) {
+    const status = document.querySelector("[data-form-status]");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name?.trim() || !data.contact?.trim() || !data.problem?.trim()) {
+        status.textContent = "请至少填写姓名、联系方式和想解决的问题。";
+        status.className = "form-status is-error";
+        return;
+      }
+      const draft = { ...data, savedAt: new Date().toISOString() };
+      try {
+        localStorage.setItem("lk-consult-draft-v2", JSON.stringify(draft));
+      } catch {
+        // 隐私模式下 localStorage 可能不可用
+      }
+      const email = document.querySelector("[data-contact-methods] a[href^='mailto:']")?.getAttribute("href")?.replace("mailto:", "") || "";
+      let copied = false;
+      if (email && navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
         }
-      });
-    },
-    { threshold: 0.12 },
-  );
-  document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+      }
+      status.textContent = copied
+        ? `信息已保存在本机，邮箱 ${email} 已复制。发邮件时把问题附上即可。`
+        : `信息已保存在本机。你可以直接发送邮件到 ${email}，或拨打电话联系。`;
+      status.className = "form-status is-success";
+    });
+  }
+
+  // 年份
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 }
 
 async function main() {
@@ -365,21 +503,20 @@ async function main() {
   document.title = `${data.meta.siteName}｜${data.meta.title}`;
   renderNavigation(data);
   renderHero(data);
-  renderPain(data);
-  renderCourseCatalog(data);
+  renderTrust(data);
+  renderWork(data);
+  renderMethod(data);
+  renderServices(data);
   renderCourses(data);
-  renderDelivery(data);
-  renderPractice(data);
-  renderCooperation(data);
-  renderInstructor(data);
+  renderResearch(data);
+  renderAbout(data);
   renderInsights(data);
   renderContact(data);
-  document.querySelector("#sync-note").textContent =
-    `内容更新时间：${new Date(data.meta.syncedAt).toLocaleString("zh-CN")}`;
+  renderFooter(data);
   setupInteractions();
 }
 
 main().catch((error) => {
   console.error(error);
-  document.body.innerHTML = `<main class="section-shell"><h1>网站内容加载失败</h1><p>${escapeHtml(error.message)}</p></main>`;
+  document.body.innerHTML = `<main class="load-error"><h1>网站内容加载失败</h1><p>${escapeHtml(error.message)}</p><p>请刷新页面重试，或直接联系 13605809100。</p></main>`;
 });

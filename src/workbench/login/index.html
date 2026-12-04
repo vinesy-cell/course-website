@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#002A56" />
+    <meta name="description" content="李凯思考笔记工作区登录入口原型。" />
+    <title>登录入口｜李凯思考笔记</title>
+    <link rel="stylesheet" href="../../workbench.css" />
+  </head>
+  <body class="workbench-page">
+    <header class="workbench-header">
+      <div class="workbench-brand">
+        <a class="workbench-logo" href="../../" aria-label="返回首页"><span>LK</span><strong>李凯思考笔记</strong></a>
+        <span class="workbench-divider">·</span>
+        <span class="workbench-name">登录入口</span>
+      </div>
+      <nav class="workbench-actions" aria-label="页面操作">
+        <a href="../">回工作台 <span aria-hidden="true">→</span></a>
+        <a class="workbench-back" href="../../">回主站 <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+
+    <main class="portal-page">
+      <p class="workbench-kicker">PRIVATE WORKSPACE · PROTOTYPE</p>
+      <h1>进入你的<br /><em>协作工作区</em></h1>
+      <p class="portal-lede">客户、学员和协作伙伴将在这里看到与自己相关的项目材料、课程内容和工作记录。</p>
+      <form class="portal-form" onsubmit="event.preventDefault(); document.querySelector('[data-portal-note]').hidden = false;">
+        <label>邮箱或手机号<input type="text" autocomplete="username" required placeholder="请输入你的联系方式" /></label>
+        <label>访问码<input type="password" autocomplete="current-password" required placeholder="请输入访问码" /></label>
+        <button class="portal-submit" type="submit">进入工作区 <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="portal-note" data-portal-note hidden>这是登录流程视觉原型，当前未连接真实账户系统。需要开通访问权限，请先通过咨询表单联系李凯。</p>
+      <p class="portal-footnote">首次访问？<a href="../../#contact">申请协作入口</a></p>
+    </main>
+
+    <footer class="workbench-footer"><span>李凯思考笔记 · 登录入口</span><span><a href="../">回工作台</a> · <a href="../../">回主站</a></span></footer>
+  </body>
+</html>

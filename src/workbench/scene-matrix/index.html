@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#002A56" />
+    <meta name="description" content="AI 场景优先级矩阵：用价值、频次和可实施性判断下一步该做什么。" />
+    <title>AI 场景优先级矩阵｜李凯思考笔记</title>
+    <link rel="canonical" href="https://lkaiopc.com/workbench/scene-matrix/" />
+    <link rel="stylesheet" href="../../workbench.css" />
+    <style>
+      .matrix-page { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 80px; }
+      .matrix-back { display: inline-flex; margin-bottom: 30px; color: var(--wb-blue); font-size: 13px; }
+      .matrix-page h1 { margin: 0; font-family: var(--wb-display); font-size: clamp(34px, 5vw, 56px); line-height: 1.15; }
+      .matrix-page .lede { max-width: 650px; margin: 18px 0 36px; color: var(--wb-muted); line-height: 1.8; }
+      .matrix-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px; border: 1px solid var(--wb-line); background: var(--wb-white); box-shadow: var(--wb-shadow); }
+      .matrix-field { display: grid; gap: 7px; }
+      .matrix-field label { color: var(--wb-muted); font-size: 12px; font-weight: 650; }
+      .matrix-field input, .matrix-field select { width: 100%; padding: 11px 12px; border: 1px solid var(--wb-line); border-radius: 0; background: var(--wb-paper); color: var(--wb-ink); outline-color: var(--wb-brass); }
+      .matrix-action { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; }
+      .matrix-action button { padding: 12px 18px; border: 0; background: var(--wb-blue-dark); color: var(--wb-white); cursor: pointer; font-weight: 650; }
+      .matrix-action button:hover { background: var(--wb-blue); }
+      .matrix-result { margin-top: 20px; padding: 24px; border: 1px solid var(--wb-brass-soft); background: var(--wb-brass-soft); }
+      .matrix-result strong { display: block; color: var(--wb-brass); font-family: Georgia, serif; font-size: 36px; }
+      .matrix-result p { margin: 5px 0 0; color: var(--wb-muted); }
+      .matrix-guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+      .matrix-guide article { padding: 18px; border-top: 2px solid var(--wb-blue); background: var(--wb-white); }
+      .matrix-guide h2 { margin: 0 0 7px; font-family: var(--wb-display); font-size: 19px; }
+      .matrix-guide p { margin: 0; color: var(--wb-muted); font-size: 13px; line-height: 1.7; }
+      @media (max-width: 640px) { .matrix-page { width: min(100% - 32px, 560px); padding-top: 38px; } .matrix-form, .matrix-guide { grid-template-columns: 1fr; } .matrix-action { grid-column: 1; align-items: flex-start; flex-direction: column; } }
+    </style>
+    <script>
+      function scoreScene(event) {
+        event.preventDefault();
+        const values = [...document.querySelectorAll("[data-score]")].map((input) => Number(input.value));
+        const score = values.reduce((total, value) => total + value, 0);
+        const result = document.querySelector("[data-result]");
+        const level = score >= 24 ? "优先做最小 Demo" : score >= 17 ? "适合先做工作坊验证" : "先继续观察与补充证据";
+        result.innerHTML = `<strong>${score} / 30</strong><p>${level}。先把任务、责任人、输入和验收证据写清楚，再决定是否投入系统建设。</p>`;
+      }
+    </script>
+  </head>
+  <body class="workbench-page">
+    <header class="workbench-header">
+      <div class="workbench-brand"><a class="workbench-logo" href="../../" aria-label="返回首页"><span>LK</span><strong>李凯思考笔记</strong></a><span class="workbench-divider">·</span><span class="workbench-name">场景工具</span></div>
+      <nav class="workbench-actions" aria-label="页面操作"><a href="../">回工作台 <span aria-hidden="true">→</span></a><a class="workbench-back" href="../../">回主站 <span aria-hidden="true">→</span></a></nav>
+    </header>
+    <main class="matrix-page">
+      <a class="matrix-back" href="../">← 返回个人工作台</a>
+      <p class="workbench-kicker">TOOL 01 · AI SCENE PRIORITY</p>
+      <h1>AI 场景优先级矩阵</h1>
+      <p class="lede">不要从“哪个工具最强”开始，而要从“哪个真实任务值得先改”开始。用三个问题做第一次筛选：它创造多少价值？发生得多频繁？团队能不能在近期把它跑起来？</p>
+      <form class="matrix-form" onsubmit="scoreScene(event)">
+        <div class="matrix-field"><label for="value">业务价值（1-10）</label><input id="value" data-score type="number" min="1" max="10" value="7" required /></div>
+        <div class="matrix-field"><label for="frequency">发生频次（1-10）</label><input id="frequency" data-score type="number" min="1" max="10" value="6" required /></div>
+        <div class="matrix-field"><label for="feasibility">近期可实施性（1-10）</label><input id="feasibility" data-score type="number" min="1" max="10" value="6" required /></div>
+        <div class="matrix-action"><span>分数只是起点，真正的判断仍然需要回到业务现场。</span><button type="submit">生成判断 →</button></div>
+      </form>
+      <div class="matrix-result" data-result><strong>19 / 30</strong><p>适合先做工作坊验证。先把任务、责任人、输入和验收证据写清楚，再决定是否投入系统建设。</p></div>
+      <div class="matrix-guide"><article><h2>价值</h2><p>它是否直接影响收入、成本、客户体验、招商转化或组织协同？</p></article><article><h2>频次</h2><p>这个任务是偶发事件，还是每周、每天都在消耗团队时间？</p></article><article><h2>可实施性</h2><p>数据是否可获得，责任人是否明确，能否在 30 天内跑出证据？</p></article></div>
+    </main>
+    <footer class="workbench-footer"><span>李凯思考笔记 · 场景工具</span><span><a href="../">回工作台</a> · <a href="../../">回主站</a></span></footer>
+  </body>
+</html>

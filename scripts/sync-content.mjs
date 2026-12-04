@@ -22,6 +22,12 @@ import {
 } from "./lib/config.mjs";
 
 const config = readConfig();
+
+if (!config.contentRoot) {
+  console.log("未配置外部内容源，保留 content/site-data.json 现有内容，跳过同步。");
+  process.exit(0);
+}
+
 const source = (...segments) => path.join(config.contentRoot, ...segments);
 const requiredFiles = {
   decisions: source("00_项目管理", "01_当前状态与决策清单.md"),
@@ -36,6 +42,10 @@ const articleArchiveRoot = config.articleArchiveRoot;
 
 for (const [name, filePath] of Object.entries(requiredFiles)) {
   if (!fs.existsSync(filePath)) {
+    if (name === "decisions") {
+      console.log("内容源目录不存在，保留 content/site-data.json 现有内容，跳过同步。");
+      process.exit(0);
+    }
     throw new Error(`缺少内容源文件（${name}）：${filePath}`);
   }
 }
@@ -359,7 +369,7 @@ const siteData = {
   },
   practice,
   trust: bullets(sectionLines(homepageDoc, trustHeading)).filter(
-    (item) => !/(07|08)_课程网站\//.test(item),
+    (item) => !item.includes("02_项目办公室/04_课程网站/"),
   ),
   values: bullets(sectionLines(homepageDoc, valuesHeading)),
   conversion: {

@@ -124,9 +124,12 @@ async function action(name) {
 function serveStatic(root, pathname, response) {
   const decoded = decodeURIComponent(pathname);
   const relative = decoded === "/" ? "index.html" : decoded.slice(1);
-  const target = path.normalize(path.join(root, relative));
+  let target = path.normalize(path.join(root, relative));
   if (!target.startsWith(root)) return send(response, 403, "Forbidden");
-  if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    target = path.join(target, "index.html");
+  }
+  if (!fs.existsSync(target)) {
     return send(response, 404, "Not found");
   }
   send(response, 200, fs.readFileSync(target), types[path.extname(target)] || "application/octet-stream");

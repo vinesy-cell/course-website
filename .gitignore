@@ -9,3 +9,5 @@ dist/
 .last-sync.json
 tmp/
 00_历史与备份/
+
+.tmp/

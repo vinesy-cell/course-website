@@ -28,9 +28,12 @@ function send(response, status, body, type = "text/plain; charset=utf-8") {
 function serveFile(request, response) {
   const pathname = decodeURIComponent(new URL(request.url, `http://localhost:${port}`).pathname);
   const relative = pathname === "/" ? "index.html" : pathname.slice(1);
-  const target = path.normalize(path.join(dist, relative));
+  let target = path.normalize(path.join(dist, relative));
   if (!target.startsWith(dist)) return send(response, 403, "Forbidden");
-  if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    target = path.join(target, "index.html");
+  }
+  if (!fs.existsSync(target)) {
     return send(response, 404, "Not found");
   }
   send(response, 200, fs.readFileSync(target), types[path.extname(target)] || "application/octet-stream");

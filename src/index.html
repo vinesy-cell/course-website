@@ -3,22 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="theme-color" content="#002A56" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <link rel="icon" type="image/png" href="./assets/李凯思考笔记logo.png" />
-    <link rel="apple-touch-icon" href="./assets/李凯思考笔记logo.png" />
     <meta
       name="description"
-      content="面向企业与产业园区真实业务场景的 AI 实战课程、闭门研讨与行动工作坊。"
+      content="李凯，AI 企业应用实践专家。浙江大学 MBA，曾任全国性产业地产集团副总裁，拥有 20 年产业地产、园区运营与组织管理经验。聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。"
     />
-    <title>李凯思考笔记｜AI实战课程与工作坊</title>
+    <title>李凯｜AI 企业应用实践专家 · MICANG AI</title>
     <link rel="canonical" href="https://lkaiopc.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content="李凯思考笔记" />
-    <meta property="og:title" content="李凯思考笔记｜AI进入企业和园区业务现场" />
-    <meta property="og:description" content="李凯，AI企业应用实践专家，拥有20年产业地产、园区运营与组织管理经验，聚焦AI进入真实产业场景。" />
+    <meta property="og:title" content="李凯｜把 AI 放进真实业务现场" />
+    <meta property="og:description" content="AI 企业应用实践专家。20 年产业地产、园区运营与组织管理经验，聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。" />
     <meta property="og:url" content="https://lkaiopc.com/" />
+    <meta property="og:image" content="https://lkaiopc.com/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://lkaiopc.com/assets/og-cover.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -27,10 +30,21 @@
             "@type": "Person",
             "@id": "https://lkaiopc.com/#li-kai",
             "name": "李凯",
+            "alternateName": "Max LI",
             "url": "https://lkaiopc.com/",
+            "image": "https://lkaiopc.com/assets/portrait.jpg",
             "jobTitle": "AI企业应用实践专家",
-            "description": "拥有20年产业地产、园区运营与组织管理经验，聚焦AI在产业招商、园区运营、企业服务与组织协同中的落地应用。",
-            "knowsAbout": ["AI企业应用", "产业园区运营", "产业招商", "企业服务", "组织协同"]
+            "description": "浙江大学 MBA，曾任全国性产业地产集团副总裁，拥有 20 年产业地产、园区运营与组织管理经验。聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
+            "knowsAbout": ["AI企业应用", "产业园区运营", "产业招商", "政企协同", "组织管理", "FDE式AI场景落地"],
+            "worksFor": {
+              "@type": "Organization",
+              "name": "杭州下河迷仓文化创意有限公司",
+              "alternateName": "MICANG AI"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "浙江大学"
+            }
           },
           {
             "@type": "WebSite",
@@ -43,58 +57,274 @@
         ]
       }
     </script>
+    <link rel="preload" href="./assets/portrait.jpg" as="image" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./main.js" type="module"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="返回首页">
-        <img
-          class="brand-mark"
-          src="./assets/李凯思考笔记logo.png"
-          alt=""
-          width="40"
-          height="40"
-        />
-        <span class="brand-text">李凯思考笔记</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="打开导航">
-        <span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="主要导航"></nav>
-      <a class="header-action" href="#contact">发来 3 个真实问题</a>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="李凯思考笔记首页">
+          <span class="brand-mark" aria-hidden="true">LK</span>
+          <span class="brand-copy">
+            <strong>李凯思考笔记</strong>
+            <small>MICANG AI</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主要导航" data-nav></nav>
+
+        <div class="header-actions">
+          <a class="header-workbench" href="./workbench/">工作台</a>
+          <a class="button button--orange button--small" href="#contact">预约一次诊断</a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden></div>
     </header>
 
-    <main id="top">
-      <section class="hero section-shell" id="hero">
-        <div class="hero-copy" data-reveal></div>
-        <div class="hero-visual" data-reveal>
-          <img
-            src="./assets/hero-system.png"
-            alt="产业园区、企业任务与协同网络形成的外部操作系统"
-          />
-          <div class="visual-caption">
-            <span>真实业务问题</span>
-            <span>场景拆解</span>
-            <span>组织行动</span>
+    <main id="main">
+      <!-- ===== 首屏 ===== -->
+      <section class="hero" id="top">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow" data-hero-eyebrow>MICANG AI · 李凯思考笔记</p>
+            <h1 class="hero-title" data-hero-title></h1>
+            <p class="hero-lead" data-hero-lead></p>
+            <p class="hero-description" data-hero-description></p>
+            <div class="hero-actions" data-hero-actions></div>
+            <ul class="hero-badges" data-hero-badges></ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-frame" data-hero-portrait>
+              <div class="portrait-mat">
+                <img src="./assets/portrait.jpg" alt="李凯，AI 企业应用实践专家" width="768" height="960" />
+              </div>
+              <div class="portrait-caption" data-hero-caption></div>
+              <span class="portrait-index" aria-hidden="true">LK / 01</span>
+            </div>
+            <div class="hero-note" aria-hidden="true">
+              <span class="hero-note-dot"></span>
+              <span>杭州 · 可远程 / 可到现场</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-stats-wrap">
+          <div class="hero-stats" data-hero-stats></div>
+        </div>
+      </section>
+
+      <!-- ===== 信任条 ===== -->
+      <section class="trust-strip" aria-label="机构与认证">
+        <div class="container trust-inner">
+          <p class="trust-label" data-trust-label></p>
+          <ul class="trust-logos" data-trust-logos></ul>
+          <p class="trust-note" data-trust-note></p>
+        </div>
+      </section>
+
+      <!-- ===== 现在做的事 ===== -->
+      <section class="section section--work" id="work">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-left">
+              <p class="section-index" data-work-index></p>
+              <p class="section-label" data-work-label></p>
+              <h2 class="section-title" data-work-title></h2>
+            </div>
+            <p class="section-intro" data-work-intro></p>
+          </div>
+          <div class="work-grid" data-work-grid></div>
+        </div>
+      </section>
+
+      <!-- ===== 工作方法 ===== -->
+      <section class="section section--method" id="method">
+        <div class="method-grid-bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head section-head--light">
+            <div class="section-head-left">
+              <p class="section-index" data-method-index></p>
+              <p class="section-label" data-method-label></p>
+              <h2 class="section-title" data-method-title></h2>
+            </div>
+            <p class="section-intro" data-method-intro></p>
+          </div>
+          <div class="method-steps" data-method-steps></div>
+          <blockquote class="method-quote" data-method-quote></blockquote>
+        </div>
+      </section>
+
+      <!-- ===== 服务与合作 ===== -->
+      <section class="section section--services" id="services">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-left">
+              <p class="section-index" data-services-index></p>
+              <p class="section-label" data-services-label></p>
+              <h2 class="section-title" data-services-title></h2>
+            </div>
+            <p class="section-intro" data-services-intro></p>
+          </div>
+          <div class="services-grid" data-services-grid></div>
+          <div class="services-foot">
+            <ul class="addon-list" data-services-addons></ul>
+            <div class="services-callout" data-services-callout></div>
           </div>
         </div>
       </section>
 
-      <section class="pain section-shell" id="pain" data-reveal></section>
-      <section class="recommendations section-shell" id="topics" data-reveal></section>
-      <section class="courses section-shell" id="courses"></section>
-      <section class="delivery section-shell" id="delivery" data-reveal></section>
-      <section class="practice section-shell" id="practice" data-reveal></section>
-      <section class="cooperation section-shell" id="cooperation" data-reveal></section>
-      <section class="instructor section-shell" id="instructor" data-reveal></section>
-      <section class="insights section-shell" id="insights" data-reveal></section>
-      <section class="contact section-shell" id="contact" data-reveal></section>
+      <!-- ===== 课程地图 ===== -->
+      <section class="section section--courses" id="courses">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-left">
+              <p class="section-index" data-courses-index></p>
+              <p class="section-label" data-courses-label></p>
+              <h2 class="section-title" data-courses-title></h2>
+            </div>
+            <p class="section-intro" data-courses-intro></p>
+          </div>
+          <div class="course-grid" data-course-grid></div>
+          <div class="course-foot">
+            <p data-courses-note></p>
+            <a class="text-link" href="./workbench/">进入个人工作台，查看完整课程目录 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 研究框架 ===== -->
+      <section class="section section--research" id="research">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-left">
+              <p class="section-index" data-research-index></p>
+              <p class="section-label" data-research-label></p>
+              <h2 class="section-title" data-research-title></h2>
+            </div>
+            <p class="section-intro" data-research-intro></p>
+          </div>
+          <div class="research-grid" data-research-grid></div>
+          <div class="research-theme" data-research-theme></div>
+          <p class="research-boundary" data-research-boundary></p>
+        </div>
+      </section>
+
+      <!-- ===== 关于 ===== -->
+      <section class="section section--about" id="about">
+        <div class="container about-layout">
+          <div class="about-side">
+            <div class="about-portrait">
+              <img src="./assets/portrait.jpg" alt="李凯，AI 企业应用实践专家" loading="lazy" />
+              <span>李凯 Max LI</span>
+            </div>
+            <ul class="about-credentials" data-about-credentials></ul>
+          </div>
+          <div class="about-main">
+            <p class="section-index" data-about-index></p>
+            <p class="section-label" data-about-label></p>
+            <h2 class="section-title" data-about-title></h2>
+            <blockquote class="about-quote" data-about-quote></blockquote>
+            <div class="about-copy" data-about-copy></div>
+            <div class="about-timeline" data-about-timeline></div>
+            <a class="text-link" href="./about/">阅读完整介绍 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 观点 ===== -->
+      <section class="section section--insights" id="insights">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-left">
+              <p class="section-index" data-insights-index></p>
+              <p class="section-label" data-insights-label></p>
+              <h2 class="section-title" data-insights-title></h2>
+            </div>
+            <p class="section-intro" data-insights-intro></p>
+          </div>
+          <div class="insight-grid" data-insight-grid></div>
+          <div class="channel-row" data-insight-channels></div>
+          <div class="sticker-strip-wrap">
+            <div class="sticker-strip-head">
+              <p>日更观点卡片</p>
+              <span>来自公众号「李凯思考笔记」</span>
+            </div>
+            <div class="sticker-strip" data-sticker-strip></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 联系 ===== -->
+      <section class="section section--contact" id="contact">
+        <div class="contact-grid-bg" aria-hidden="true"></div>
+        <div class="container contact-layout">
+          <div class="contact-main">
+            <p class="section-index" data-contact-index></p>
+            <p class="section-label" data-contact-label></p>
+            <h2 class="section-title" data-contact-title></h2>
+            <p class="contact-text" data-contact-text></p>
+
+            <div class="contact-methods" data-contact-methods></div>
+
+            <div class="contact-qr" data-contact-qr></div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form class="contact-form" data-contact-form novalidate>
+              <p class="form-kicker">PROJECT INTAKE · 01</p>
+              <h3>留下一个真实问题</h3>
+              <p class="form-sub">留下基本信息和你正在面对的问题，我会先做一次初步判断。</p>
+              <div class="form-grid">
+                <label>姓名<input name="name" autocomplete="name" required placeholder="怎么称呼你" /></label>
+                <label>联系方式<input name="contact" autocomplete="tel" required placeholder="手机或邮箱" /></label>
+                <label class="form-wide">公司 / 机构<input name="company" autocomplete="organization" placeholder="你的公司或团队" /></label>
+                <label class="form-wide">想解决的问题<textarea name="problem" rows="4" required placeholder="用几句话描述正在发生的事，最好带上一个具体场景"></textarea></label>
+              </div>
+              <button class="button button--orange form-submit" type="submit">保存并复制邮箱 <span aria-hidden="true">→</span></button>
+              <p class="form-status" data-form-status role="status"></p>
+              <p class="form-note" data-form-note></p>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <span>李凯思考笔记</span>
-      <span id="sync-note">内容持续更新中</span>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark--light" aria-hidden="true">LK</span>
+          <div>
+            <strong>李凯思考笔记</strong>
+            <p data-footer-tagline></p>
+          </div>
+        </div>
+        <div class="footer-links" data-footer-links></div>
+        <div class="footer-meta">
+          <span data-footer-company></span>
+          <span data-footer-copyright></span>
+        </div>
+      </div>
     </footer>
+
+    <div class="floating-cta" data-floating-cta aria-hidden="true">
+      <a href="#contact">预约一次诊断 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        <h1>李凯｜AI 企业应用实践专家</h1>
+        <p>浙江大学 MBA，曾任全国性产业地产集团副总裁，拥有 20 年产业地产、园区运营与组织管理经验。聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。</p>
+        <p>联系：13605809100 · 83907884@qq.com</p>
+      </div>
+    </noscript>
   </body>
 </html>
