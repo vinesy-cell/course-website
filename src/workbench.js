@@ -13,7 +13,7 @@ const modules = [
       { title: "场景诊断与闭门研讨", meta: "90–180 分钟 · 2 万/场起", href: "../#services", action: "Diagnose" },
       { title: "行动工作坊与小闭环", meta: "半天 / 1 天 + 30 天验证 · 5 万起", href: "../#services", action: "Build" },
       { title: "30–90 天顾问陪跑", meta: "按场景定制报价", href: "../#services", action: "Connect" },
-      { title: "授课现场与部分案例", meta: "高校 / 园区 / 企业内训", href: "../#about", action: "View" },
+      { title: "授课现场与部分案例", meta: "高校 / 园区 / 企业内训", href: "../#teaching", action: "View" },
     ],
   },
   {

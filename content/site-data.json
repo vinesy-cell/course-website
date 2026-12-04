@@ -550,7 +550,7 @@
     "index": "09",
     "label": "近期观点",
     "title": "把正在思考的问题公开出来",
-    "intro": "这里是 MICANG AI 旗下内容品牌「李凯思考笔记」的最新文章。记录 AI 进产业、城市产业、产业园下半场与 OPC 现场。",
+    "intro": "这里的文章来自 MICANG AI 旗下内容品牌「李凯思考笔记」，记录 AI 进产业、城市产业、产业园下半场与 OPC 现场。",
     "items": [
       {
         "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
@@ -574,27 +574,25 @@
         "excerpt": "AI 工具从试验走向正式使用，不能以“做出来了”或“有人打开”作为留用依据。"
       },
       {
-        "title": "中国企业到越南，真正要重建的是什么？",
-        "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzcwNzIyNjQ2NQ==&scene=124#wechat_redirect",
-        "urlLabel": "在公众号阅读",
-        "category": "城市产业笔记",
-        "date": "2026-11-04",
-        "excerpt": "出海不只是把设备、厂房和成本搬到海外，而是在当地重建规则、关系与组织三层协同能力。"
-      },
-      {
-        "title": "OPC 真正难的，不是独立出来，而是重新获得“被看见”的机会",
-        "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzcwNzIyNjQ2NQ==&scene=124#wechat_redirect",
-        "urlLabel": "在公众号阅读",
-        "category": "OPC 与学习转型",
-        "date": "2026-10-28",
-        "excerpt": "独立个体离开平台后，先失去的往往不是收入，而是由职位、组织和同事网络带来的机会入口。"
-      },
-      {
         "title": "学张江，谁来承担“还没成功”的那些年？（下篇）",
         "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485874&idx=1&sn=92898132d9ce0cb550a5d84155184049&chksm=f4c977bcc3befeaa4717b6c88d66b4c80ffe8e922d27158e66886710952faa3d73a6dc3a7268#wechat_redirect",
         "category": "产业园下半场",
         "date": "2026-10-21",
         "excerpt": "长期产业能力的形成，需要有人承担“还没成功”的那些年；评价周期、投入责任和退出后的能力留存，决定一座城市能不能学会张江。"
+      },
+      {
+        "title": "同样都在学 AI，为什么有的团队已经用起来了？",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485808&idx=1&sn=3562c8dee4bac88c7c7d5d8efcd05048&chksm=f4c9777ec3befe68b7998bbd301d1b37ee526a8e9fb7bc165fc838b38e1c1317d42ece80d933#wechat_redirect",
+        "category": "AI 进产业",
+        "date": "2026-10-04",
+        "excerpt": "同样看到了 AI 的机会，有的团队还在讨论要不要用，有的团队已经在一项真实工作里边用边改。差距由此开始形成。"
+      },
+      {
+        "title": "企业上了 AI，为什么最忙的反而是那些最会用 AI 的人？",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485695&idx=1&sn=623a7e43cc806661330bd75e866582e2&chksm=f4c976f1c3beffe760bbbc8b0692edf1ffcebc77bba96f41ccaea64873dadd33e03e559cded1#wechat_redirect",
+        "category": "组织与 AI",
+        "date": "2026-08-28",
+        "excerpt": "初稿越来越快，真正能判断它是否可用的人却越来越忙。企业需要看的，是 AI 带来的净效率，而不只是生成速度。"
       }
     ],
     "channels": [
@@ -611,7 +609,7 @@
         "value": "凯总聊产城"
       }
     ],
-    "note": "11/04 与 10/28 两篇的微信外链尚未回填；点击会打开「李凯思考笔记」公众号主页。"
+    "note": "只选能直接打开公众号原文的 6 篇；新文章会继续补进来。"
   },
   "contact": {
     "index": "11",
