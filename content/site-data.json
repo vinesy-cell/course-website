@@ -1,10 +1,10 @@
 {
   "meta": {
-    "siteName": "李凯思考笔记",
+    "siteName": "MICANG AI",
     "brand": "MICANG AI",
     "company": "杭州下河迷仓文化创意有限公司",
-    "title": "把 AI 放进真实业务现场",
-    "description": "李凯，AI 企业应用实践专家。浙江大学 MBA，曾任全国性产业地产集团副总裁，拥有 20 年产业地产、园区运营与组织管理经验。聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
+    "title": "李凯｜把 AI 放进真实业务现场 · MICANG AI",
+    "description": "李凯，AI 企业应用实践专家，MICANG AI 创始人，「李凯思考笔记」主理人。浙江大学 MBA，曾任全国性产业地产集团副总裁，拥有 20 年产业地产、园区运营与组织管理经验。聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
     "syncedAt": "2026-12-04T08:00:00.000Z",
     "publicPrices": true
   },
@@ -40,7 +40,7 @@
   ],
   "hero": {
     "title": "把 AI 放进真实业务，把经验整理成可执行的系统",
-    "eyebrow": "李凯 · 个人主页 / MICANG AI",
+    "eyebrow": "MICANG AI · 李凯思考笔记",
     "titleLines": [
       "你好，我是",
       "李凯。"
@@ -165,8 +165,8 @@
   "work": {
     "index": "06",
     "label": "工作范围",
-    "title": "六条工作线，一条主线：把 AI 送进真实业务",
-    "intro": "培训、诊断、验证、陪跑、知识产品与空间实验，不是六个分散业务，而是同一条落地链路的不同入口。",
+    "title": "五条落地线，加一条内容线：把 AI 送进真实业务",
+    "intro": "培训、诊断、验证、陪跑、知识产品，加上「李凯思考笔记」这条内容线；不是六块分散业务，而是同一条落地链路的不同入口。",
     "items": [
       {
         "no": "01",
@@ -174,7 +174,7 @@
         "tag": "主力服务",
         "tagTone": "green",
         "description": "主题分享、企业内训、闭门研讨。先把团队对 AI 的共同语言建立起来，再谈具体工具和岗位动作。",
-        "meta": "60–90 分钟 / 半天 / 全天"
+        "meta": "3 小时标准场 / 半天 / 全天"
       },
       {
         "no": "02",
@@ -210,11 +210,11 @@
       },
       {
         "no": "06",
-        "title": "OPC 空间与企业外部操作系统",
-        "tag": "真实验证",
-        "tagTone": "green",
-        "description": "在真实园区和空间里验证：AI 如何进入企业服务、任务组织和外部能力接口，而不是停留在概念层。",
-        "meta": "研究与项目并行"
+        "title": "内容品牌「李凯思考笔记」",
+        "tag": "MICANG AI 旗下",
+        "tagTone": "orange",
+        "description": "公众号与视频号持续记录产业、AI 与企业现场。把判断公开出来，也把读者反馈带回项目；它不是独立于 MICANG AI 的另一条业务。",
+        "meta": "公众号 / 视频号 / 持续更新"
       }
     ]
   },
@@ -486,7 +486,7 @@
     "paragraphs": [
       "李凯（Max LI），AI 企业应用实践专家。浙江大学 MBA、浙江大学一等奖学金，研究课题为产业园区开发运营业务竞争战略研究。",
       "曾任全国性产业地产集团副总裁，长期从事产业地产、园区运营与组织管理。从项目研判、招商运营到政企协同和组织管理，做过完整链条上的判断与推进。",
-      "现聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用，做政府园区与企业之间的智能翻译器——把政策、企业需求、园区资源和组织动作翻译成可推进的行动链路。"
+      "现聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用，做政府园区与企业之间的智能翻译器——把政策、企业需求、园区资源和组织动作翻译成可推进的行动链路。「李凯思考笔记」是 MICANG AI 旗下的内容品牌，持续记录产业、AI 与企业现场。"
     ],
     "timeline": [
       {
@@ -544,61 +544,63 @@
       "不公开未授权客户名称、项目数据和效果数字。",
       "不把待立项机会、外部学习案例和内部实验写成已完成客户案例。"
     ],
-    "role": "AI 企业应用实践专家 / MICANG AI 创始人"
+    "role": "MICANG AI 创始人 / 李凯思考笔记主理人"
   },
   "insights": {
     "index": "09",
     "label": "近期观点",
     "title": "把正在思考的问题公开出来",
-    "intro": "公众号「李凯思考笔记」持续记录产业园区下半场、AI 进产业、城市产业与 OPC 实践。以下为近期文章。",
+    "intro": "这里是 MICANG AI 旗下内容品牌「李凯思考笔记」的最新文章。记录 AI 进产业、城市产业、产业园下半场与 OPC 现场。",
     "items": [
       {
-        "title": "企业上AI最难的，不是买工具，而是重新分配工作",
-        "url": "https://mp.weixin.qq.com/s/KUFA2ypPmaUpUVSHttVuvQ",
+        "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
         "category": "AI 进产业",
-        "date": "2026-05-22",
-        "excerpt": "很多企业谈 AI，已经不再停留在“要不要用”，卡住的往往是怎么真正把工作重新分配。"
+        "date": "2026-11-25",
+        "excerpt": "模型越来越容易获得，应用出海更考验行业经验的可复制程度、本地交付成本，以及客户关系由谁掌握。"
       },
       {
-        "title": "从“知道AI”到“让AI真正走进业务现场”",
-        "url": "https://mp.weixin.qq.com/s/j5-A6BffYqDcFIf1o5ldFQ",
+        "title": "FDE 做到最后，为什么还得把本事留在企业里？",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485997&idx=1&sn=76396bbe071c9e8990de40d5c2272689&chksm=f4c97423c3befd35e4fb05966617480fa71b0bfc3c66f7da46f366f6ed5f36b3136ea345b102#wechat_redirect",
         "category": "AI 进产业",
-        "date": "2026-05-21",
-        "excerpt": "真正有价值的，不只是学会几个工具，而是思考如何让 AI 进入真实业务场景。"
+        "date": "2026-11-18",
+        "excerpt": "外部 FDE 能长期提供支持，但企业要在真实项目里培养能讲清问题、组织试验、判断结果的骨干。"
       },
       {
-        "title": "未来园区最值钱的，可能不是空间，而是企业的外部操作系统",
-        "url": "https://mp.weixin.qq.com/s/aFWVv1gErH3um4A0qbn7jA",
-        "category": "产业园下半场",
-        "date": "2026-05-20",
-        "excerpt": "空间是硬件，企业真正依赖的是一套能降低运营摩擦、提供外部能力的服务体系。"
-      },
-      {
-        "title": "园区公司开始用AI，最该先接住的不是写材料，而是运营里的重复判断",
-        "url": "https://mp.weixin.qq.com/s/B39omR6YD0MjizRXr9siNA",
+        "title": "AI 工具陆续上线，谁来决定哪些应当退出？",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485989&idx=1&sn=bf3f74e217e263d981313956a252781b&chksm=f4c9742bc3befd3d8610725e306b4ec0b8abe166764ab9abbb72185858910d00610b800a506f#wechat_redirect",
         "category": "AI 进产业",
-        "date": "2026-05-15",
-        "excerpt": "写材料只是 AI 的入门用法，运营里大量重复的判断，才是真正值得 AI 接手的地方。"
+        "date": "2026-11-11",
+        "excerpt": "AI 工具从试验走向正式使用，不能以“做出来了”或“有人打开”作为留用依据。"
       },
       {
-        "title": "未来的园区服务，不是做活动，而是把企业留下来的理由做成产品",
-        "url": "https://mp.weixin.qq.com/s/QS2ZQql5xK_mviCEyhbncw",
-        "category": "产业园下半场",
-        "date": "2026-05-13",
-        "excerpt": "服务做了不少，企业未必真的更依赖园区。能留住企业的，是让它觉得离开就会失去的东西。"
+        "title": "中国企业到越南，真正要重建的是什么？",
+        "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzcwNzIyNjQ2NQ==&scene=124#wechat_redirect",
+        "urlLabel": "在公众号阅读",
+        "category": "城市产业笔记",
+        "date": "2026-11-04",
+        "excerpt": "出海不只是把设备、厂房和成本搬到海外，而是在当地重建规则、关系与组织三层协同能力。"
       },
       {
-        "title": "园区招商最该补的，不是资源，而是对企业经营的理解",
-        "url": "https://mp.weixin.qq.com/s/eT3jVDTHgW6lighW9N2dCA",
+        "title": "OPC 真正难的，不是独立出来，而是重新获得“被看见”的机会",
+        "url": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzcwNzIyNjQ2NQ==&scene=124#wechat_redirect",
+        "urlLabel": "在公众号阅读",
+        "category": "OPC 与学习转型",
+        "date": "2026-10-28",
+        "excerpt": "独立个体离开平台后，先失去的往往不是收入，而是由职位、组织和同事网络带来的机会入口。"
+      },
+      {
+        "title": "学张江，谁来承担“还没成功”的那些年？（下篇）",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247485874&idx=1&sn=92898132d9ce0cb550a5d84155184049&chksm=f4c977bcc3befeaa4717b6c88d66b4c80ffe8e922d27158e66886710952faa3d73a6dc3a7268#wechat_redirect",
         "category": "产业园下半场",
-        "date": "2026-05-11",
-        "excerpt": "资源讲完以后，企业还是没有被打动——问题往往不是政策不够，而是没搞清楚企业在经营什么。"
+        "date": "2026-10-21",
+        "excerpt": "长期产业能力的形成，需要有人承担“还没成功”的那些年；评价周期、投入责任和退出后的能力留存，决定一座城市能不能学会张江。"
       }
     ],
     "channels": [
       {
         "name": "公众号",
-        "value": "李凯思考笔记"
+        "value": "MICANG AI · 李凯思考笔记"
       },
       {
         "name": "视频号",
@@ -608,7 +610,8 @@
         "name": "小宇宙 / 喜马拉雅",
         "value": "凯总聊产城"
       }
-    ]
+    ],
+    "note": "11/04 与 10/28 两篇的微信外链尚未回填；点击会打开「李凯思考笔记」公众号主页。"
   },
   "contact": {
     "index": "11",
@@ -637,7 +640,7 @@
   "footer": {
     "tagline": "把复杂经验，整理成可执行系统。",
     "company": "杭州下河迷仓文化创意有限公司",
-    "copyright": "© 2026 李凯思考笔记 · MICANG AI",
+    "copyright": "© 2026 MICANG AI · 李凯思考笔记",
     "links": [
       {
         "label": "关于李凯",

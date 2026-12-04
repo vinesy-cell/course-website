@@ -327,7 +327,7 @@ function renderInsights(data) {
           </div>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.excerpt || "")}</p>
-          <span class="insight-read">阅读全文 ${iconArrow}</span>
+          <span class="insight-read">${escapeHtml(item.urlLabel || "阅读全文")} ${iconArrow}</span>
         </a>
       `,
     )
@@ -343,6 +343,9 @@ function renderInsights(data) {
       `,
     )
     .join("");
+
+  const note = document.querySelector("[data-insight-note]");
+  if (note) note.textContent = data.insights.note || "";
 
 }
 
@@ -512,7 +515,7 @@ function setupInteractions() {
 
 async function main() {
   const data = await loadData();
-  document.title = `${data.meta.siteName}｜${data.meta.title}`;
+  document.title = data.meta.title || `${data.meta.siteName}｜把 AI 放进真实业务现场`;
   renderNavigation(data);
   renderHero(data);
   renderProblems(data);

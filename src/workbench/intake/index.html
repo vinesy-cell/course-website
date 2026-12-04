@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#002A56" />
-    <meta name="description" content="李凯思考笔记案例录入工作台，支持本地保存与导出。" />
-    <title>案例录入工作台｜李凯思考笔记</title>
+    <meta name="description" content="MICANG AI 案例录入工作台，支持本地保存与导出。" />
+    <title>案例录入工作台｜MICANG AI · 李凯思考笔记</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../workbench.css" />
     <script>
@@ -25,7 +25,7 @@
         const markdown = `# 案例草稿\n\n## 客户类型或行业\n${draft.industry || "待补充"}\n\n## 遇到的问题\n${draft.problem || "待补充"}\n\n## 你做了什么\n${draft.approach || "待补充"}\n\n## 最终结果\n${draft.result || "待补充"}\n`;
         const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob); link.download = "李凯思考笔记-案例草稿.md"; link.click(); URL.revokeObjectURL(link.href);
+        link.href = URL.createObjectURL(blob); link.download = "MICANG-AI-案例草稿.md"; link.click(); URL.revokeObjectURL(link.href);
       }
       window.addEventListener("DOMContentLoaded", () => {
         const draft = readDraft(); fields.forEach((id) => { document.getElementById(id).value = draft[id] || ""; });
@@ -36,7 +36,7 @@
   </head>
   <body class="workbench-page">
     <header class="workbench-header">
-      <div class="workbench-brand"><a class="workbench-logo" href="../../" aria-label="返回首页"><span>LK</span><strong>李凯思考笔记</strong></a><span class="workbench-divider">·</span><span class="workbench-name">案例录入</span></div>
+      <div class="workbench-brand"><a class="workbench-logo" href="../../" aria-label="返回首页"><span>M</span><strong>MICANG AI</strong></a><span class="workbench-divider">·</span><span class="workbench-name">案例录入</span></div>
       <nav class="workbench-actions" aria-label="页面操作"><a href="../">回工作台 <span aria-hidden="true">→</span></a><a class="workbench-back" href="../../">回主站 <span aria-hidden="true">→</span></a></nav>
     </header>
     <main class="intake-page">
@@ -51,6 +51,6 @@
         <div class="intake-actions"><span data-save-note>尚未保存</span><button type="button" data-save>保存草稿</button><button type="button" class="button secondary" data-export>导出 Markdown</button></div>
       </form>
     </main>
-    <footer class="workbench-footer"><span>李凯思考笔记 · 案例录入工作台</span><span><a href="../">回工作台</a> · 草稿保存在本机</span></footer>
+    <footer class="workbench-footer"><span>MICANG AI · 李凯思考笔记 / 案例录入</span><span><a href="../">回工作台</a> · 草稿保存在本机</span></footer>
   </body>
 </html>

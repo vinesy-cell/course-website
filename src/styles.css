@@ -1,5 +1,5 @@
 /* ============================================================
-   李凯思考笔记 · MICANG AI
+   MICANG AI · 李凯思考笔记
    视觉系统：浙大蓝 70% / 阿里橙 20% / 飞书绿 10%
    ============================================================ */
 
@@ -3900,6 +3900,122 @@ a:hover .arrow,
 
 @media (max-width: 640px) {
   .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 授课现场：关于区下方的照片案例 ─── */
+.teaching-gallery {
+  margin-top: clamp(48px, 7vw, 88px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.teaching-gallery-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1fr);
+  gap: 18px 36px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.teaching-kicker {
+  margin: 0;
+  color: var(--orange-600);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.teaching-gallery-head p:last-child {
+  max-width: 660px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.teaching-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.teaching-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.teaching-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--blue-50);
+}
+
+.teaching-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.teaching-card strong {
+  color: var(--blue-900);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.teaching-card span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+.teaching-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.75;
+}
+
+.insight-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.footer-brand-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 900px) {
+  .teaching-gallery-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .teaching-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .teaching-grid {
     grid-template-columns: 1fr;
   }
 }

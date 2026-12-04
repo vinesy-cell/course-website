@@ -372,6 +372,7 @@ select {
 .workbench-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 18px;
   padding-bottom: 64px;
 }
@@ -904,4 +905,15 @@ select {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+.workbench-tile-desc {
+  margin-top: 7px !important;
+  color: var(--wb-ink-soft) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+.workbench-module.is-featured .workbench-tile-desc {
+  color: rgba(255, 255, 255, 0.7) !important;
 }
