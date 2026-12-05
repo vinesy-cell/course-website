@@ -2498,14 +2498,19 @@ a:hover .arrow,
 .footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: 22px 40px;
 }
 
 .footer-brand {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+}
+
+/* 让标识与“MICANG AI + 李凯思考笔记”两行对齐，tagline 单独落在下面 */
+.footer-brand .brand-mark {
+  margin-top: 9px;
 }
 
 .footer-brand strong {
@@ -2526,6 +2531,7 @@ a:hover .arrow,
   flex-wrap: wrap;
   gap: 10px 20px;
   justify-content: flex-end;
+  padding-top: 19px;
 }
 
 .footer-links a {
@@ -2864,6 +2870,7 @@ a:hover .arrow,
 
   .footer-links {
     justify-content: flex-start;
+    padding-top: 0;
   }
 }
 
