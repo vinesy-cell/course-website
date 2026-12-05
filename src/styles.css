@@ -4150,13 +4150,6 @@ a:hover .arrow,
   letter-spacing: 0.02em;
 }
 
-.teaching-note {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1.75;
-}
-
 .insight-note {
   margin: 14px 0 0;
   color: var(--muted);
