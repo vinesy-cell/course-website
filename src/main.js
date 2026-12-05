@@ -228,8 +228,6 @@ function renderCases(data) {
     )
     .join("");
   updateIssueCounters(document.querySelector("[data-cases-grid]"));
-  const note = document.querySelector("[data-cases-note]");
-  if (note) note.textContent = data.cases.note;
   const link = document.querySelector("[data-cases-link]");
   if (link && data.cases.library) {
     link.href = data.cases.library.href;
@@ -439,10 +437,6 @@ function renderInsights(data) {
       `,
     )
     .join("");
-
-  const note = document.querySelector("[data-insight-note]");
-  if (note) note.textContent = data.insights.note || "";
-
 }
 
 function renderContact(data) {
