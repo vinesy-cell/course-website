@@ -135,8 +135,8 @@ if ((data.problems?.items || []).length !== 5) {
   process.exit(1);
 }
 
-if ((data.stats?.items || []).length !== 4) {
-  console.error("数据区应有 4 项数字");
+if ((data.stats?.items || []).length !== 6) {
+  console.error("数据区应有 6 项数字");
   process.exit(1);
 }
 
