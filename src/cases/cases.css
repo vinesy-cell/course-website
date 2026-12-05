@@ -586,3 +586,84 @@
     font-size: 10px;
   }
 }
+
+/* ─── 案例页现场记录 ─────────────────────────────── */
+.case-gallery {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-gallery-inner {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 34px 0 38px;
+}
+
+.case-gallery-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.case-gallery-head .case-kicker {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--orange-600);
+}
+
+.case-gallery-head p:last-child {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.case-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-gallery figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.case-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.case-gallery figcaption {
+  padding: 9px 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 760px) {
+  .case-gallery-inner {
+    width: calc(100% - 32px);
+    padding: 24px 0 28px;
+  }
+
+  .case-gallery-head {
+    display: block;
+  }
+
+  .case-gallery-head p:last-child {
+    margin-top: 7px;
+    font-size: 10.5px;
+  }
+
+  .case-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

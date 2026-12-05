@@ -4304,3 +4304,19 @@ a:hover .arrow,
     padding-left: 12px;
   }
 }
+
+.faq-more {
+  max-width: 880px;
+  margin: 20px auto 0;
+  text-align: right;
+}
+
+.faq-more a {
+  color: var(--blue-700);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.faq-more a:hover {
+  color: var(--orange-600);
+}

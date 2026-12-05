@@ -16,6 +16,7 @@ const required = [
   "dist/site-data.json",
   "dist/knowledge.css",
   "dist/about/index.html",
+  "dist/faq/index.html",
   "dist/cases/index.html",
   "dist/cases/cases.css",
   "dist/articles/index.html",
@@ -53,6 +54,7 @@ const articlePages = (articlesData.items || [])
   .map((item) => `dist${item.path}index.html`);
 const knowledgeFiles = [
   "dist/about/index.html",
+  "dist/faq/index.html",
   "dist/cases/index.html",
   "dist/articles/index.html",
   "dist/research/external-operating-system/index.html",
@@ -271,6 +273,7 @@ const sitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "
 for (const loc of [
   "https://www.micangai.com/",
   "https://www.micangai.com/about/",
+  "https://www.micangai.com/faq/",
   "https://www.micangai.com/cases/",
   "https://www.micangai.com/research/external-operating-system/",
   "https://www.micangai.com/research/operating-pnl/",
@@ -281,8 +284,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 6 + localArticleCount) {
-  console.error(`站点地图应有 ${6 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 7 + localArticleCount) {
+  console.error(`站点地图应有 ${7 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
