@@ -441,6 +441,12 @@ function renderFooter(data) {
   document.querySelector("[data-footer-links]").innerHTML = data.footer.links
     .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
     .join("");
+
+  const footerEmail = document.querySelector("[data-footer-email]");
+  if (footerEmail && data.contact.emailBiz) {
+    footerEmail.href = `mailto:${data.contact.emailBiz}`;
+    footerEmail.textContent = `商务合作 · ${data.contact.emailBiz}`;
+  }
 }
 
 function setupInteractions() {

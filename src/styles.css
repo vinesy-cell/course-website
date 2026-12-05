@@ -2485,6 +2485,16 @@ a:hover .arrow,
   font-size: 10px;
 }
 
+.footer-email {
+  color: rgba(185, 210, 238, 0.62);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-email:hover {
+  color: var(--orange);
+}
+
 /* ─── 浮动 CTA ─────────────────────────────────────── */
 .floating-cta {
   position: fixed;
