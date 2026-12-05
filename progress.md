@@ -81,3 +81,15 @@
   - `npm run build` 与 `npm run check` 通过；本地 1440/1024/768/390px 截图检查通过。
   - 已提交 `1ea1f59 site: align public domain and brand icons` 并推送 `main`；GitHub Actions 部署成功，`https://lkaiopc.com/`、`/apple-touch-icon.png`、`/assets/og-cover.jpg`、`/sitemap.xml`、`/robots.txt` 均返回 200，线上 canonical 为 `https://lkaiopc.com/`。
   - 迁移待办：`www.micangai.com` 的 DNS 已指向 `vinesy-cell.github.io`，但 GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`；切换后再把上述域名引用统一改回 `www.micangai.com` 并重新生成分享图。
+
+- 2026-12-05 第十轮：全站内容矛盾清理
+  - 修正“培训定位”自相矛盾：关于页原写“不是做一次性的工具培训”，但服务区明确提供 3 小时认知课；改为“不是把培训做成一次性交付”，并补充“可以从认知课、诊断或具体场景直接开始，流程不是硬性前置”。
+  - 修正“诊断必须先上课”的矛盾：服务 02 原写“上完认知课，带着具体问题来”，FAQ 又写“诊断不要求先上课”；改为“不必先上认知课”，标签由“第二步/第三步”改为“可直接约/先验证”，行动提示改为“可以先约”。
+  - 修正机构背书的矛盾：信任条原写“长期服务政府、产业园区、开发平台与企业客户”，与下方“学习、认证、授课或服务过”不一致；改为“部分学习、认证、授课与服务经历”。
+  - 修正品牌语义：首页与关于页 JSON-LD 的 `brand` 从“李凯思考笔记”改为“MICANG AI”；`site.config.json` 的 `siteName` 同步为 MICANG AI，`siteTitle` 与首页主标题统一；首屏快捷导航补齐“课程”，与主导航 7 项一致。
+  - 统一渠道名称：观点区公众号值从“MICANG AI · 李凯思考笔记”改为实际账号名“李凯思考笔记”。
+  - 工作台一致性：六个模块统一为“课程与培训、我的 FDE 实践、公开案例参考、诊断工具、研究与知识产品、内容与协作”；“某 DPU 芯片公司”改为“某科技企业 · 产业情报与知识手册”，标注“匿名实践”，统计改为 `06 主题模块 / 04 实践条目 / 04 公开参考案例`，避免与“DPU 只是外部职业机会”的定位冲突。
+  - FAQ 首条从“课程只负责建立共同语言”改为“认知课负责建立共同语言和第一版场景清单”，与课程交付物一致；陪跑入口从“已经做过培训”改为“已经做过培训或工作坊”，与受众描述一致。
+  - `public/sitemap.xml` 的 `lastmod` 更新为 `2026-12-05`。
+  - `npm run build` 与 `npm run check` 通过；线上关键文案检查通过。
+  - 已提交 `d3897aa content: remove contradictions in service and brand copy` 与 `0a68972 content: align coaching entry wording`，推送 `main` 并部署成功。
