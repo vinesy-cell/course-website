@@ -32,7 +32,7 @@ function renderNavigation(data) {
   mobile.innerHTML = `
     <nav aria-label="移动端导航">${links}</nav>
     <div class="mobile-nav-actions">
-      <a class="button button--orange" href="#contact">预约认知课 ${iconArrow}</a>
+      <a class="button button--orange" href="#contact">先聊 30 分钟 ${iconArrow}</a>
     </div>
   `;
 }
@@ -58,6 +58,16 @@ function renderHero(data) {
     <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}">${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
     <a class="button button--ghost" href="${escapeHtml(hero.secondaryCta.href)}">${escapeHtml(hero.secondaryCta.label)}</a>
   `;
+
+  const callNote = document.querySelector("[data-hero-call-note]");
+  if (callNote) {
+    if (hero.callNote) {
+      callNote.textContent = hero.callNote;
+      callNote.hidden = false;
+    } else {
+      callNote.hidden = true;
+    }
+  }
 
   document.querySelector("[data-hero-badges]").innerHTML = hero.badges
     .map((badge) => `<li>${escapeHtml(badge)}</li>`)
@@ -419,6 +429,14 @@ function renderContact(data) {
   document.querySelector("[data-contact-title]").textContent = contact.title;
   document.querySelector("[data-contact-text]").textContent = contact.text;
 
+  const contactCall = document.querySelector("[data-contact-call]");
+  if (contactCall && contact.call) {
+    contactCall.innerHTML = `
+      <a class="button button--orange" href="tel:${escapeHtml(contact.phone)}">${escapeHtml(contact.call.label)} · ${escapeHtml(contact.phone)} ${iconArrow}</a>
+      <span>${escapeHtml(contact.call.note)}</span>
+    `;
+  }
+
   document.querySelector("[data-contact-agenda]").innerHTML = (contact.agenda || [])
     .map(
       (item, index) => `
@@ -466,6 +484,12 @@ function renderFooter(data) {
   document.querySelector("[data-footer-links]").innerHTML = data.footer.links
     .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
     .join("");
+
+  const footerPhone = document.querySelector("[data-footer-phone]");
+  if (footerPhone && data.contact.phone) {
+    footerPhone.href = `tel:${data.contact.phone}`;
+    footerPhone.textContent = `电话 · ${data.contact.phone}`;
+  }
 
   const footerEmail = document.querySelector("[data-footer-email]");
   if (footerEmail && data.contact.emailBiz) {

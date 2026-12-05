@@ -7,7 +7,7 @@ const modules = [
     number: "01",
     title: "课程与培训",
     label: "COURSES · TRAINING",
-    description: "从 3 小时认知课，到诊断、工作坊和陪跑。课程是入口，不是终点。",
+    description: "从一次 30 分钟沟通，到 3 小时认知课、诊断、工作坊和陪跑。课程是入口，不是终点。",
     type: "公开",
     featured: true,
     items: [
@@ -87,7 +87,7 @@ const modules = [
       { title: "公众号「李凯思考笔记」", meta: "MICANG AI 旗下 · 最新 6 篇", href: "../#insights", action: "Read" },
       { title: "视频号「凯总聊产城」", meta: "产业、园区与 AI 的短内容", href: "../#insights", action: "View" },
       { title: "近期观点", meta: "AI 进产业 · 城市产业 · 产业园下半场", href: "../#insights", action: "Browse" },
-      { title: "预约 3 小时认知课", meta: "1 万/场起 · 先建立共同语言", href: "../#contact", action: "Book" },
+      { title: "先聊 30 分钟", meta: "不收费 · 先判断值不值得做", href: "../#contact", action: "Talk" },
       { title: "发来一个真实问题", meta: "先判断问题属于认知、流程、数据还是组织", href: "../#contact", action: "Start" },
     ],
   },
