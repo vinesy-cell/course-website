@@ -31,7 +31,6 @@ function renderNavigation(data) {
     <nav aria-label="移动端导航">${links}</nav>
     <div class="mobile-nav-actions">
       <a class="button button--orange" href="#contact">预约认知课 ${iconArrow}</a>
-      <a class="mobile-nav-workbench" href="./workbench/">进入个人工作台 ${iconArrow}</a>
     </div>
   `;
 }
@@ -167,6 +166,38 @@ function renderWork(data) {
       `,
     )
     .join("");
+}
+
+function renderCases(data) {
+  renderSectionHead("cases", data.cases);
+  const items = data.cases.items.filter((item) => item.featured).slice(0, 3);
+  document.querySelector("[data-cases-grid]").innerHTML = items
+    .map(
+      (item) => `
+        <article class="case-card" data-reveal>
+          <div class="case-top">
+            <span class="case-no">${escapeHtml(item.no)}</span>
+            <span class="chip tone-orange">${escapeHtml(item.tag)}</span>
+          </div>
+          <p class="case-client">${escapeHtml(item.client)}</p>
+          <h3>${item.titleLines ? item.titleLines.map((line) => escapeHtml(line)).join("<br />") : escapeHtml(item.title)}</h3>
+          <p class="case-summary">${escapeHtml(item.summary)}</p>
+          <p class="case-result"><span>结果</span><strong>${escapeHtml(item.result)}</strong></p>
+          <div class="case-card-foot">
+            <span>公开案例参考</span>
+            <a href="${escapeHtml(item.href)}" aria-label="阅读案例：${escapeHtml(item.title)}">${iconArrow}</a>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+  const note = document.querySelector("[data-cases-note]");
+  if (note) note.textContent = data.cases.note;
+  const link = document.querySelector("[data-cases-link]");
+  if (link && data.cases.library) {
+    link.href = data.cases.library.href;
+    link.innerHTML = `${escapeHtml(data.cases.library.label)} ${iconArrow}`;
+  }
 }
 
 function renderMethod(data) {
@@ -525,6 +556,7 @@ async function main() {
   renderAbout(data);
   renderServices(data);
   renderWork(data);
+  renderCases(data);
   renderCourses(data);
   renderResearch(data);
   renderInsights(data);

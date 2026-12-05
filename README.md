@@ -1,6 +1,6 @@
-# 李凯个人网站与工作台
+# 李凯个人网站
 
-这是 `lkaiopc.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口，对内保留个人工作台与知识资产页。
+这是 `lkaiopc.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口。原个人工作台已退出公开导航，只保留 `noindex` 内部页与知识资产页。
 
 > 计划迁移域名：`www.micangai.com`。DNS 已就绪，但 GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`，切换前对外只使用 `lkaiopc.com`。
 
@@ -40,9 +40,10 @@ npm run robot          # 启动本地网站后台（4174）
 
 - 首页：`src/index.html` + `src/main.js` + `src/styles.css`
 - 关于页：`src/about/index.html` + `src/knowledge.css`
+- 案例库：`src/cases/` + `src/cases/cases.css`
 - 研究页：`src/research/`
-- 工作台：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
-- 站点配置：`site.config.json`（价格默认不公开）
+- 工作台（内部保留，不对外链接）：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
+- 站点配置：`site.config.json`；价格是否公开由 `content/site-data.json` 的 `meta.publicPrices` 控制。
 
 ## 视觉规范
 
@@ -54,7 +55,8 @@ npm run robot          # 启动本地网站后台（4174）
 
 ## 默认公开边界
 
-- 不公开数字价格。
+- 公开四条服务线的起步价，最终以书面方案为准。
 - 不公开未授权客户名称、项目数据和效果数字。
+- 案例库中的外部案例明确标注来源与原文链接，不写成李凯的交付记录。
 - 研究框架标注成熟度，不包装成已规模验证的平台。
 - 未核实数字不上网站。

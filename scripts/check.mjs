@@ -15,6 +15,8 @@ const required = [
   "dist/site-data.json",
   "dist/knowledge.css",
   "dist/about/index.html",
+  "dist/cases/index.html",
+  "dist/cases/cases.css",
   "dist/research/external-operating-system/index.html",
   "dist/research/operating-pnl/index.html",
   "dist/robots.txt",
@@ -41,6 +43,7 @@ const data = JSON.parse(
 const serialized = JSON.stringify(data);
 const knowledgeFiles = [
   "dist/about/index.html",
+  "dist/cases/index.html",
   "dist/research/external-operating-system/index.html",
   "dist/research/operating-pnl/index.html",
 ].map((file) => fs.readFileSync(path.join(projectRoot, file), "utf8"));
@@ -89,6 +92,7 @@ const requiredText = [
   ["服务与合作", data.services?.title],
   ["课程地图", data.courses?.title],
   ["研究框架", data.research?.title],
+  ["公开案例", data.cases?.title],
   ["关于李凯", data.about?.title],
   ["近期观点", data.insights?.title],
   ["联系", data.contact?.title],
@@ -131,6 +135,21 @@ if ((data.courses?.items || []).length < 6) {
   process.exit(1);
 }
 
+if ((data.cases?.items || []).length !== 6) {
+  console.error("公开案例库应有 6 个案例");
+  process.exit(1);
+}
+
+if ((data.cases?.items || []).some((item) => !/^\.\/cases\/#[a-z0-9-]+$/.test(item.href || "") || !/^https:\/\//.test(item.source || ""))) {
+  console.error("公开案例缺少站内锚点或原文链接");
+  process.exit(1);
+}
+
+if ((data.navigation || []).some((item) => String(item.href || "").includes("workbench")) || (data.footer?.links || []).some((item) => String(item.href || "").includes("workbench"))) {
+  console.error("公开导航不应再出现工作台入口");
+  process.exit(1);
+}
+
 if ((data.research?.items || []).length < 2) {
   console.error("研究框架至少应有 2 个框架");
   process.exit(1);
@@ -162,7 +181,7 @@ if (!data.meta?.company?.includes("杭州下河迷仓文化创意有限公司"))
 }
 
 const mainHtml = fs.readFileSync(path.join(projectRoot, "dist", "index.html"), "utf8");
-for (const anchor of ["problems", "method", "stats", "about", "services", "work", "courses", "research", "insights", "faq", "contact"]) {
+for (const anchor of ["problems", "method", "stats", "about", "services", "work", "cases", "courses", "research", "insights", "faq", "contact"]) {
   if (!mainHtml.includes(`id="${anchor}"`)) {
     console.error(`首页缺少章节锚点：#${anchor}`);
     process.exit(1);

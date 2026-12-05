@@ -26,6 +26,10 @@
       "href": "#services"
     },
     {
+      "label": "案例",
+      "href": "#cases"
+    },
+    {
       "label": "课程",
       "href": "#courses"
     },
@@ -52,8 +56,8 @@
       "href": "#contact"
     },
     "secondaryCta": {
-      "label": "先看我的工作方法",
-      "href": "#method"
+      "label": "先看 6 个公开案例",
+      "href": "#cases"
     },
     "portrait": "assets/hero-portrait.webp",
     "portraitCaption": {
@@ -106,6 +110,10 @@
       {
         "label": "服务与合作",
         "href": "#services"
+      },
+      {
+        "label": "案例",
+        "href": "#cases"
       },
       {
         "label": "课程",
@@ -351,8 +359,99 @@
     },
     "priceNote": "1 万为 3 小时标准场；半天、全天、人数与交付物另计。以上为起步价，最终以书面方案为准。"
   },
-  "courses": {
+  "cases": {
     "index": "07",
+    "label": "FDE CASE NOTES",
+    "title": "先看案例，再看方法。",
+    "intro": "六个公开案例，来自传统制造、园区运营、国企培训、上市公司商机、企业服务和高校社团。重点不是看别人用了什么工具，而是看问题怎么被重新定义、流程怎么被接起来。",
+    "note": "案例来自陈灵军的公开 FDE 案例库，按我的框架做了压缩和重写；不是我的交付记录。每个案例都附原文链接。",
+    "library": {
+      "label": "查看全部 6 个案例",
+      "href": "./cases/"
+    },
+    "items": [
+      {
+        "no": "CASE 01",
+        "tag": "传统制造",
+        "title": "浙南建材厂：微信报单变成自动发货单",
+        "client": "浙南区域中型建材生产厂，主营管材、板材、五金等工程类建材。",
+        "summary": "把电话/微信报单、手工抄单、Excel 对账，改成客户手机下单、后台自动审核、发货单自动打印的一条链路。",
+        "result": "订单处理效率提升 90%+",
+        "href": "./cases/#building-materials",
+        "source": "https://chenlingjun.com/fde/cases/building-materials-digital-transformation/",
+        "featured": true,
+        "titleLines": [
+          "浙南建材厂：",
+          "微信报单变成自动发货单"
+        ]
+      },
+      {
+        "no": "CASE 02",
+        "tag": "园区运营",
+        "title": "创业陪跑空间：把三端协作收进一套系统",
+        "client": "某创业陪跑空间，连接创业者、空间运营方与政府管理部门。",
+        "summary": "把创业者小程序、空间运营后台、政府监管端接起来：找空间、匹配政策、申请入驻、政策代办、补贴审核和空间评级放进同一条链路。",
+        "result": "创业者、空间、政府 3 端协同",
+        "href": "./cases/#startup-space",
+        "source": "https://chenlingjun.com/fde/cases/entrepreneurship-space-platform/",
+        "featured": true,
+        "titleLines": [
+          "创业陪跑空间：",
+          "三端协作收进一套系统"
+        ]
+      },
+      {
+        "no": "CASE 03",
+        "tag": "国企培训",
+        "title": "国企培训业务：5 人团队跑完整条链路",
+        "client": "某国企下属培训业务事业部，约 5 人团队，承担集团内外部培训项目。",
+        "summary": "课程发起、师资调配、教室车辆、学员、问卷、绩效核算收进一套系统，流程节点自动留痕，AI 生成学员手册和分析报告。",
+        "result": "全流程在线协同，减少重复统计",
+        "href": "./cases/#state-owned-training",
+        "source": "https://chenlingjun.com/fde/cases/state-owned-training-system/",
+        "featured": true,
+        "titleLines": [
+          "国企培训业务：",
+          "5 人团队跑完整条链路"
+        ]
+      },
+      {
+        "no": "CASE 04",
+        "tag": "上市公司",
+        "title": "镍行业上市公司：招投标信息变成每日商机雷达",
+        "client": "某镍行业上市公司，业务覆盖镍资源、冶炼加工与新能源电池原材料。",
+        "summary": "多个平台的招投标信息自动抓取，规则初筛后再用 AI 做匹配度评分，每天推给对应销售。",
+        "result": "从人工搜索变成每日分级推送",
+        "href": "./cases/#nickel-tender",
+        "source": "https://chenlingjun.com/fde/cases/nickel-tender-assistant/",
+        "featured": false
+      },
+      {
+        "no": "CASE 05",
+        "tag": "企业服务",
+        "title": "企业总部装修：2–3 天的报告压到分钟级",
+        "client": "某企业总部装修服务商，客户包括 DeepSeek、群核科技等科技企业。",
+        "summary": "问卷导入后自动解析关键维度，生成雷达图、ROI 测算和 PDF 报告，销售拿着同一份报告去谈客户。",
+        "result": "报告从 2–3 天到分钟级",
+        "href": "./cases/#office-insight",
+        "source": "https://chenlingjun.com/fde/cases/office-insight-report/",
+        "featured": false
+      },
+      {
+        "no": "CASE 06",
+        "tag": "高校社团",
+        "title": "浙大 MBA 俱乐部：一场活动的内容链，一个人跑完",
+        "client": "浙江大学 MBA 跨界创新俱乐部，活动由学生团队兼职运营。",
+        "summary": "嘉宾亮点、海报、宣传文案、通讯稿、精华分发放进同一个工作台，活动素材不再散落在群聊里。",
+        "result": "5 类活动内容，一人闭环",
+        "href": "./cases/#zju-mba",
+        "source": "https://chenlingjun.com/fde/cases/zju-mba-event-workbench/",
+        "featured": false
+      }
+    ]
+  },
+  "courses": {
+    "index": "08",
     "label": "课程地图",
     "title": "从认知建立，到场景落地",
     "intro": "六个方向，按对象、行业和交付时长组合。每个方向都从真实业务任务出发，不按工具清单讲；课后留下模板、清单或最小 Demo。",
@@ -430,10 +529,10 @@
         ]
       }
     ],
-    "note": "完整课程目录、课程大纲与定制组合在个人工作台中持续更新。"
+    "note": "完整课程目录、课程大纲与定制组合可联系获取。"
   },
   "research": {
-    "index": "08",
+    "index": "09",
     "label": "研究框架",
     "title": "把问题整理成可讨论的框架",
     "intro": "这些是正在真实项目中验证的研究框架，不是已经跑通的成熟平台。它们用于问题诊断和项目讨论，也用于判断 AI 应该接在哪一层。",
@@ -551,7 +650,7 @@
     "role": "MICANG AI 创始人 / 李凯思考笔记主理人"
   },
   "insights": {
-    "index": "09",
+    "index": "10",
     "label": "近期观点",
     "title": "把正在思考的问题公开出来",
     "intro": "这里的文章来自 MICANG AI 旗下内容品牌「李凯思考笔记」，主要记录 AI 进产业、产业园下半场和组织变化。",
@@ -616,7 +715,7 @@
     "note": "只选能直接打开公众号原文的 6 篇；新文章会继续补进来。"
   },
   "contact": {
-    "index": "11",
+    "index": "12",
     "label": "怎么开始",
     "title": "先约认知课，或先聊 30 分钟。",
     "text": "不用先准备完整材料，也不用先做完整方案；可以先按公开的起步价判断量级。把你现在最头疼的那个业务问题带来，我们先判断它属于认知、流程、数据还是组织问题。",
@@ -649,8 +748,8 @@
         "href": "./about/"
       },
       {
-        "label": "个人工作台",
-        "href": "./workbench/"
+        "label": "案例库",
+        "href": "./cases/"
       },
       {
         "label": "企业外部操作系统",
@@ -777,7 +876,7 @@
     ]
   },
   "faq": {
-    "index": "10",
+    "index": "11",
     "label": "常见问题",
     "title": "决定之前，先把这些问题说清楚。",
     "intro": "如果你关心的不是这几个问题，也可以直接发来。",
