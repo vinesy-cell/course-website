@@ -106,3 +106,9 @@
   - `.section-intro` 与居中区块简介行宽从 500/700px 调到 840px，解决工作方法、课程区一句话被拆成孤字或半个词的问题；390px 移动端无横向溢出。
   - `npm run build` 与 `npm run check` 通过；本地 1440px、390px 与线上 `https://lkaiopc.com/` 已截图验收。
   - 已提交 `f017ffb content: sharpen homepage and course copy` 与 `03f42e1 content: tighten course card copy`，推送 `main` 并部署成功。
+
+- 2026-12-05 第十二轮：首屏构图与“浙大系”定位统一
+  - 首屏人物从贴住视口右边缘收回到 1240px 内容容器：桌面端 `right` 与容器右边界对齐，宽度 `min(56%, 860px)`，右侧加 10% 渐隐，避免原图右臂硬切边；移动端构图未改。1920/1440/1024/390px 截图验收，整体视觉重心回到页面中线。提交 `daa9769 style: center hero portrait within content width`。
+  - 首屏身份句从“AI 企业应用实践专家”改为“浙大系 AI 企业应用实践专家”，先在首页落地；随后按要求全站统一：首页与关于页的 meta description、OG/Twitter 文案、JSON-LD `jobTitle`、图片 alt、`noscript` 标题，以及关于页的角色行、资历标签和 QUICK FACTS，全部改为“浙大系 AI 企业应用实践专家”。提交 `0cc44a2`、`2f0842a`。
+  - 重绘 `public/assets/og-cover.jpg` 底部身份行，保留原封面版式与网格，只把“AI 企业应用实践专家 · 浙江大学 MBA”替换为“浙大系 AI 企业应用实践专家 · 浙江大学 MBA”；仍为 1200×630。
+  - `npm run build` 与 `npm run check` 通过；本地 1920/1440/1024/390px 首页与关于页截图检查通过；线上 `https://lkaiopc.com/`、`/about/` 文案与分享图已核验。
