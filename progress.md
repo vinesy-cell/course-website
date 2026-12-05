@@ -111,4 +111,5 @@
   - 首屏人物从贴住视口右边缘收回到 1240px 内容容器：桌面端 `right` 与容器右边界对齐，宽度 `min(56%, 860px)`，右侧加 10% 渐隐，避免原图右臂硬切边；移动端构图未改。1920/1440/1024/390px 截图验收，整体视觉重心回到页面中线。提交 `daa9769 style: center hero portrait within content width`。
   - 首屏身份句从“AI 企业应用实践专家”改为“浙大系 AI 企业应用实践专家”，先在首页落地；随后按要求全站统一：首页与关于页的 meta description、OG/Twitter 文案、JSON-LD `jobTitle`、图片 alt、`noscript` 标题，以及关于页的角色行、资历标签和 QUICK FACTS，全部改为“浙大系 AI 企业应用实践专家”。提交 `0cc44a2`、`2f0842a`。
   - 重绘 `public/assets/og-cover.jpg` 底部身份行，保留原封面版式与网格，只把“AI 企业应用实践专家 · 浙江大学 MBA”替换为“浙大系 AI 企业应用实践专家 · 浙江大学 MBA”；仍为 1200×630。
+  - 关于页角色行拆成“浙大系 AI 企业应用实践专家 / MICANG AI 创始人 / 李凯思考笔记主理人”三行，避免 1024px 下把“李凯思考笔记主理人”拆成“思考笔/记主理人”；`.profile-role` 加 `word-break: keep-all`，保持中文词组完整。
   - `npm run build` 与 `npm run check` 通过；本地 1920/1440/1024/390px 首页与关于页截图检查通过；线上 `https://lkaiopc.com/`、`/about/` 文案与分享图已核验。

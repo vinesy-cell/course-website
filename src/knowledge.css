@@ -486,6 +486,7 @@ a:hover {
   color: var(--blue-800);
   font-size: 14px;
   font-weight: 650;
+  word-break: keep-all;
 }
 
 .profile-lead {
