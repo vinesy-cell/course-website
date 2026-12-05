@@ -350,8 +350,11 @@ function renderInsights(data) {
   document.querySelector("[data-insight-grid]").innerHTML = data.insights.items
     .slice(0, 6)
     .map(
-      (item) => `
-        <a class="insight-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener" data-reveal>
+      (item) => {
+        const href = item.href || item.url || "#";
+        const isExternal = /^https?:\/\//.test(href);
+        return `
+        <a class="insight-card" href="${escapeHtml(href)}"${isExternal ? ' target="_blank" rel="noopener"' : ""} data-reveal>
           <div class="insight-meta">
             <span class="chip tone-blue">${escapeHtml(item.category)}</span>
             <time>${escapeHtml(item.date)}</time>
@@ -360,7 +363,8 @@ function renderInsights(data) {
           <p>${escapeHtml(item.excerpt || "")}</p>
           <span class="insight-read">${escapeHtml(item.urlLabel || "阅读全文")} ${iconArrow}</span>
         </a>
-      `,
+      `;
+      },
     )
     .join("");
 

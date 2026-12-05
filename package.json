@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "content:sync": "node scripts/sync-content.mjs",
+    "articles:generate": "python3 scripts/generate-articles.py",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "dev": "node scripts/dev-server.mjs",

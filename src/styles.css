@@ -4138,6 +4138,16 @@ a:hover .arrow,
   line-height: 1.7;
 }
 
+.insight-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.insight-all .text-link {
+  font-size: 12px;
+}
+
 .footer-brand-sub {
   display: block;
   margin-top: 3px;

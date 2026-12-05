@@ -17,6 +17,9 @@ const required = [
   "dist/about/index.html",
   "dist/cases/index.html",
   "dist/cases/cases.css",
+  "dist/articles/index.html",
+  "dist/articles/articles.css",
+  "dist/articles.json",
   "dist/research/external-operating-system/index.html",
   "dist/research/operating-pnl/index.html",
   "dist/robots.txt",
@@ -41,11 +44,19 @@ const data = JSON.parse(
   fs.readFileSync(path.join(projectRoot, "dist", "site-data.json"), "utf8"),
 );
 const serialized = JSON.stringify(data);
+const articlesData = JSON.parse(
+  fs.readFileSync(path.join(projectRoot, "dist", "articles.json"), "utf8"),
+);
+const articlePages = (articlesData.items || [])
+  .filter((item) => item.local)
+  .map((item) => `dist${item.path}index.html`);
 const knowledgeFiles = [
   "dist/about/index.html",
   "dist/cases/index.html",
+  "dist/articles/index.html",
   "dist/research/external-operating-system/index.html",
   "dist/research/operating-pnl/index.html",
+  ...articlePages,
 ].map((file) => fs.readFileSync(path.join(projectRoot, file), "utf8"));
 
 if (knowledgeFiles.some((html) => html.includes("内部待审项") || html.includes("publish: false"))) {
@@ -63,8 +74,10 @@ if (data.meta?.sourceRoot || serialized.includes("/Users/")) {
   process.exit(1);
 }
 
-if ((data.insights?.items || []).some((item) => !/^https?:\/\//.test(item.url || ""))) {
-  console.error("近期观点中存在无效公开链接");
+const validInsightHref = (value) =>
+  /^https?:\/\//.test(value || "") || /^\.\/articles\/[a-z0-9-]+\/$/.test(value || "");
+if ((data.insights?.items || []).some((item) => !validInsightHref(item.href || item.url))) {
+  console.error("近期文章中存在无效公开链接");
   process.exit(1);
 }
 
@@ -94,7 +107,7 @@ const requiredText = [
   ["研究框架", data.research?.title],
   ["公开案例", data.cases?.title],
   ["关于李凯", data.about?.title],
-  ["近期观点", data.insights?.title],
+  ["近期文章", data.insights?.title],
   ["联系", data.contact?.title],
 ];
 
@@ -142,6 +155,116 @@ if ((data.cases?.items || []).length !== 6) {
 
 if ((data.cases?.items || []).some((item) => !/^\.\/cases\/#[a-z0-9-]+$/.test(item.href || "") || !/^https:\/\//.test(item.source || ""))) {
   console.error("公开案例缺少站内锚点或原文链接");
+  process.exit(1);
+}
+
+const expectedArticleCounts = {
+  "产业园下半场": 26,
+  "AI 进产业": 21,
+  "城市产业笔记": 11,
+  "OPC与学习转型": 5,
+};
+if (articlesData.meta?.count !== 63 || (articlesData.items || []).length !== 63) {
+  console.error("文章库应包含 63 篇公开文章");
+  process.exit(1);
+}
+if ((articlesData.categories || []).length !== 4) {
+  console.error("文章库应有 4 个栏目");
+  process.exit(1);
+}
+for (const category of articlesData.categories || []) {
+  if (category.count !== expectedArticleCounts[category.name]) {
+    console.error(`栏目数量不正确：${category.name}`);
+    process.exit(1);
+  }
+}
+if ((articlesData.items || []).filter((item) => item.local).length !== 21) {
+  console.error("站内全文应为 21 篇");
+  process.exit(1);
+}
+if ((articlesData.items || []).filter((item) => !item.local).length !== 42) {
+  console.error("公众号原文链接应为 42 篇");
+  process.exit(1);
+}
+for (const item of articlesData.items || []) {
+  if (!item.title || !item.date || !item.category || !item.summary || !item.path) {
+    console.error(`文章元数据不完整：${item.title || "(无标题)"}`);
+    process.exit(1);
+  }
+  if (item.local) {
+    if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(item.slug)) {
+      console.error(`站内文章路径不合法：${item.path}`);
+      process.exit(1);
+    }
+  } else if (!/^https:\/\//.test(item.external || "")) {
+    console.error(`公众号文章缺少原文链接：${item.title}`);
+    process.exit(1);
+  }
+  if (`${item.title}${item.summary}${item.path}`.includes("/Users/")) {
+    console.error("文章库数据泄露本地路径");
+    process.exit(1);
+  }
+}
+const articleHub = fs.readFileSync(path.join(projectRoot, "dist", "articles", "index.html"), "utf8");
+if ((articleHub.match(/data-index="\d+"/g) || []).length !== 63) {
+  console.error("文章库页面应有 63 张文章卡");
+  process.exit(1);
+}
+for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]) {
+  if (!articleHub.includes(marker)) {
+    console.error(`文章库页面缺少：${marker}`);
+    process.exit(1);
+  }
+}
+for (const item of (articlesData.items || []).filter((item) => item.local)) {
+  const html = fs.readFileSync(path.join(projectRoot, "dist", item.path.replace(/^\//, ""), "index.html"), "utf8");
+  for (const marker of ['<div class="article-body">', 'rel="canonical"', "站内全文按发布前原稿整理", "回到文章库"]) {
+    if (!html.includes(marker)) {
+      console.error(`文章页缺少必要内容：${item.path} ${marker}`);
+      process.exit(1);
+    }
+  }
+  const banned = ["/Users/", "MAXNOTE", "不公开", "朋友圈转发", "标题备选", "发布前核验", "配图说明"];
+  const hit = banned.find((word) => html.includes(word));
+  if (hit) {
+    console.error(`文章页包含内部内容：${item.path} ${hit}`);
+    process.exit(1);
+  }
+}
+const sitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "utf8");
+for (const loc of [
+  "https://lkaiopc.com/",
+  "https://lkaiopc.com/about/",
+  "https://lkaiopc.com/cases/",
+  "https://lkaiopc.com/research/external-operating-system/",
+  "https://lkaiopc.com/research/operating-pnl/",
+  "https://lkaiopc.com/articles/",
+]) {
+  if (!sitemap.includes(`<loc>${loc}</loc>`)) {
+    console.error(`站点地图缺少：${loc}`);
+    process.exit(1);
+  }
+}
+if ((sitemap.match(/<loc>/g) || []).length !== 27) {
+  console.error("站点地图应有 27 个公开 URL");
+  process.exit(1);
+}
+for (const item of (articlesData.items || []).filter((item) => item.local)) {
+  if (!sitemap.includes(`https://lkaiopc.com${item.path}`)) {
+    console.error(`站点地图缺少文章页：${item.path}`);
+    process.exit(1);
+  }
+}
+if ((data.insights?.items || []).length !== 6 || (data.insights.items || []).some((item) => !item.href)) {
+  console.error("首页近期文章应为 6 篇且都带链接");
+  process.exit(1);
+}
+if (!(data.navigation || []).some((item) => item.label === "文章" && item.href === "./articles/")) {
+  console.error("首页导航缺少文章库入口");
+  process.exit(1);
+}
+if (!(data.footer?.links || []).some((item) => item.href === "./articles/")) {
+  console.error("页脚缺少文章库入口");
   process.exit(1);
 }
 

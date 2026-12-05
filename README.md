@@ -16,6 +16,9 @@
 
 ```text
 content/site-data.json     全站内容单一事实源
+content/articles.json      文章库公开数据（63 篇，含 21 篇站内全文）
+src/articles/              /articles/ 文章库与 21 个站内文章页
+scripts/generate-articles.py  从 MaxNote 公众号归档生成文章库
   -> scripts/build.mjs
   -> dist 静态网站（src + public + content）
   -> Git 推送
@@ -27,8 +30,9 @@ content/site-data.json     全站内容单一事实源
 ## 常用命令
 
 ```bash
+npm run articles:generate  # 从 MaxNote 公众号归档生成文章库（会同步首页最新 6 篇）
 npm run build          # 构建 dist
-npm run check          # 校验关键文案、服务、课程、研究框架、禁用口径
+npm run check          # 校验关键文案、服务、课程、研究框架、文章库与禁用口径
 npm run dev            # 本地预览（127.0.0.1:4173）
 npm run publish        # content:sync -> build -> check -> commit -> push
 npm run robot          # 启动本地网站后台（4174）
@@ -38,7 +42,10 @@ npm run robot          # 启动本地网站后台（4174）
 
 优先编辑 `content/site-data.json`，再改 `src/main.js` 的渲染逻辑与对应页面样式。
 
+文章库不手写 HTML：`scripts/generate-articles.py` 读取 MaxNote 的公众号归档索引与 21 篇发布前原稿，生成 `content/articles.json`、`src/articles/index.html` 和 21 个站内文章页。原稿里的“发布前核验清单”“朋友圈转发语”“标题备选”“资料说明”“配图说明”和本地图片路径会在生成时清洗，不进入公开页面。
+
 - 首页：`src/index.html` + `src/main.js` + `src/styles.css`
+- 文章库：`content/articles.json` + `src/articles/`；源稿更新后运行 `npm run articles:generate`
 - 关于页：`src/about/index.html` + `src/knowledge.css`
 - 案例库：`src/cases/` + `src/cases/cases.css`
 - 研究页：`src/research/`

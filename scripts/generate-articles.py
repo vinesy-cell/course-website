@@ -1,0 +1,852 @@
+#!/usr/bin/env python3
+"""Generate the public article library and local article pages from MaxNote.
+
+The MaxNote vault is local source material. Only cleaned article metadata and
+public article bodies are written into the repository; no local paths are
+published in content/articles.json or the generated HTML.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+import os
+import re
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MAXNOTE = (
+    Path.home()
+    / "Documents"
+    / "MAXNOTE"
+    / "01_MICANG AI"
+    / "09_品牌与内容资源"
+    / "02_内容与文章"
+    / "01_内容平台"
+    / "01_公众号"
+)
+MAXNOTE = Path(os.environ.get("MAXNOTE_GZH", str(DEFAULT_MAXNOTE)))
+ARCHIVE_INDEX = MAXNOTE / "03_已发布归档" / "00_Index.md"
+SITE_DATA = ROOT / "content" / "site-data.json"
+OUT_JSON = ROOT / "content" / "articles.json"
+OUT_DIR = ROOT / "src" / "articles"
+SITE_URL = "https://lkaiopc.com"
+TODAY = date.today().isoformat()
+
+ARTICLE_TITLE_SCRIPT = r"""<script>
+(function () {
+  if (!window.Intl || !Intl.Segmenter || window.innerWidth > 720) return;
+  var nodes = document.querySelectorAll('.article-article h1');
+  var segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+  nodes.forEach(function (node) {
+    var text = (node.textContent || '').trim();
+    if (!text) return;
+    var words = [];
+    Array.from(segmenter.segment(text)).forEach(function (part) {
+      var value = part.segment;
+      if (!value) return;
+      if (/^[\s，。；：！？、”“‘’（）《》〈〉·—…]+$/.test(value) && words.length) {
+        words[words.length - 1] += value;
+      } else {
+        words.push(value);
+      }
+    });
+    var compact = [];
+    words.forEach(function (word) {
+      var last = compact.length ? compact[compact.length - 1] : '';
+      if ([...word].length === 1 && [...last].length > 0 && [...last].length < 8 && !/[，。！？、；：]$/.test(last)) {
+        compact[compact.length - 1] = last + word;
+      } else {
+        compact.push(word);
+      }
+    });
+    node.textContent = '';
+    compact.forEach(function (word, index) {
+      var span = document.createElement('span');
+      span.className = 'title-seg';
+      span.textContent = word;
+      node.appendChild(span);
+      if (index < compact.length - 1) node.appendChild(document.createElement('wbr'));
+    });
+  });
+})();
+</script>"""
+
+CATEGORY_ORDER = ["产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]
+CATEGORY_META = {
+    "产业园下半场": {
+        "id": "park",
+        "index": "01",
+        "short": "园区从空间转向经营能力",
+        "description": "空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。",
+        "color": "#0b5cab",
+    },
+    "AI 进产业": {
+        "id": "ai",
+        "index": "02",
+        "short": "AI 进入业务现场之后",
+        "description": "AI 进入企业真实业务现场后的分工、责任、工具治理与组织能力，不写工具清单，写落地判断。",
+        "color": "#e85d00",
+    },
+    "城市产业笔记": {
+        "id": "city",
+        "index": "03",
+        "short": "城市如何形成长期产业能力",
+        "description": "城市招商、产业培育、制度供给与出海。看一座城市怎样把一次试点变成下一轮产业能力。",
+        "color": "#15803d",
+    },
+    "OPC与学习转型": {
+        "id": "opc",
+        "index": "04",
+        "short": "离开平台之后，能力如何被看见",
+        "description": "一人公司、职业安全感，以及学习如何从“知道了”变成真正可用的能力。",
+        "color": "#003f88",
+    },
+}
+
+# The 21 articles without a public WeChat URL in the archive have full drafts.
+# Keys are (published date, canonical column).
+LOCAL_DRAFTS = {
+    ("2026-10-21", "产业园下半场"): "03_已发布归档/02_归档包/125_已发布归档_2026-10_单篇_学张江承担_正文与配图/02_下篇_学张江谁来承担还没成功的那些年.md",
+    ("2026-08-05", "产业园下半场"): "03_已发布归档/02_归档包/114_已发布归档_2026-08_四大栏目周包_第32周/02 园区留住企业，最难的不是把服务做多，而是持续理解它的下一步.md",
+    ("2026-07-22", "产业园下半场"): "03_已发布归档/02_归档包/111_已发布归档_2026-07_四大栏目周包_第30周/02 园区真正要管住的，不是服务动作，而是企业问题有没有闭环.md",
+    ("2026-07-15", "产业园下半场"): "03_已发布归档/02_归档包/110_已发布归档_2026-07_四大栏目周包_第29周/02 园区服务可以交给生态伙伴，但企业关系不能一起外包.md",
+    ("2026-06-10", "产业园下半场"): "03_已发布归档/02_归档包/101_已发布归档_2026-06_四大栏目周包_第23周/02 产业园区下半场：当企业成长逻辑改变，园区价值必须重新定义.md",
+    ("2026-06-03", "产业园下半场"): "03_已发布归档/02_归档包/100_已发布归档_2026-06_四大栏目周包_第22周/02 园区下半场，最该补的不是资源，而是外部能力接口.md",
+    ("2026-11-18", "AI 进产业"): "03_已发布归档/02_归档包/123_已发布归档_2026-11_单篇_FDE本事留在企业_正文与配图/2026-11-12_FDE做到最后为什么还得把本事留在企业里_待审.md",
+    ("2026-11-11", "AI 进产业"): "03_已发布归档/02_归档包/122_已发布归档_2026-11_单篇_AI工具退出_正文与配图/2026-10-26_AI工具越做越多公司为什么还要主动关掉一些_待审.md",
+    ("2026-07-31", "AI 进产业"): "03_已发布归档/02_归档包/112_已发布归档_2026-07_四大栏目周包_第31周/03 企业用AI，最缺的不是更多场景，而是一个对结果负责的人.md",
+    ("2026-07-20", "AI 进产业"): "03_已发布归档/02_归档包/111_已发布归档_2026-07_四大栏目周包_第30周/01 AI不是替你复盘，而是逼组织把复盘做成系统.md",
+    ("2026-07-13", "AI 进产业"): "03_已发布归档/02_归档包/110_已发布归档_2026-07_四大栏目周包_第29周/01 AI可以参与判断，但不能成为责任的终点.md",
+    ("2026-06-08", "AI 进产业"): "03_已发布归档/02_归档包/101_已发布归档_2026-06_四大栏目周包_第23周/01 AI时代，真正稀缺的不是执行力，而是组织力.md",
+    ("2026-06-01", "AI 进产业"): "03_已发布归档/02_归档包/100_已发布归档_2026-06_四大栏目周包_第22周/01 当 AI 把“做出来”变得容易，创业最稀缺的反而是判断力.md",
+    ("2026-11-04", "城市产业笔记"): "03_已发布归档/02_归档包/127_已发布归档_2026-11_单篇_中国企业到越南_正文与配图/公众号文章优化稿-中国企业到越南真正要重建的是什么.md",
+    ("2026-10-14", "城市产业笔记"): "03_已发布归档/02_归档包/124_已发布归档_2026-10_单篇_张江后劲_正文与配图/01_上篇_张江的后劲究竟从哪里来.md",
+    ("2026-07-27", "城市产业笔记"): "03_已发布归档/02_归档包/112_已发布归档_2026-07_四大栏目周包_第31周/01 城市产业竞争，最容易被忽略的不是政策力度，而是兑现规则和退出机制.md",
+    ("2026-07-24", "城市产业笔记"): "03_已发布归档/02_归档包/111_已发布归档_2026-07_四大栏目周包_第30周/03 城市真正要争的，不只是项目落地，而是把每一次试点变成下一轮产业能力.md",
+    ("2026-07-17", "城市产业笔记"): "03_已发布归档/02_归档包/110_已发布归档_2026-07_四大栏目周包_第29周/03 产业基金不能替代产业运营：钱投下去以后，谁来把企业接住？.md",
+    ("2026-06-12", "城市产业笔记"): "03_已发布归档/02_归档包/101_已发布归档_2026-06_四大栏目周包_第23周/03 产业大脑招商：真正改变的不是找企业，而是城市的判断方式.md",
+    ("2026-06-06", "城市产业笔记"): "03_已发布归档/02_归档包/100_已发布归档_2026-06_四大栏目周包_第22周/03 政府做第一客户，关键不是开放场景，而是写清任务书.md",
+    ("2026-10-28", "OPC与学习转型"): "03_已发布归档/02_归档包/126_已发布归档_2026-10_单篇_OPC被看见的机会_正文与配图/04 OPC真正难的，不是独立出来，而是重新获得被看见的机会.md",
+}
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value or ""), quote=False)
+
+
+def attr(value: object) -> str:
+    return html.escape(str(value or ""), quote=True)
+
+
+def norm(value: str) -> str:
+    return re.sub(r"[\s“”\"‘’'（）()《》〈〉：:，,。.！!？?、·\-—_/\\]", "", value).lower()
+
+
+def parse_frontmatter(text: str) -> dict:
+    match = re.match(r"^---\n(.*?)\n---", text, re.S)
+    if not match:
+        return {}
+    try:
+        return yaml.safe_load(match.group(1)) or {}
+    except Exception:
+        return {}
+
+
+def parse_one_line(text: str) -> str:
+    match = re.search(r"^##\s*一句话判断\s*\n+(.+?)(?:\n\s*\n|\Z)", text, re.M | re.S)
+    if not match:
+        return ""
+    value = re.sub(r"\s+", " ", match.group(1)).strip()
+    return value
+
+
+def fallback_summary(text: str, limit: int = 150) -> str:
+    body = extract_body(text)
+    body = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
+    lines = []
+    for raw in body.split("\n"):
+        line = raw.strip()
+        if not line or line.startswith(("#", "|", ">", "```", "![", "*", "- ")):
+            continue
+        line = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", line)
+        line = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(1).split("/")[-1], line)
+        line = re.sub(r"[*_`]", "", line)
+        lines.append(line)
+        if len(" ".join(lines)) >= limit:
+            break
+    return clean_summary(" ".join(lines), limit)
+
+
+def space_cjk_latin(value: str) -> str:
+    value = re.sub(r"([A-Za-z0-9])([\u4e00-\u9fff])", r"\1 \2", value or "")
+    value = re.sub(r"([\u4e00-\u9fff])([A-Za-z0-9])", r"\1 \2", value)
+    return value
+
+
+def spaced_title(value: str) -> str:
+    return re.sub(r"\s+", " ", space_cjk_latin(value)).strip()
+
+
+def short_title(value: str) -> str:
+    return re.split(r"\s*——\s*", value, maxsplit=1)[0].strip()
+
+
+def clean_summary(value: str, limit: int = 170) -> str:
+    value = re.sub(r"\s+", " ", value or "").strip()
+    value = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", value)
+    value = re.sub(r"\s+([，。；：！？、])", r"\1", value)
+    value = space_cjk_latin(value)
+    value = value.replace("“", "「").replace("”", "」")
+    if len(value) > limit:
+        value = value[: limit - 1].rstrip("，。；：") + "…"
+    return value
+
+
+def extract_body(text: str) -> str:
+    match = re.search(r"^##\s*正文\s*$", text, re.M)
+    body = text[match.end() :] if match else text
+    body = re.sub(r"^#\s+.*?\n", "", body, count=1)
+    body = re.sub(r"^\s*\*\*\s*——[^\n]*\*\*\s*\n+", "", body, count=1)
+    body = re.sub(r"^\s*\*\*\s*一句话概括[：:][^\n]*\*\*\s*\n+", "", body, count=1)
+    body = re.sub(r"^——[^\n]*\n+", "", body, count=1)
+    cut = re.search(
+        r"^##\s*(?:发布前核验清单|标题备选|朋友圈转发语|发布排期|编审与来源说明|资料说明|配图说明|Meta|发布信息|一句话判断|原稿与差异|备注)\b.*$",
+        body,
+        re.M,
+    )
+    if cut:
+        body = body[: cut.start()]
+    return body.strip()
+
+
+def join_paragraph(lines: list[str]) -> str:
+    text = " ".join(part.strip() for part in lines if part.strip())
+    text = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", text)
+    text = re.sub(r"\s+([，。；：！？、])", r"\1", text)
+    return text.strip()
+
+
+def inline_md(text: str) -> str:
+    text = space_cjk_latin(text)
+    text = re.sub(r"\[(\d+)\]", "", text)
+    text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(1).split("/")[-1], text)
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)]+)\)",
+        r'<a href="\2" target="_blank" rel="noopener">\1</a>',
+        text,
+    )
+    return text
+
+
+def is_table_separator(line: str) -> bool:
+    return bool(re.match(r"^\s*\|?[\s:|-]+\|[\s:|-]*$", line)) and "-" in line
+
+
+def render_table(rows: list[str]) -> str:
+    parsed = []
+    for row in rows:
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        parsed.append(cells)
+    if len(parsed) < 2 or not is_table_separator(rows[1]):
+        return ""
+    header = parsed[0]
+    body = parsed[2:]
+    head_html = "".join(f"<th>{inline_md(cell)}</th>" for cell in header)
+    body_html = "".join(
+        "<tr>" + "".join(f"<td>{inline_md(cell)}</td>" for cell in row) + "</tr>"
+        for row in body
+    )
+    return f"<table><thead><tr>{head_html}</tr></thead><tbody>{body_html}</tbody></table>"
+
+
+def markdown_to_html(markdown: str) -> str:
+    lines = markdown.replace("\r\n", "\n").split("\n")
+    out: list[str] = []
+    i = 0
+
+    while i < len(lines):
+        raw = lines[i].rstrip()
+        line = raw.strip()
+
+        if not line:
+            i += 1
+            continue
+        if line.startswith("!["):
+            i += 1
+            continue
+        if re.match(r"^\*[^*].*\*$", line) and len(line) < 180:
+            i += 1
+            continue
+        if line in {"---", "***", "___"}:
+            i += 1
+            continue
+        if line.startswith("```"):
+            i += 1
+            code = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i += 1
+            out.append(f"<pre><code>{esc(chr(10).join(code))}</code></pre>")
+            continue
+
+        heading = re.match(r"^(#{2,4})\s+(.+)$", line)
+        if heading:
+            level = min(3, len(heading.group(1)))
+            out.append(f"<h{level}>{inline_md(heading.group(2).strip())}</h{level}>")
+            i += 1
+            continue
+
+        if line.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(lines[i].strip())
+                i += 1
+            table = render_table(rows)
+            if table:
+                out.append(table)
+            else:
+                out.append(f"<p>{inline_md(join_paragraph(rows))}</p>")
+            continue
+
+        if re.match(r"^\s*[-*+]\s+", raw):
+            items = []
+            while i < len(lines) and re.match(r"^\s*[-*+]\s+", lines[i]):
+                item = re.sub(r"^\s*[-*+]\s+", "", lines[i]).strip()
+                items.append(f"<li>{inline_md(item)}</li>")
+                i += 1
+            out.append("<ul>" + "".join(items) + "</ul>")
+            continue
+
+        if re.match(r"^\s*\d+\.\s+", raw):
+            items = []
+            while i < len(lines) and re.match(r"^\s*\d+\.\s+", lines[i]):
+                item = re.sub(r"^\s*\d+\.\s+", "", lines[i]).strip()
+                items.append(f"<li>{inline_md(item)}</li>")
+                i += 1
+            out.append("<ol>" + "".join(items) + "</ol>")
+            continue
+
+        if raw.startswith(">"):
+            quotes = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quotes.append(re.sub(r"^\s*>\s?", "", lines[i]).strip())
+                i += 1
+            out.append(f"<blockquote><p>{inline_md(join_paragraph(quotes))}</p></blockquote>")
+            continue
+
+        paragraph = [raw]
+        i += 1
+        while i < len(lines):
+            nxt = lines[i]
+            s = nxt.strip()
+            if not s or s.startswith(("#", "|", "![", "```", ">")) or re.match(r"^\s*[-*+]\s+", nxt) or re.match(r"^\s*\d+\.\s+", nxt):
+                break
+            paragraph.append(nxt)
+            i += 1
+        text = join_paragraph(paragraph)
+        if text:
+            out.append(f"<p>{inline_md(text)}</p>")
+
+    return "\n".join(merge_paragraphs(out))
+
+
+def merge_paragraphs(blocks: list[str], limit: int = 155) -> list[str]:
+    """WeChat drafts separate almost every sentence with a blank line. Reflow
+    adjacent plain paragraphs into readable web paragraphs without merging
+    across headings, tables, lists or quotes."""
+    merged: list[str] = []
+    buffer = ""
+
+    def text_length(value: str) -> int:
+        return len(re.sub(r"<[^>]+>", "", value))
+
+    for block in blocks:
+        is_paragraph = block.startswith("<p>") and block.endswith("</p>") and "<img" not in block
+        if not is_paragraph:
+            if buffer:
+                merged.append(buffer)
+                buffer = ""
+            merged.append(block)
+            continue
+        if not buffer:
+            buffer = block
+            continue
+        if text_length(buffer) + text_length(block) <= limit:
+            buffer = buffer[:-4] + block[3:]
+        else:
+            merged.append(buffer)
+            buffer = block
+    if buffer:
+        merged.append(buffer)
+    return merged
+
+
+def estimate_reading(markdown: str) -> int:
+    count = len(re.sub(r"\s", "", markdown))
+    return max(4, math.ceil(count / 420))
+
+
+def header_html(prefix: str, current: str = "articles") -> str:
+    links = [
+        ("index", "首页", f"{prefix}index.html"),
+        ("about", "关于李凯", f"{prefix}about/"),
+        ("articles", "文章", f"{prefix}articles/"),
+        ("cases", "案例库", f"{prefix}cases/"),
+        ("external", "企业外部操作系统", f"{prefix}research/external-operating-system/"),
+        ("pnl", "园区运营损益表", f"{prefix}research/operating-pnl/"),
+    ]
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
+        for key, label, href in links
+    )
+    return (
+        f'<header class="knowledge-header"><a class="knowledge-brand" href="{prefix}index.html">'
+        f'<span><img src="{prefix}assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>'
+        f'MICANG AI · 李凯思考笔记</a><nav aria-label="知识页导航">{nav}</nav></header>'
+    )
+
+
+def footer_html(prefix: str) -> str:
+    return (
+        '<footer class="knowledge-footer"><span>© 2026 MICANG AI · 李凯思考笔记</span>'
+        f'<span><a href="{prefix}articles/">文章库</a> · <a href="{prefix}about/">关于李凯</a></span></footer>'
+    )
+
+
+def load_canonical_items() -> list[dict]:
+    index_text = ARCHIVE_INDEX.read_text(encoding="utf-8")
+    section = index_text.split("## 按栏目归档", 1)[1]
+    blocks = re.findall(
+        r"^###\s+(产业园下半场|AI 进产业|城市产业笔记|OPC与学习转型)\s*\n(.*?)(?=^###\s+|\Z)",
+        section,
+        re.M | re.S,
+    )
+    stubs = [p for p in (MAXNOTE / "03_已发布归档" / "01_单篇文章").rglob("*.md")]
+    stub_by_norm = {norm(p.stem): p for p in stubs}
+
+    rows: list[dict] = []
+    for column, block in blocks:
+        links = re.findall(r"^\s*-\s+\[\[(.+?)\]\]", block, re.M)
+        for link in links:
+            stub = stub_by_norm.get(norm(link))
+            if stub is None:
+                # A few archive links include a subtitle not present in the stub filename.
+                candidates = [p for p in stubs if norm(p.stem) in norm(link) or norm(link) in norm(p.stem)]
+                stub = max(candidates, key=lambda p: len(p.stem)) if candidates else None
+            if stub is None:
+                print(f"skip: no stub for {link}")
+                continue
+            text = stub.read_text(encoding="utf-8")
+            meta = parse_frontmatter(text)
+            title = str(meta.get("title") or re.sub(r"^\d{4}-\d{2}-\d{2}\s*", "", stub.stem)).strip()
+            published = str(meta.get("published_at") or stub.stem[:10]).strip()
+            url_match = re.search(r"https?://mp\.weixin\.qq\.com/s[^\s\)]+", text)
+            summary = parse_one_line(text) or fallback_summary(text)
+            rows.append(
+                {
+                    "title": title,
+                    "date": published,
+                    "column": column,
+                    "file": stub,
+                    "summary": summary,
+                    "url": url_match.group(0) if url_match else "",
+                }
+            )
+    return rows
+
+
+def add_newest_from_site(rows: list[dict]) -> None:
+    data = json.loads(SITE_DATA.read_text(encoding="utf-8"))
+    known = {norm(row["title"]) for row in rows}
+    for item in data.get("insights", {}).get("items", []):
+        title = str(item.get("title") or "").strip()
+        published = str(item.get("date") or "").strip()
+        url = str(item.get("href") or item.get("url") or "").strip()
+        if not title or not url or published <= "2026-11-22" or norm(title) in known:
+            continue
+        rows.append(
+            {
+                "title": title,
+                "date": published,
+                "column": str(item.get("category") or "AI 进产业").replace("AI进产业", "AI 进产业"),
+                "file": None,
+                "summary": str(item.get("excerpt") or "").strip(),
+                "url": url,
+            }
+        )
+        known.add(norm(title))
+
+
+def build_items() -> list[dict]:
+    rows = load_canonical_items()
+    add_newest_from_site(rows)
+    rows.sort(key=lambda row: (row["date"], CATEGORY_ORDER.index(row["column"])), reverse=True)
+
+    items = []
+    for row in rows:
+        column = row["column"]
+        if column not in CATEGORY_META:
+            continue
+        meta = CATEGORY_META[column]
+        key = (row["date"], column)
+        draft_rel = LOCAL_DRAFTS.get(key)
+        local = False
+        body_md = ""
+        body_html = ""
+        reading = None
+        if draft_rel:
+            draft = MAXNOTE / draft_rel
+            if draft.exists():
+                body_md = extract_body(draft.read_text(encoding="utf-8"))
+                body_html = markdown_to_html(body_md)
+                if len(re.sub(r"<[^>]+>", "", body_html)) > 700:
+                    local = True
+                    reading = estimate_reading(body_md)
+                else:
+                    print(f"skip short draft: {draft}")
+            else:
+                print(f"missing draft: {draft}")
+
+        url = row.get("url", "")
+        if local:
+            slug = f"{meta['id']}-{row['date']}"
+            path = f"/articles/{slug}/"
+        else:
+            slug = ""
+            path = url
+
+        summary = clean_summary(row.get("summary") or "")
+        if not summary and body_md:
+            summary = clean_summary(re.sub(r"[#>*`\[\]]", "", body_md), 150)
+
+        display_title = spaced_title(row["title"])
+        title_parts = re.split(r"\s*——\s*", display_title, maxsplit=1)
+        card_title = title_parts[0].strip()
+        subtitle = title_parts[1].strip() if len(title_parts) > 1 else ""
+        items.append(
+            {
+                "title": display_title,
+                "cardTitle": card_title,
+                "subtitle": subtitle,
+                "date": row["date"],
+                "category": column,
+                "categoryId": meta["id"],
+                "summary": summary,
+                "path": path,
+                "external": url,
+                "local": local,
+                "slug": slug,
+                "reading": reading,
+                "bodyHtml": body_html,
+                "bodyText": body_md,
+            }
+        )
+    return items
+
+
+def article_json(item: dict) -> dict:
+    return {
+        "title": item["title"],
+        "cardTitle": item.get("cardTitle", item["title"]),
+        "subtitle": item.get("subtitle", ""),
+        "date": item["date"],
+        "category": item["category"],
+        "categoryId": item["categoryId"],
+        "summary": item["summary"],
+        "path": item["path"],
+        "external": item["external"],
+        "local": item["local"],
+        "slug": item["slug"],
+        "reading": item["reading"],
+    }
+
+
+def card_html(item: dict, index: int) -> str:
+    meta = CATEGORY_META[item["category"]]
+    is_local = item["local"]
+    href = f'./{item["slug"]}/' if is_local else item["external"]
+    target = "" if is_local else ' target="_blank" rel="noopener"'
+    kind = "local" if is_local else "external"
+    search = " ".join([item["title"], item["summary"], item["category"], item["date"], meta["short"]])
+    read_label = f"约 {item['reading']} 分钟" if is_local else "公众号文章"
+    open_label = "站内阅读" if is_local else "公众号原文"
+    arrow = "→" if is_local else "↗"
+    return f'''<a class="article-card article-card--{kind}" href="{attr(href)}"{target} data-category="{attr(item["categoryId"])}" data-search="{attr(search.lower())}" data-index="{index}">
+  <div class="article-card-top"><span class="article-chip" style="--cat:{meta["color"]}">{esc(item["category"])}</span><time datetime="{attr(item["date"])}">{esc(item["date"])}</time></div>
+  <h2>{esc(item.get("cardTitle", item["title"]))}</h2>
+  <p>{esc(item["summary"])}</p>
+  <div class="article-card-foot"><span>{read_label}</span><span class="article-open">{open_label} <span aria-hidden="true">{arrow}</span></span></div>
+</a>'''
+
+
+def hub_html(items: list[dict], categories: list[dict]) -> str:
+    total = len(items)
+    local_count = sum(1 for item in items if item["local"])
+    external_count = total - local_count
+    counts = {cat["id"]: sum(1 for item in items if item["categoryId"] == cat["id"]) for cat in categories}
+    cat_cards = "".join(
+        f'''<button class="articles-cat" type="button" data-filter="{cat["id"]}" style="--cat:{cat["color"]}">
+  <span class="articles-cat-index">{cat["index"]}</span>
+  <span class="articles-cat-count">{counts[cat["id"]]} 篇</span>
+  <strong>{esc(cat["name"])}</strong>
+  <small>{esc(cat["description"])}</small>
+</button>'''
+        for cat in categories
+    )
+    filters = "".join(
+        f'<button class="articles-filter{" is-active" if cat["id"] == "all" else ""}" type="button" data-filter="{cat["id"]}">{esc(cat["name"])} <span>{counts.get(cat["id"], total)}</span></button>'
+        for cat in [{"id": "all", "name": "全部"}] + categories
+    )
+    cards = "\n".join(card_html(item, i) for i, item in enumerate(items))
+    items_ld = [
+        {
+            "@type": "Article",
+            "name": item["title"],
+            "url": f"{SITE_URL}{item['path']}" if item["local"] else item["external"],
+            "datePublished": item["date"],
+            "articleSection": item["category"],
+        }
+        for item in items
+    ]
+    description = f"李凯思考笔记的 {total} 篇公开文章，按产业园下半场、AI 进产业、城市产业笔记、OPC 与学习转型四栏整理。"
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>文章库｜{total} 篇公开文章 · 李凯思考笔记</title><link rel="canonical" href="{SITE_URL}/articles/"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="文章库｜{total} 篇公开文章">
+<meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/articles/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章库", "description": description, "url": f"{SITE_URL}/articles/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="./articles.css"></head>
+<body class="articles-page">
+{header_html("../")}
+<main class="articles-main">
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的文章。按四条长期主线整理，不追热点堆量；能拿到完整原稿的，做成站内存档，暂时只有公众号链接的，也保留原文入口。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{local_count:02d}</strong><span>篇站内全文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
+<section class="articles-categories" aria-label="文章栏目">{cat_cards}</section>
+<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · {local_count} 篇站内全文 · {external_count} 篇公众号原文</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
+<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」。站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
+</main>
+{footer_html("../")}
+<script>
+(function () {{
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.article-card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var search = document.getElementById('article-search');
+  var count = document.querySelector('.articles-count');
+  var empty = document.querySelector('.articles-empty');
+  var active = 'all';
+  var params = new URLSearchParams(location.search);
+  var hash = (location.hash || '').replace('#', '');
+  if (params.get('category')) active = params.get('category');
+  else if (hash && hash !== 'library') active = hash;
+  function apply() {{
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {{
+      var categoryOk = active === 'all' || card.dataset.category === active;
+      var queryOk = !q || (card.dataset.search || '').indexOf(q) !== -1;
+      var show = categoryOk && queryOk;
+      card.hidden = !show;
+      if (show) visible += 1;
+    }});
+    count.textContent = '显示 ' + visible + ' 篇';
+    empty.hidden = visible !== 0;
+    buttons.forEach(function (button) {{
+      var on = button.dataset.filter === active;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }});
+  }}
+  buttons.forEach(function (button) {{
+    button.addEventListener('click', function () {{
+      active = button.dataset.filter;
+      apply();
+      if (button.classList.contains('articles-cat')) {{
+        document.getElementById('library').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      }}
+    }});
+  }});
+  search.addEventListener('input', apply);
+  apply();
+}})();
+</script>
+</body></html>'''
+
+
+def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
+    meta = CATEGORY_META[item["category"]]
+    cat = next(cat for cat in categories if cat["id"] == item["categoryId"])
+    idx = items.index(item)
+    newer = items[idx - 1] if idx > 0 else None
+    older = items[idx + 1] if idx + 1 < len(items) else None
+    canonical = f"{SITE_URL}{item['path']}"
+    description = clean_summary(item["summary"], 150)
+    title = f"{item['title']}｜{item['category']} · 李凯思考笔记"
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": item["title"],
+        "description": description,
+        "datePublished": item["date"],
+        "dateModified": item["date"],
+        "articleSection": item["category"],
+        "author": {"@type": "Person", "name": "李凯", "url": f"{SITE_URL}/about/"},
+        "publisher": {"@type": "Organization", "name": "MICANG AI", "url": SITE_URL},
+        "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+    }
+    category_links = "".join(
+        f'<li><a href="../#{cat_item["id"]}">{esc(cat_item["name"])}<span>{sum(1 for x in items if x["categoryId"] == cat_item["id"])}</span></a></li>'
+        for cat_item in categories
+    )
+    adjacent = []
+    if newer:
+        href = f'../{newer["slug"]}/' if newer["local"] else newer["external"]
+        adjacent.append(f'<a class="article-adjacent" href="{attr(href)}"{" target=\"_blank\" rel=\"noopener\"" if not newer["local"] else ""}><span>上一篇 · {esc(newer["date"])}</span><strong>{esc(newer.get("cardTitle", newer["title"]))}</strong></a>')
+    if older:
+        href = f'../{older["slug"]}/' if older["local"] else older["external"]
+        adjacent.append(f'<a class="article-adjacent" href="{attr(href)}"{" target=\"_blank\" rel=\"noopener\"" if not older["local"] else ""}><span>下一篇 · {esc(older["date"])}</span><strong>{esc(older.get("cardTitle", older["title"]))}</strong></a>')
+    source_note = (
+        f'<a href="{attr(item["external"])}" target="_blank" rel="noopener">查看公众号原文 <span aria-hidden="true">↗</span></a>'
+        if item["external"]
+        else "<span>站内完整存档</span>"
+    )
+    subtitle_html = esc(item.get("subtitle", ""))
+    if len(item.get("subtitle", "")) > 26 and "，" in subtitle_html:
+        subtitle_html = subtitle_html.replace("，", "，<br>", 1)
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>{esc(title)}</title><link rel="canonical" href="{canonical}"><meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../articles.css"></head>
+<body class="article-page">
+{header_html("../../")}
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p><div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+{footer_html("../../")}
+{ARTICLE_TITLE_SCRIPT}
+</body></html>'''
+
+
+def sync_home_insights(items: list[dict]) -> None:
+    data = json.loads(SITE_DATA.read_text(encoding="utf-8"))
+    insights = data.get("insights")
+    if not isinstance(insights, dict):
+        return
+    latest = sorted(items, key=lambda item: item["date"], reverse=True)[:6]
+    home_items = []
+    for item in latest:
+        home_items.append(
+            {
+                "title": item["cardTitle"],
+                "href": f"./articles/{item['slug']}/" if item["local"] else item["external"],
+                "category": item["category"],
+                "date": item["date"],
+                "excerpt": item["summary"],
+                "urlLabel": "站内阅读" if item["local"] else "公众号原文",
+            }
+        )
+    insights["label"] = "近期文章"
+    insights["items"] = home_items
+    insights["note"] = f"从 {len(items)} 篇公开文章里选最新 6 篇；完整目录已按四个栏目整理，其中 {sum(1 for item in items if item['local'])} 篇可站内阅读。"
+    SITE_DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    rows = load_canonical_items()
+    add_newest_from_site(rows)
+    if not rows:
+        raise SystemExit("no articles found")
+    items = build_items()
+    items.sort(key=lambda item: (item["date"], CATEGORY_ORDER.index(item["category"])), reverse=True)
+
+    categories = []
+    for name in CATEGORY_ORDER:
+        meta = CATEGORY_META[name]
+        categories.append(
+            {
+                "name": name,
+                "id": meta["id"],
+                "index": meta["index"],
+                "short": meta["short"],
+                "description": meta["description"],
+                "color": meta["color"],
+                "count": sum(1 for item in items if item["category"] == name),
+            }
+        )
+
+    local_count = sum(1 for item in items if item["local"])
+    OUT_JSON.write_text(
+        json.dumps(
+            {
+                "meta": {
+                    "title": "文章库",
+                    "description": f"李凯思考笔记的 {len(items)} 篇公开文章，按四个栏目整理。",
+                    "updated": TODAY,
+                    "count": len(items),
+                    "localCount": local_count,
+                    "externalCount": len(items) - local_count,
+                },
+                "categories": categories,
+                "items": [article_json(item) for item in items],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "index.html").write_text(hub_html(items, categories), encoding="utf-8")
+    local_items = [item for item in items if item["local"]]
+    for item in local_items:
+        page_dir = OUT_DIR / item["slug"]
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(article_html(item, items, categories), encoding="utf-8")
+
+    sync_home_insights(items)
+
+    sitemap_urls = [
+        (f"{SITE_URL}/", "daily", "1.0"),
+        (f"{SITE_URL}/about/", "monthly", "0.8"),
+        (f"{SITE_URL}/cases/", "monthly", "0.8"),
+        (f"{SITE_URL}/research/external-operating-system/", "monthly", "0.8"),
+        (f"{SITE_URL}/research/operating-pnl/", "monthly", "0.8"),
+        (f"{SITE_URL}/articles/", "daily", "0.9"),
+    ]
+    sitemap_urls += [(f"{SITE_URL}{item['path']}", "monthly", "0.7") for item in local_items]
+    sitemap_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, changefreq, priority in sitemap_urls:
+        sitemap_lines += [
+            "  <url>",
+            f"    <loc>{loc}</loc>",
+            f"    <lastmod>{TODAY}</lastmod>",
+            f"    <changefreq>{changefreq}</changefreq>",
+            f"    <priority>{priority}</priority>",
+            "  </url>",
+        ]
+    sitemap_lines.append("</urlset>")
+    (ROOT / "public" / "sitemap.xml").write_text("\n".join(sitemap_lines) + "\n", encoding="utf-8")
+
+    print(f"generated {len(items)} cards, {len(local_items)} local article pages")
+    print(f"local: {', '.join(item['slug'] for item in local_items)}")
+
+
+if __name__ == "__main__":
+    main()
