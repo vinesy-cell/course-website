@@ -151,3 +151,11 @@
   - 知识页移动端导航间距从 `16px` 收到 `12px`，390px 下由两行变一行；案例详情 `scroll-margin-top` 调到 `112px`，移动端锚点不再被头部遮住。
   - 案例标题加 `text-wrap: balance`，桌面用 `word-break: keep-all` 避免“设施”拆开，移动端改回 `normal` 防止横向溢出；全站 390px 检查无横向溢出。
   - `npm run build`、`npm run check` 通过；案例页 1440/1024/390px 截图验收通过。
+
+- 2026-12-05 第十七轮：导入 55 篇文章配图
+  - 从 MaxNote 公众号归档逐篇定位配图：32 篇直接使用原文归档中的主图、开场图或现场照片；其余 23 篇归档里没有独立配图，按文章主题和站点视觉体系补了专属 21:9 封面，不再共用栏目图。
+  - 新增 `scripts/import-article-images.py` 与 `scripts/materialize-file.swift`：前者把归档图片统一裁成 1680×720 WebP（质量 84），后者处理 iCloud 未下载原图；55 张图全部落在 `src/assets/articles/`，文件名按文章 slug / 日期键一一对应。
+  - `content/articles.json` 新增 `image` 字段，55 篇文章全部有图且图片哈希互不重复；`scripts/generate-articles.py` 为文章卡、21 个站内详情页、首页最新 6 篇和文章页 OG/JSON-LD 接入配图。
+  - 文章库卡片改为“16:9 封面 + 栏目、日期、标题、摘要、阅读入口”的结构；详情页在标题与摘要下加入 21:9 头图；首页“近期文章”6 张卡片同步显示封面；移动端 390px 无横向溢出。
+  - `scripts/check.mjs` 新增 55 篇文章配图字段、文件存在性、55 张图唯一性、文章库 55 张卡片均带图、详情页头图、首页 6 篇均带图等校验。
+  - `npm run build`、`npm run check` 通过；1440px 文章库、文章详情、首页文章区和 390px 文章库、详情页截图验收通过。

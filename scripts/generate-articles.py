@@ -77,6 +77,11 @@ ARTICLE_TITLE_SCRIPT = r"""<script>
 </script>"""
 
 CATEGORY_ORDER = ["产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]
+ARTICLE_IMAGE_DIR = ROOT / "src" / "assets" / "articles"
+IMAGE_KEY_OVERRIDES = {
+    "招商的底层逻辑：当“政策引力”失效，产业吸引力的新范式": "park-2026-03-30-a",
+    "园区的黄昏与黎明：当“房东”逻辑失效，我们拿什么定义未来？": "park-2026-03-30-b",
+}
 CATEGORY_META = {
     "产业园下半场": {
         "id": "park",
@@ -158,6 +163,22 @@ def attr(value: object) -> str:
 
 def norm(value: str) -> str:
     return re.sub(r"[\s“”\"‘’'（）()《》〈〉：:，,。.！!？?、·\-—_/\\]", "", value).lower()
+
+
+def article_image_key(item: dict) -> str:
+    if item["local"]:
+        return item["slug"]
+    override = IMAGE_KEY_OVERRIDES.get(item["title"])
+    if override:
+        return override
+    return f"{item['categoryId']}-{item['date']}"
+
+
+def article_image_path(item: dict) -> str:
+    key = article_image_key(item)
+    if (ARTICLE_IMAGE_DIR / f"{key}.webp").exists():
+        return f"/assets/articles/{key}.webp"
+    return ""
 
 
 def parse_frontmatter(text: str) -> dict:
@@ -570,6 +591,8 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
                 "bodyText": body_md,
             }
         )
+    for item in items:
+        item["image"] = article_image_path(item)
     return items
 
 
@@ -587,6 +610,7 @@ def article_json(item: dict) -> dict:
         "local": item["local"],
         "slug": item["slug"],
         "reading": item["reading"],
+        "image": item.get("image", ""),
     }
 
 
@@ -600,11 +624,20 @@ def card_html(item: dict, index: int) -> str:
     read_label = f"约 {item['reading']} 分钟" if is_local else "公众号文章"
     open_label = "站内阅读" if is_local else "公众号原文"
     arrow = "→" if is_local else "↗"
+    media = ""
+    if item.get("image"):
+        media = (
+            f'<div class="article-card-media"><img src="{attr(item["image"])}" alt="" '
+            'width="1680" height="720" loading="lazy" decoding="async" /></div>'
+        )
     return f'''<a class="article-card article-card--{kind}" href="{attr(href)}"{target} data-category="{attr(item["categoryId"])}" data-search="{attr(search.lower())}" data-index="{index}">
+  {media}
+  <div class="article-card-body">
   <div class="article-card-top"><span class="article-chip" style="--cat:{meta["color"]}">{esc(item["category"])}</span><time datetime="{attr(item["date"])}">{esc(item["date"])}</time></div>
   <h2>{esc(item.get("cardTitle", item["title"]))}</h2>
   <p>{esc(item["summary"])}</p>
   <div class="article-card-foot"><span>{read_label}</span><span class="article-open">{open_label} <span aria-hidden="true">{arrow}</span></span></div>
+  </div>
 </a>'''
 
 
@@ -710,6 +743,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     older = items[idx + 1] if idx + 1 < len(items) else None
     canonical = f"{SITE_URL}{item['path']}"
     description = clean_summary(item["summary"], 150)
+    image_url = f"{SITE_URL}{item['image']}" if item.get("image") else f"{SITE_URL}/assets/og-cover.jpg"
     title = f"{item['title']}｜{item['category']} · 李凯思考笔记"
     ld = {
         "@context": "https://schema.org",
@@ -719,6 +753,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
         "datePublished": item["date"],
         "dateModified": item["date"],
         "articleSection": item["category"],
+        "image": [image_url],
         "author": {"@type": "Person", "name": "李凯", "url": f"{SITE_URL}/about/"},
         "publisher": {"@type": "Organization", "name": "MICANG AI", "url": SITE_URL},
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
@@ -743,17 +778,22 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     subtitle_html = esc(item.get("subtitle", ""))
     if len(item.get("subtitle", "")) > 26 and "，" in subtitle_html:
         subtitle_html = subtitle_html.replace("，", "，<br>", 1)
+    cover_html = (
+        f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="" width="1680" height="720" decoding="async" /></figure>'
+        if item.get("image")
+        else ""
+    )
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <title>{esc(title)}</title><link rel="canonical" href="{canonical}"><meta property="og:type" content="article">
-<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{attr(image_url)}"><meta property="og:image:width" content="1680"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{attr(image_url)}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p><div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
 </body></html>'''
@@ -775,6 +815,7 @@ def sync_home_insights(items: list[dict]) -> None:
                 "date": item["date"],
                 "excerpt": item["summary"],
                 "urlLabel": "站内阅读" if item["local"] else "公众号原文",
+                "image": item.get("image", ""),
             }
         )
     insights["label"] = "近期文章"

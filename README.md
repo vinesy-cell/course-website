@@ -16,9 +16,11 @@
 
 ```text
 content/site-data.json     全站内容单一事实源
-content/articles.json      文章库公开数据（55 篇，含 21 篇站内全文）
+content/articles.json      文章库公开数据（55 篇，含 21 篇站内全文、55 张独立配图）
 src/articles/              /articles/ 文章库与 21 个站内文章页
+src/assets/articles/       55 篇文章配图（21:9 WebP，按文章 slug 命名）
 scripts/generate-articles.py  从 MaxNote 公众号归档生成文章库
+scripts/import-article-images.py  从 MaxNote 归档导入并统一文章配图
   -> scripts/build.mjs
   -> dist 静态网站（src + public + content）
   -> Git 推送
@@ -42,7 +44,7 @@ npm run robot          # 启动本地网站后台（4174）
 
 优先编辑 `content/site-data.json`，再改 `src/main.js` 的渲染逻辑与对应页面样式。
 
-文章库不手写 HTML：`scripts/generate-articles.py` 读取 MaxNote 的公众号归档索引与 21 篇发布前原稿，生成 `content/articles.json`、`src/articles/index.html` 和 21 个站内文章页。原稿里的“发布前核验清单”“朋友圈转发语”“标题备选”“资料说明”“配图说明”和本地图片路径会在生成时清洗，不进入公开页面。
+文章库不手写 HTML：`scripts/generate-articles.py` 读取 MaxNote 的公众号归档索引与 21 篇发布前原稿，生成 `content/articles.json`、`src/articles/index.html` 和 21 个站内文章页。原稿里的“发布前核验清单”“朋友圈转发语”“标题备选”“资料说明”“配图说明”和本地图片路径会在生成时清洗，不进入公开页面。文章配图由 `scripts/import-article-images.py` 从 MaxNote 归档导入，统一裁成 21:9 WebP；归档里没有独立配图的旧文章，按同一视觉体系补专属封面，不使用共用栏目图。
 
 - 首页：`src/index.html` + `src/main.js` + `src/styles.css`
 - 文章库：`content/articles.json` + `src/articles/`；源稿更新后运行 `npm run articles:generate`

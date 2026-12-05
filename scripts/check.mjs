@@ -80,6 +80,10 @@ if ((data.insights?.items || []).some((item) => !validInsightHref(item.href || i
   console.error("近期文章中存在无效公开链接");
   process.exit(1);
 }
+if ((data.insights?.items || []).length !== 6 || (data.insights?.items || []).some((item) => !item.image)) {
+  console.error("首页近期文章应有 6 篇且每篇带配图");
+  process.exit(1);
+}
 
 const forbidden = [
   "AI企业培训师",
@@ -206,6 +210,14 @@ for (const item of articlesData.items || []) {
     console.error(`文章元数据不完整：${item.title || "(无标题)"}`);
     process.exit(1);
   }
+  if (!item.image || !/^\/assets\/articles\/[a-z0-9-]+\.webp$/.test(item.image)) {
+    console.error(`文章缺少配图：${item.title}`);
+    process.exit(1);
+  }
+  if (!fs.existsSync(path.join(projectRoot, "dist", item.image.replace(/^\//, "")))) {
+    console.error(`文章配图文件不存在：${item.image}`);
+    process.exit(1);
+  }
   if (item.local) {
     if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(item.slug)) {
       console.error(`站内文章路径不合法：${item.path}`);
@@ -220,9 +232,18 @@ for (const item of articlesData.items || []) {
     process.exit(1);
   }
 }
+const articleImageSet = new Set((articlesData.items || []).map((item) => item.image));
+if (articleImageSet.size !== 55) {
+  console.error("55 篇文章应各自使用不同配图");
+  process.exit(1);
+}
 const articleHub = fs.readFileSync(path.join(projectRoot, "dist", "articles", "index.html"), "utf8");
 if ((articleHub.match(/data-index="\d+"/g) || []).length !== 55) {
   console.error("文章库页面应有 55 张文章卡");
+  process.exit(1);
+}
+if ((articleHub.match(/class="article-card-media"/g) || []).length !== 55) {
+  console.error("文章库 55 张卡片都应有配图");
   process.exit(1);
 }
 for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]) {
@@ -233,7 +254,7 @@ for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter=
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
   const html = fs.readFileSync(path.join(projectRoot, "dist", item.path.replace(/^\//, ""), "index.html"), "utf8");
-  for (const marker of ['<div class="article-body">', 'rel="canonical"', "站内全文按发布前原稿整理", "回到文章库"]) {
+  for (const marker of ['<div class="article-body">', '<figure class="article-cover">', 'rel="canonical"', "站内全文按发布前原稿整理", "回到文章库"]) {
     if (!html.includes(marker)) {
       console.error(`文章页缺少必要内容：${item.path} ${marker}`);
       process.exit(1);

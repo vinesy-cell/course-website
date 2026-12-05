@@ -355,6 +355,8 @@ function renderInsights(data) {
         const isExternal = /^https?:\/\//.test(href);
         return `
         <a class="insight-card" href="${escapeHtml(href)}"${isExternal ? ' target="_blank" rel="noopener"' : ""} data-reveal>
+          ${item.image ? `<div class="insight-media"><img src="${escapeHtml(item.image)}" alt="" width="1680" height="720" loading="lazy" decoding="async" /></div>` : ""}
+          <div class="insight-body">
           <div class="insight-meta">
             <span class="chip tone-blue">${escapeHtml(item.category)}</span>
             <time>${escapeHtml(item.date)}</time>
@@ -362,6 +364,7 @@ function renderInsights(data) {
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.excerpt || "")}</p>
           <span class="insight-read">${escapeHtml(item.urlLabel || "阅读全文")} ${iconArrow}</span>
+          </div>
         </a>
       `;
       },
