@@ -72,3 +72,12 @@
   - `npm run build` 与 `npm run check` 通过；1440px 页头/页脚/关于页/工作台与 390px 移动页头截图验收通过。
   - 已提交 `0f3aa4b site: apply Xiahe Micang brand mark across pages` 并推送 `main`；GitHub Actions 部署成功，`https://lkaiopc.com/`、`/assets/brand/micang-mark.png`、`/favicon.png`、`/about/`、`/workbench/` 均返回 200。
   - 域名绑定状态未变：`www.micangai.com` 仍需在 GitHub Pages 后台把 Custom domain 从 `lkaiopc.com` 改为 `www.micangai.com` 并开启 HTTPS；当前线上验收使用旧域名。
+
+- 2026-12-05 第九轮：线上域名回退与分享图标补齐
+  - 按当前对外口径，把全站 canonical、`og:url`、`og:image`、Twitter image、JSON-LD `@id/url`、`public/sitemap.xml`、`public/robots.txt` 与 `public/CNAME` 从 `www.micangai.com` 统一回 `lkaiopc.com`；`www.micangai.com` 保留为计划迁移域名，GitHub Pages 后台切换前不对外使用。
+  - `public/CNAME` 改为 `lkaiopc.com`，与当前 GitHub Pages 的 Custom domain 一致，避免 CNAME 文件与后台设置打架。
+  - 重做 `public/assets/og-cover.jpg`（1200×630）：把左上角旧“LK”方块换成新的蓝色几何标 + 白底 + 橙色角标，社交分享不再出现旧标志。
+  - 新增 `public/apple-touch-icon.png`（180×180），全站补 `<link rel="apple-touch-icon">`；保留各页 `theme-color`，去掉重复标签。
+  - `npm run build` 与 `npm run check` 通过；本地 1440/1024/768/390px 截图检查通过。
+  - 已提交 `1ea1f59 site: align public domain and brand icons` 并推送 `main`；GitHub Actions 部署成功，`https://lkaiopc.com/`、`/apple-touch-icon.png`、`/assets/og-cover.jpg`、`/sitemap.xml`、`/robots.txt` 均返回 200，线上 canonical 为 `https://lkaiopc.com/`。
+  - 迁移待办：`www.micangai.com` 的 DNS 已指向 `vinesy-cell.github.io`，但 GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`；切换后再把上述域名引用统一改回 `www.micangai.com` 并重新生成分享图。
