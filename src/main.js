@@ -434,6 +434,48 @@ function renderInsights(data) {
 
 }
 
+function renderStart(data) {
+  const start = data.start;
+  if (!start) return;
+  document.querySelector("[data-start-index]").textContent = start.index;
+  document.querySelector("[data-start-label]").textContent = start.label;
+  document.querySelector("[data-start-title]").innerHTML = (start.titleLines && start.titleLines.length ? start.titleLines : [start.title])
+    .map((line) => `<span>${escapeHtml(line)}</span>`)
+    .join("");
+  document.querySelector("[data-start-text]").textContent = start.text;
+
+  const manifesto = start.manifesto || {};
+  document.querySelector("[data-start-manifesto-before]").textContent = manifesto.before || "";
+  document.querySelector("[data-start-manifesto-accent]").textContent = manifesto.accent || "";
+  document.querySelector("[data-start-manifesto-after]").textContent = manifesto.after || "";
+  const manifestoLines = manifesto.textLines && manifesto.textLines.length ? manifesto.textLines : [manifesto.text || ""];
+  document.querySelector("[data-start-manifesto-text]").innerHTML = manifestoLines
+    .map((line) => `<span class="start-manifesto-line">${escapeHtml(line)}</span>`)
+    .join("");
+
+  document.querySelector("[data-start-agenda-title]").textContent = start.agendaTitle || "";
+  document.querySelector("[data-start-agenda]").innerHTML = (start.agenda || [])
+    .map(
+      (item, index) => `
+        <li>
+          <span class="start-agenda-no" aria-hidden="true">0${index + 1}</span>
+          <p><strong>${escapeHtml(item.lead)}</strong>——${escapeHtml(item.text)}</p>
+        </li>
+      `,
+    )
+    .join("");
+
+  const actions = [];
+  if (start.call) {
+    actions.push(`<a class="button button--orange" href="tel:${escapeHtml(data.contact.phone)}">${escapeHtml(start.call.label)} · ${escapeHtml(data.contact.phone)} ${iconArrow}</a>`);
+    actions.push(`<span class="start-note">${escapeHtml(start.call.note)}</span>`);
+  }
+  if (start.link) {
+    actions.push(`<a class="start-link" href="${escapeHtml(start.link.href)}">${escapeHtml(start.link.label)} <span aria-hidden="true">→</span></a>`);
+  }
+  document.querySelector("[data-start-actions]").innerHTML = actions.join("");
+}
+
 function renderContact(data) {
   const contact = data.contact;
   document.querySelector("[data-contact-index]").textContent = contact.index;
@@ -448,17 +490,6 @@ function renderContact(data) {
       <span>${escapeHtml(contact.call.note)}</span>
     `;
   }
-
-  document.querySelector("[data-contact-agenda]").innerHTML = (contact.agenda || [])
-    .map(
-      (item, index) => `
-        <li>
-          <span aria-hidden="true">0${index + 1}</span>
-          <p>${escapeHtml(item)}</p>
-        </li>
-      `,
-    )
-    .join("");
 
   document.querySelector("[data-contact-methods]").innerHTML = `
     <a class="contact-method" href="tel:${escapeHtml(contact.phone)}">
@@ -635,6 +666,7 @@ async function main() {
   renderResearch(data);
   renderInsights(data);
   renderFaq(data);
+  renderStart(data);
   renderContact(data);
   renderFooter(data);
   setupInteractions();
