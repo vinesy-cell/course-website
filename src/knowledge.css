@@ -768,29 +768,6 @@ a:hover {
   line-height: 1.6;
 }
 
-.boundary-box {
-  margin: 24px 0 8px;
-  padding: 21px 24px;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--orange);
-  background: var(--orange-50);
-}
-
-.boundary-box p {
-  margin: 0;
-  font-size: 13px;
-}
-
-.boundary-list {
-  margin: 12px 0 0;
-  padding-left: 1.15em;
-}
-
-.boundary-list li {
-  margin: 5px 0;
-  font-size: 12px;
-}
-
 .source-list {
   margin: 16px 0 0;
   padding: 0;
@@ -1232,34 +1209,6 @@ a:hover {
   line-height: 1.75;
 }
 
-.research-principles {
-  display: grid;
-  gap: 9px;
-  margin: 20px 0 24px;
-  counter-reset: principle;
-}
-
-.research-principle {
-  position: relative;
-  padding: 16px 18px 16px 48px;
-  border: 1px solid var(--line);
-  background: var(--blue-50);
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.8;
-  counter-increment: principle;
-}
-
-.research-principle::before {
-  position: absolute;
-  top: 15px;
-  left: 16px;
-  color: var(--orange-600);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  content: "0" counter(principle);
-}
-
 .knowledge-article blockquote.research-quote {
   margin: 24px 0;
   padding: 22px 26px;
@@ -1358,4 +1307,18 @@ a:hover {
     padding: 18px;
     font-size: 18px;
   }
+}
+
+.about-boundary {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--orange);
+  background: var(--orange-25);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.about-boundary strong {
+  color: var(--blue-800);
 }
