@@ -9,7 +9,6 @@ const escapeHtml = (value = "") =>
     .replaceAll("'", "&#039;");
 
 const iconArrow = '<span class="arrow" aria-hidden="true">→</span>';
-const iconCheck = '<span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.2 8.4l3 3.1 6.6-6.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
 const toneClass = (tone = "blue") => `tone-${["green", "orange", "blue"].includes(tone) ? tone : "blue"}`;
 
@@ -258,9 +257,7 @@ function renderServices(data) {
           <h3>${escapeHtml(item.title)}</h3>
           <p class="service-audience">${escapeHtml(item.audience)}</p>
           <p class="service-desc">${escapeHtml(item.description)}</p>
-          <ul class="service-deliverables">
-            ${item.deliverables.map((deliverable) => `<li>${iconCheck}<span>${escapeHtml(deliverable)}</span></li>`).join("")}
-          </ul>
+          ${item.detail ? `<p class="service-detail">${escapeHtml(item.detail)}</p>` : ""}
           <p class="service-price">
             <strong>${escapeHtml(item.price)}</strong>${item.priceUnit ? `<span>${escapeHtml(item.priceUnit)}</span>` : ""}
           </p>

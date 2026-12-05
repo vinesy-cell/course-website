@@ -1443,26 +1443,11 @@ a:hover .arrow,
   line-height: 1.8;
 }
 
-.service-deliverables {
-  display: grid;
-  gap: 9px;
-  margin: 22px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.service-deliverables li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
+.service-detail {
+  margin: 10px 0 0;
   color: var(--ink-soft);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.service-deliverables .check {
-  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 1.8;
 }
 
 .service-price {
@@ -4165,10 +4150,6 @@ a:hover .arrow,
 
   .service-desc {
     font-size: 12px;
-  }
-
-  .service-deliverables li {
-    font-size: 11.5px;
   }
 
   .service-trigger {
