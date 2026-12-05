@@ -32,7 +32,7 @@ function renderNavigation(data) {
   mobile.innerHTML = `
     <nav aria-label="移动端导航">${links}</nav>
     <div class="mobile-nav-actions">
-      <a class="button button--orange" href="#contact">先聊 30 分钟 ${iconArrow}</a>
+      <a class="button button--orange" href="#start">先聊 30 分钟 ${iconArrow}</a>
     </div>
   `;
 }
