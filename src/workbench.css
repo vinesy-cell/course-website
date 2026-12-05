@@ -134,6 +134,12 @@ select {
   font-weight: 700;
 }
 
+.workbench-logo span img {
+  display: block;
+  width: 26px;
+  height: auto;
+}
+
 .workbench-logo strong {
   color: #fff;
   font-size: 14px;

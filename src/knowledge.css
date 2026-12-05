@@ -118,6 +118,12 @@ a:hover {
   font-weight: 700;
 }
 
+.knowledge-brand span img {
+  display: block;
+  width: 27px;
+  height: auto;
+}
+
 .knowledge-header nav {
   display: flex;
   flex: 1;
