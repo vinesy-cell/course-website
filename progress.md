@@ -62,3 +62,13 @@
   - 文案改为“照片优先选择不突出学员正脸的画面；涉及客户名称、内部资料与未授权人像的照片不对外展示”。
   - `npm run build` 与 `npm run check` 通过；1440px 与 390px 截图验收通过；已提交 `42601d1` 并推送 `main`，旧域名 `https://lkaiopc.com/` 已显示六图版本。
   - 域名绑定：尝试用仓库 Actions 的 `GITHUB_TOKEN` 调用 Pages 设置接口，仍返回 `Resource not accessible by integration`（403）；`www.micangai.com` 尚未在 GitHub Pages 后台生效，当前 Custom domain 仍为 `lkaiopc.com`。需要仓库管理员授权后，在 Settings → Pages 改为 `www.micangai.com` 并开启 HTTPS。
+
+- 2026-12-05 第八轮：下河迷仓品牌标志全站接入
+  - 品牌资产来源：`/Users/maxlee/Downloads/MICANG AI/MICANG AI公司标识/`；选用 `蓝色折叠风格科技标志.png` 中的蓝色几何标，不使用整张展板，也不使用带“豆包AI生成”水印的概念稿。
+  - 用 PIL 按内容边界裁出标志图形（原图 bbox 约 x657–1015、y207–544，留边 `647,197,1025,555`），经 MediaKit 去背景后裁掉透明边，再缩为 180×170 透明 PNG，落到 `public/assets/brand/micang-mark.png`（约 30KB）。
+  - 替换位置：首页页头与页脚、关于页头部、两个研究页头部、工作台首页/案例录入/场景工具/登录页头部；统一为白底方块内放蓝色标志，页脚由白描边白字母改为白底蓝标。
+  - 首页 `.brand-mark img` 宽 30px；知识页 `.knowledge-brand span img` 宽 27px；工作台 `.workbench-logo span img` 宽 26px；标志图 `alt=""`，由链接 aria-label 承担语义。
+  - 新增 64×64 `public/favicon.png`：深蓝底、白色圆角方块、蓝色标志、右下角橙色小方块；全站 favicon 引用从 `/favicon.svg` 改为 `/favicon.png`。
+  - `npm run build` 与 `npm run check` 通过；1440px 页头/页脚/关于页/工作台与 390px 移动页头截图验收通过。
+  - 已提交 `0f3aa4b site: apply Xiahe Micang brand mark across pages` 并推送 `main`；GitHub Actions 部署成功，`https://lkaiopc.com/`、`/assets/brand/micang-mark.png`、`/favicon.png`、`/about/`、`/workbench/` 均返回 200。
+  - 域名绑定状态未变：`www.micangai.com` 仍需在 GitHub Pages 后台把 Custom domain 从 `lkaiopc.com` 改为 `www.micangai.com` 并开启 HTTPS；当前线上验收使用旧域名。
