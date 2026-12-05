@@ -2,7 +2,7 @@
 
 这是 `www.micangai.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口。原个人工作台已退出公开导航，只保留 `noindex` 内部页与知识资产页。
 
-> 当前对外域名：`www.micangai.com`。DNS 与 GitHub Pages Custom domain 已切换，HTTPS 证书签发后启用强制 HTTPS。
+> 当前对外域名：`www.micangai.com`。DNS 与 GitHub Pages Custom domain 已切换，HTTPS 证书已签发并开启强制 HTTPS。
 
 ## 当前定位
 
