@@ -142,23 +142,8 @@
     ]
   },
   "trust": {
-    "label": "部分学习、认证、授课与服务经历",
+    "label": "部分认证与学习经历",
     "items": [
-      {
-        "name": "浙江大学",
-        "logo": "assets/logos/zju-official.png",
-        "alt": "浙江大学"
-      },
-      {
-        "name": "浙大城市学院",
-        "logo": "assets/logos/zucc.edu.cn.svg",
-        "alt": "浙大城市学院"
-      },
-      {
-        "name": "临平区小创园区联盟",
-        "logo": "assets/logos/linping-innovation-alliance.png",
-        "alt": "杭州市临平区小创园区联盟"
-      },
       {
         "name": "科大讯飞",
         "logo": "assets/logos/iflytek.com.png",
@@ -949,7 +934,19 @@
         "unit": "亿级",
         "label": "参与或操盘主题产业园区项目"
       }
-    ]
+    ],
+    "units": {
+      "label": "服务过的部分单位",
+      "note": "仅为部分服务过的企业与合作机构，名单持续更新中。",
+      "items": [
+        "浙江大学",
+        "浙大城市学院",
+        "杭州市临平区小创园区联盟",
+        "求智启新人工智能研究院",
+        "杭州数字港",
+        "海宁元安里时尚产业园"
+      ]
+    }
   },
   "faq": {
     "index": "11",

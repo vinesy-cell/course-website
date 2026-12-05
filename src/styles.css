@@ -3451,6 +3451,89 @@ a:hover .arrow,
   color: var(--blue-300);
 }
 
+.stats-units {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.stats-units-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.stats-units-label {
+  margin: 0;
+  color: var(--blue-800);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.stats-units-note {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.stats-units-note strong {
+  color: var(--orange-600);
+  font-weight: 600;
+}
+
+.stats-unit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-unit-list li {
+  padding: 7px 11px;
+  border: 1px solid rgba(0, 63, 136, 0.14);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.stats-credentials {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.stats-credentials span {
+  margin-right: 8px;
+  color: var(--blue-700);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 760px) {
+  .stats-units-head {
+    display: block;
+  }
+
+  .stats-units-note {
+    margin-top: 6px;
+  }
+
+  .stats-unit-list li {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+}
+
 /* ─── 信任条：像客户文字云，而不是 logo 墙 ─── */
 .trust-strip {
   padding: 20px 0 22px;

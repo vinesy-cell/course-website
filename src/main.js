@@ -75,20 +75,6 @@ function renderHero(data) {
   }
 }
 
-function renderTrust(data) {
-  document.querySelector("[data-trust-label]").textContent = data.trust.label;
-  document.querySelector("[data-trust-logos]").innerHTML = data.trust.items
-    .map(
-      (item) => `
-        <li>
-          <span class="trust-mark" aria-hidden="true"></span>
-          <span>${escapeHtml(item.name)}</span>
-        </li>
-      `,
-    )
-    .join("");
-}
-
 function renderProblems(data) {
   const problems = data.problems;
   renderSectionHead("problems", problems);
@@ -108,8 +94,9 @@ function renderProblems(data) {
 }
 
 function renderStats(data) {
-  renderSectionHead("stats", data.stats);
-  document.querySelector("[data-stats-grid]").innerHTML = data.stats.items
+  const stats = data.stats;
+  renderSectionHead("stats", stats);
+  document.querySelector("[data-stats-grid]").innerHTML = stats.items
     .map(
       (stat, index) => `
         <div class="stat" data-reveal>
@@ -120,6 +107,33 @@ function renderStats(data) {
       `,
     )
     .join("");
+
+  const unitsTarget = document.querySelector("[data-stats-units]");
+  const units = stats.units;
+  if (!unitsTarget || !units) return;
+
+  const credentials = (data.trust?.items || [])
+    .map((item) => escapeHtml(item.name))
+    .join(" · ");
+  const note = escapeHtml(units.note).replace(
+    "名单持续更新中。",
+    "<strong>名单持续更新中。</strong>",
+  );
+
+  unitsTarget.innerHTML = `
+    <div class="stats-units-head">
+      <p class="stats-units-label">${escapeHtml(units.label)}</p>
+      <p class="stats-units-note">${note}</p>
+    </div>
+    <ul class="stats-unit-list">
+      ${units.items.map((name) => `<li>${escapeHtml(name)}</li>`).join("")}
+    </ul>
+    ${
+      credentials
+        ? `<p class="stats-credentials"><span>${escapeHtml(data.trust.label)}</span>${credentials}</p>`
+        : ""
+    }
+  `;
 }
 
 function renderFaq(data) {
@@ -605,7 +619,6 @@ async function main() {
   renderProblems(data);
   renderMethod(data);
   renderStats(data);
-  renderTrust(data);
   renderAbout(data);
   renderServices(data);
   renderWork(data);
