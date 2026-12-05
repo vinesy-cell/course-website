@@ -108,6 +108,19 @@ CATEGORY_META = {
     },
 }
 
+# Short posts, previews, course promos and duplicate reposts are not part of the
+# long-form article library. Keep them in MaxNote, but do not publish them as articles.
+EXCLUDED_DATES = {
+    "2026-05-02",  # hashtag-only OPC post
+    "2026-05-03",  # week preview
+    "2026-05-05",  # hashtag-only OPC post
+    "2026-05-09",  # short post
+    "2026-05-10",  # week preview
+    "2026-05-19",  # short reader echo
+    "2026-05-21",  # course promotion
+    "2026-04-02",  # short duplicate of 2026-03-24
+}
+
 # The 21 articles without a public WeChat URL in the archive have full drafts.
 # Keys are (published date, canonical column).
 LOCAL_DRAFTS = {
@@ -198,6 +211,9 @@ def short_title(value: str) -> str:
 
 def clean_summary(value: str, limit: int = 170) -> str:
     value = re.sub(r"\s+", " ", value or "").strip()
+    # Strip podcast / video-channel promo parentheses from archived WeChat intros.
+    value = re.sub(r"^[（(][^）)]{0,80}(?:播客|喜马拉雅|博客|视频号)[^）)]{0,80}[）)]\s*", "", value)
+    value = re.sub(r"\s*[（(][^）)]{0,80}(?:播客|喜马拉雅|博客|视频号)[^）)]{0,80}[）)]", "", value)
     value = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", value)
     value = re.sub(r"\s+([，。；：！？、])", r"\1", value)
     value = space_cjk_latin(value)
@@ -450,6 +466,9 @@ def load_canonical_items() -> list[dict]:
             meta = parse_frontmatter(text)
             title = str(meta.get("title") or re.sub(r"^\d{4}-\d{2}-\d{2}\s*", "", stub.stem)).strip()
             published = str(meta.get("published_at") or stub.stem[:10]).strip()
+            if published in EXCLUDED_DATES:
+                print(f"skip excluded: {published} {title}")
+                continue
             url_match = re.search(r"https?://mp\.weixin\.qq\.com/s[^\s\)]+", text)
             summary = parse_one_line(text) or fallback_summary(text)
             rows.append(
@@ -487,8 +506,8 @@ def add_newest_from_site(rows: list[dict]) -> None:
         known.add(norm(title))
 
 
-def build_items() -> list[dict]:
-    rows = load_canonical_items()
+def build_items(rows: list[dict] | None = None) -> list[dict]:
+    rows = rows if rows is not None else load_canonical_items()
     add_newest_from_site(rows)
     rows.sort(key=lambda row: (row["date"], CATEGORY_ORDER.index(row["column"])), reverse=True)
 
@@ -769,7 +788,7 @@ def main() -> None:
     add_newest_from_site(rows)
     if not rows:
         raise SystemExit("no articles found")
-    items = build_items()
+    items = build_items(rows)
     items.sort(key=lambda item: (item["date"], CATEGORY_ORDER.index(item["category"])), reverse=True)
 
     categories = []

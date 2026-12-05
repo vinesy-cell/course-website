@@ -16,7 +16,7 @@
 
 ```text
 content/site-data.json     全站内容单一事实源
-content/articles.json      文章库公开数据（63 篇，含 21 篇站内全文）
+content/articles.json      文章库公开数据（55 篇，含 21 篇站内全文）
 src/articles/              /articles/ 文章库与 21 个站内文章页
 scripts/generate-articles.py  从 MaxNote 公众号归档生成文章库
   -> scripts/build.mjs

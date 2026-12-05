@@ -159,13 +159,13 @@ if ((data.cases?.items || []).some((item) => !/^\.\/cases\/#[a-z0-9-]+$/.test(it
 }
 
 const expectedArticleCounts = {
-  "产业园下半场": 26,
-  "AI 进产业": 21,
+  "产业园下半场": 23,
+  "AI 进产业": 18,
   "城市产业笔记": 11,
-  "OPC与学习转型": 5,
+  "OPC与学习转型": 3,
 };
-if (articlesData.meta?.count !== 63 || (articlesData.items || []).length !== 63) {
-  console.error("文章库应包含 63 篇公开文章");
+if (articlesData.meta?.count !== 55 || (articlesData.items || []).length !== 55) {
+  console.error("文章库应包含 55 篇公开文章");
   process.exit(1);
 }
 if ((articlesData.categories || []).length !== 4) {
@@ -182,8 +182,8 @@ if ((articlesData.items || []).filter((item) => item.local).length !== 21) {
   console.error("站内全文应为 21 篇");
   process.exit(1);
 }
-if ((articlesData.items || []).filter((item) => !item.local).length !== 42) {
-  console.error("公众号原文链接应为 42 篇");
+if ((articlesData.items || []).filter((item) => !item.local).length !== 34) {
+  console.error("公众号原文链接应为 34 篇");
   process.exit(1);
 }
 for (const item of articlesData.items || []) {
@@ -206,8 +206,8 @@ for (const item of articlesData.items || []) {
   }
 }
 const articleHub = fs.readFileSync(path.join(projectRoot, "dist", "articles", "index.html"), "utf8");
-if ((articleHub.match(/data-index="\d+"/g) || []).length !== 63) {
-  console.error("文章库页面应有 63 张文章卡");
+if ((articleHub.match(/data-index="\d+"/g) || []).length !== 55) {
+  console.error("文章库页面应有 55 张文章卡");
   process.exit(1);
 }
 for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]) {
