@@ -601,34 +601,6 @@ function setupInteractions() {
     });
   }
 
-  // 课程：培训全流程地图放大
-  const mapOpen = document.querySelector("[data-map-open]");
-  const mapLightbox = document.querySelector("[data-map-lightbox]");
-  if (mapOpen && mapLightbox) {
-    const mapClose = mapLightbox.querySelector("[data-map-close]");
-    const closeMap = () => {
-      mapLightbox.hidden = true;
-      document.body.classList.remove("map-open");
-    };
-    const openMap = () => {
-      if (window.matchMedia("(max-width: 760px)").matches) {
-        window.open(mapOpen.dataset.mapHref, "_blank", "noopener");
-        return;
-      }
-      mapLightbox.hidden = false;
-      document.body.classList.add("map-open");
-      mapClose?.focus();
-    };
-    mapOpen.addEventListener("click", openMap);
-    mapClose?.addEventListener("click", closeMap);
-    mapLightbox.addEventListener("click", (event) => {
-      if (event.target === mapLightbox) closeMap();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !mapLightbox.hidden) closeMap();
-    });
-  }
-
   // 年份
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
