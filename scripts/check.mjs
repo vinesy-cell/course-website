@@ -330,4 +330,4 @@ console.log("网站检查通过");
 console.log(`主标题：${data.hero.title}`);
 console.log(`课程方向：${data.courses.items.length}`);
 console.log(`合作方式：${data.services.items.length}`);
-console.log(`观点文章：${data.insights.items.length}`);
+console.log(`首页深度文章：${data.insights.items.length}`);
