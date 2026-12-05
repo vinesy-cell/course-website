@@ -270,22 +270,34 @@ function renderServices(data) {
     )
     .join("");
 
-  const flowRoot = document.querySelector("[data-services-flow]");
-  if (flowRoot && data.services.delivery) {
-    const flow = data.services.delivery;
-    flowRoot.innerHTML = `
-      <div class="services-flow-head">
-        <p class="services-flow-kicker">${escapeHtml(flow.label)}</p>
-        <p>${escapeHtml(flow.note)}</p>
+  const valueMapRoot = document.querySelector("[data-services-value-map]");
+  if (valueMapRoot && data.services.valueMap) {
+    const map = data.services.valueMap;
+    valueMapRoot.innerHTML = `
+      <div class="svm-head">
+        <div>
+          <p class="svm-kicker">${escapeHtml(map.kicker)}</p>
+          <h3 class="svm-title">${escapeHtml(map.title)}</h3>
+          <p class="svm-sub">${escapeHtml(map.intro)}</p>
+        </div>
+        <a class="svm-link" href="${escapeHtml(map.link)}" target="_blank" rel="noopener">${escapeHtml(map.linkLabel)} <span aria-hidden="true">↗</span></a>
       </div>
-      <ol class="services-flow-grid">
-        ${flow.steps.map((step) => `
-          <li class="services-flow-step">
-            <span class="services-flow-no">${escapeHtml(step.no)}</span>
-            <div><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.text)}</p></div>
-          </li>
+      <div class="svm-grid">
+        ${map.cards.map((card) => `
+          <article class="svm-card${card.no === "02" ? " svm-card--core" : ""}${card.no === "07" ? " svm-card--optional" : ""}">
+            <div class="svm-card-top">
+              <span class="svm-no">${escapeHtml(card.no)}</span>
+              <div>
+                <h4>${escapeHtml(card.title)}</h4>
+                <p class="svm-range">${escapeHtml(card.range)}</p>
+              </div>
+            </div>
+            <p class="svm-text">${escapeHtml(card.text)}</p>
+            <p class="svm-value"><span>阶段价值</span>${escapeHtml(card.value)}</p>
+          </article>
         `).join("")}
-      </ol>
+      </div>
+      <p class="svm-note">${escapeHtml(map.note)}</p>
     `;
   }
 
