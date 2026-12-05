@@ -29,7 +29,7 @@
 <main class="knowledge-layout case-layout"><article class="knowledge-article case-article">
 <div class="case-directory-head"><p class="case-kicker">案例目录</p><p>先按场景选，或直接从第一个看起。每篇都按“原来卡在哪—改了什么—结果”展开。</p></div>
 <nav class="case-toc" aria-label="案例目录">
-<a href="#restaurant-intel"><span>CASE 01 · 餐饮社群</span><strong>餐饮社群：把每日情报做成社群运营的基础设施</strong><small>试运行至第 0059 期</small></a>
+<a href="#restaurant-intel"><span>CASE 01 · 餐饮社群</span><strong>餐饮社群：把每日情报做成社群运营的基础设施</strong><small data-issue-counter>试运行至第 0098 期</small></a>
 <a href="#word-agent"><span>CASE 02 · 教育产品</span><strong>文字特工队：把 8 周朗读训练装进一个小程序</strong><small>v1.0.0 内测，8 周闭环</small></a>
 <a href="#building-materials"><span>CASE 03 · 传统制造</span><strong>浙南建材厂：微信报单变成自动发货单</strong><small>订单处理效率提升 90%+</small></a>
 <a href="#startup-space"><span>CASE 04 · 园区运营</span><strong>创业陪跑空间：把三端协作收进一套系统</strong><small>创业者、空间、政府 3 端协同</small></a>
@@ -46,7 +46,7 @@
 <div class="case-entry-grid">
 <div><h3>原来卡在哪</h3><p>社群日常靠转发新闻和零星问答，选题随机，忙起来就断更；点位、品牌动态和避雷信息散在聊天记录里，新成员看不到，老成员也难复用。</p></div>
 <div><h3>改了什么</h3><p>把日报拆成选址选品、品牌避雷、六条热点、杭州点位与政策等固定栏目；用一套自动化工作流把热搜、行业媒体和小红书/抖音信息采集、筛选、生成、校对串成日更流程，固定 10:30 出报；人工只做选题判断、事实核对和最终确认。周报承接行业观点、案例和供应链内容。</p></div>
-<div><h3>结果</h3><p><strong>试运行至第 0059 期</strong></p><p>社群从“没几个人聊天”变成每天有人等日报、私信咨询；线下活动开始出现真实成交反馈。项目仍在试运行，不写成已付费合作。</p></div>
+<div><h3>结果</h3><p><strong data-issue-counter>试运行至第 0098 期</strong></p><p>社群从“没几个人聊天”变成每天有人等日报、私信咨询；线下活动开始出现真实成交反馈。项目仍在试运行，不写成已付费合作。</p></div>
 </div>
 </section>
 
@@ -136,4 +136,8 @@
 <section class="case-closing"><p class="case-kicker">ONE MORE THING</p><h2>八个案例放在一起，我的判断</h2><p>AI 的价值，不是先替掉某个人，而是先把一段断掉的流程接起来：信息不用重复录，判断有同一套口径，交付结果能留下来。工具只是其中一段。</p><p>如果你手里也有一个具体场景，先别急着选工具。把现在怎么做、卡在哪、谁在重复劳动说清楚，再判断值不值得做。</p><a class="case-cta" href="../index.html#contact">带着一个真实场景聊一次 <span aria-hidden="true">→</span></a></section>
 </article>
 <aside class="knowledge-aside"><p class="aside-label">CASE NOTES</p><strong>先看问题，再看工具</strong><p>这八个案例覆盖餐饮社群、教育产品、制造、园区、国企、上市公司、企业服务和高校社团。每个案例都落到具体机制和可复盘的结果。</p><a href="../index.html#services">看合作方式</a></aside></main>
-<footer class="knowledge-footer"><span>MICANG AI · 李凯思考笔记</span><span>团队案例整理，持续更新</span></footer></body></html>
+<footer class="knowledge-footer"><span>MICANG AI · 李凯思考笔记</span><span>团队案例整理，持续更新</span></footer><script type="module">
+  import { updateIssueCounters } from "../issue-counter.js";
+  updateIssueCounters();
+</script>
+</body></html>

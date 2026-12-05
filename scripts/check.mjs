@@ -12,6 +12,7 @@ const required = [
   "dist/workbench.css",
   "dist/styles.css",
   "dist/main.js",
+  "dist/issue-counter.js",
   "dist/site-data.json",
   "dist/knowledge.css",
   "dist/about/index.html",

@@ -375,7 +375,8 @@
         "title": "餐饮社群：把每日情报做成社群运营的基础设施",
         "client": "杭州某餐饮社群，约 200 名餐饮创业者与小老板。",
         "summary": "把选题、采集、生成、校对和发布串成日更流程，日报负责活跃，周报负责深度。",
-        "result": "试运行至第 0059 期",
+        "result": "试运行至第 0098 期",
+        "issue": true,
         "href": "./cases/#restaurant-intel",
         "featured": true,
         "titleLines": [

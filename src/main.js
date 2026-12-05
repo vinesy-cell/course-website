@@ -1,3 +1,5 @@
+import { updateIssueCounters } from "./issue-counter.js";
+
 const escapeHtml = (value = "") =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -179,7 +181,7 @@ function renderCases(data) {
           <p class="case-client">${escapeHtml(item.client)}</p>
           <h3>${item.titleLines ? item.titleLines.map((line) => escapeHtml(line)).join("<br />") : escapeHtml(item.title)}</h3>
           <p class="case-summary">${escapeHtml(item.summary)}</p>
-          <p class="case-result"><span>结果</span><strong>${escapeHtml(item.result)}</strong></p>
+          <p class="case-result"><span>结果</span><strong${item.issue ? " data-issue-counter" : ""}>${escapeHtml(item.result)}</strong></p>
           <div class="case-card-foot">
             <span>团队案例</span>
             <a href="${escapeHtml(item.href)}" aria-label="阅读案例：${escapeHtml(item.title)}">${iconArrow}</a>
@@ -188,6 +190,7 @@ function renderCases(data) {
       `,
     )
     .join("");
+  updateIssueCounters(document.querySelector("[data-cases-grid]"));
   const note = document.querySelector("[data-cases-note]");
   if (note) note.textContent = data.cases.note;
   const link = document.querySelector("[data-cases-link]");

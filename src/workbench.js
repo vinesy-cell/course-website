@@ -1,3 +1,6 @@
+import { formatIssueNumber } from "./issue-counter.js";
+
+const issueLabel = formatIssueNumber();
 const modules = [
   {
     id: "courses",
@@ -24,7 +27,7 @@ const modules = [
     description: "只列我实际参与、交付或整理过的场景。描述聚焦问题、做法和结果，不确定的部分不写成结果。",
     type: "案例",
     items: [
-      { title: "餐饮社群 · 情报日报 / 周报", meta: "试运行至第 0059 期 · 每日 10:30", desc: "从选题、采集、生成到校对，搭起每日情报与每周复盘的固定流程。", href: "../#contact", action: "Ask" },
+      { title: "餐饮社群 · 情报日报 / 周报", meta: `试运行至第 ${issueLabel} 期 · 每日 10:30`, desc: "从选题、采集、生成到校对，搭起每日情报与每周复盘的固定流程。", href: "../#contact", action: "Ask" },
       { title: "文字特工队 · 微信小程序", meta: "v1.0.0 内测 · 8 周 56 天朗读训练", desc: "把录音、逐字点亮、理解题和周报串成学习闭环，先验证再迭代。", href: "../#contact", action: "Ask" },
       { title: "某科技企业 · 产业情报与知识手册", meta: "产业情报 · 每日动态 · 术语库", desc: "以产业信息整理为主，展示从采集、术语库到日常判断的方法。", href: "../#contact", action: "Ask" },
       { title: "FDE 方法：前置进入现场", meta: "问题拆解 → 最小方案 → 小闭环 → 能力留存", href: "../#method", action: "Method" },
