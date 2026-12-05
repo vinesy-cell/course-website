@@ -284,7 +284,7 @@ const contactMap = Object.fromEntries(
 );
 
 const assets = {
-  wechatQr: "微信二维码_李凯_IMG_9523.JPG",
+  wechatQr: "微信二维码_李凯_QR.png",
   accountQr: "公众号二维码_李凯思考笔记_IMG_9524.JPG",
   coursePoster: "李凯_个人主视觉.png",
   siteLogo: "李凯思考笔记logo.png",
