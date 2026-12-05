@@ -184,7 +184,7 @@ function renderCases(data) {
           <p class="case-summary">${escapeHtml(item.summary)}</p>
           <p class="case-result"><span>结果</span><strong>${escapeHtml(item.result)}</strong></p>
           <div class="case-card-foot">
-            <span>公开案例参考</span>
+            <span>团队案例</span>
             <a href="${escapeHtml(item.href)}" aria-label="阅读案例：${escapeHtml(item.title)}">${iconArrow}</a>
           </div>
         </article>

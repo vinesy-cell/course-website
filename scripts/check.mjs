@@ -105,7 +105,7 @@ const requiredText = [
   ["服务与合作", data.services?.title],
   ["课程地图", data.courses?.title],
   ["研究框架", data.research?.title],
-  ["公开案例", data.cases?.title],
+  ["团队案例", data.cases?.title],
   ["关于李凯", data.about?.title],
   ["近期文章", data.insights?.title],
   ["联系", data.contact?.title],
@@ -148,13 +148,28 @@ if ((data.courses?.items || []).length < 6) {
   process.exit(1);
 }
 
-if ((data.cases?.items || []).length !== 6) {
-  console.error("公开案例库应有 6 个案例");
+if ((data.cases?.items || []).length !== 8) {
+  console.error("团队案例库应有 8 个案例");
   process.exit(1);
 }
 
-if ((data.cases?.items || []).some((item) => !/^\.\/cases\/#[a-z0-9-]+$/.test(item.href || "") || !/^https:\/\//.test(item.source || ""))) {
-  console.error("公开案例缺少站内锚点或原文链接");
+if ((data.cases?.items || []).some((item) => !/^\.\/cases\/#[a-z0-9-]+$/.test(item.href || ""))) {
+  console.error("团队案例缺少站内锚点");
+  process.exit(1);
+}
+
+if (knowledgeFiles.some((html) => html.includes("陈灵军") || html.includes("案例来源："))) {
+  console.error("案例页不应出现外部来源说明");
+  process.exit(1);
+}
+
+const casePage = fs.readFileSync(path.join(projectRoot, "dist/cases/index.html"), "utf8");
+if ((casePage.match(/class="case-entry"/g) || []).length !== 8) {
+  console.error("案例页应有 8 个案例详情");
+  process.exit(1);
+}
+if (casePage.includes("case-disclaimer") || casePage.includes("case-source")) {
+  console.error("案例页不应保留来源说明块");
   process.exit(1);
 }
 

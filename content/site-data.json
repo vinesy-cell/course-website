@@ -56,7 +56,7 @@
       "href": "#contact"
     },
     "secondaryCta": {
-      "label": "先看 6 个公开案例",
+      "label": "先看 8 个团队案例",
       "href": "#cases"
     },
     "portrait": "assets/hero-portrait.webp",
@@ -363,22 +363,49 @@
     "index": "07",
     "label": "FDE CASE NOTES",
     "title": "先看案例，再看方法。",
-    "intro": "六个公开案例，来自传统制造、园区运营、国企培训、上市公司商机、企业服务和高校社团。重点不是看别人用了什么工具，而是看问题怎么被重新定义、流程怎么被接起来。",
-    "note": "案例来自陈灵军的公开 FDE 案例库，按我的框架做了压缩和重写；不是我的交付记录。每个案例都附原文链接。",
+    "intro": "八个团队案例，覆盖餐饮社群、教育产品、传统制造、园区运营、国企培训、上市公司商机、企业服务和高校社团。重点不是看用了什么工具，而是看问题怎么被重新定义、流程怎么被接起来。",
+    "note": "这些案例由团队在真实项目里整理，按“原来卡在哪—改了什么—结果”展开；不展开客户名称、内部数据和未授权细节。",
     "library": {
-      "label": "查看全部 6 个案例",
+      "label": "查看全部 8 个案例",
       "href": "./cases/"
     },
     "items": [
       {
         "no": "CASE 01",
+        "tag": "餐饮社群",
+        "title": "餐饮社群：把每日情报做成社群运营的基础设施",
+        "client": "杭州某餐饮社群，约 200 名餐饮创业者与小老板。",
+        "summary": "把选题、采集、生成、校对和发布串成日更流程，日报负责活跃，周报负责深度。",
+        "result": "试运行至第 0059 期",
+        "href": "./cases/#restaurant-intel",
+        "featured": true,
+        "titleLines": [
+          "餐饮社群：",
+          "把每日情报做成基础设施"
+        ]
+      },
+      {
+        "no": "CASE 02",
+        "tag": "教育产品",
+        "title": "文字特工队：把 8 周朗读训练装进一个小程序",
+        "client": "面向小学生的朗读训练产品，8 周 56 天训练。",
+        "summary": "把录音识别、逐字反馈、理解题和周报串成学习闭环；先验证，再迭代。",
+        "result": "v1.0.0 内测，8 周闭环",
+        "href": "./cases/#word-agent",
+        "featured": true,
+        "titleLines": [
+          "文字特工队：",
+          "8 周训练装进一个小程序"
+        ]
+      },
+      {
+        "no": "CASE 03",
         "tag": "传统制造",
         "title": "浙南建材厂：微信报单变成自动发货单",
         "client": "浙南区域中型建材生产厂，主营管材、板材、五金等工程类建材。",
         "summary": "把电话/微信报单、手工抄单、Excel 对账，改成客户手机下单、后台自动审核、发货单自动打印的一条链路。",
         "result": "订单处理效率提升 90%+",
         "href": "./cases/#building-materials",
-        "source": "https://chenlingjun.com/fde/cases/building-materials-digital-transformation/",
         "featured": true,
         "titleLines": [
           "浙南建材厂：",
@@ -386,66 +413,61 @@
         ]
       },
       {
-        "no": "CASE 02",
+        "no": "CASE 04",
         "tag": "园区运营",
         "title": "创业陪跑空间：把三端协作收进一套系统",
         "client": "某创业陪跑空间，连接创业者、空间运营方与政府管理部门。",
         "summary": "把创业者小程序、空间运营后台、政府监管端接起来：找空间、匹配政策、申请入驻、政策代办、补贴审核和空间评级放进同一条链路。",
         "result": "创业者、空间、政府 3 端协同",
         "href": "./cases/#startup-space",
-        "source": "https://chenlingjun.com/fde/cases/entrepreneurship-space-platform/",
-        "featured": true,
+        "featured": false,
         "titleLines": [
           "创业陪跑空间：",
           "三端协作收进一套系统"
         ]
       },
       {
-        "no": "CASE 03",
+        "no": "CASE 05",
         "tag": "国企培训",
         "title": "国企培训业务：5 人团队跑完整条链路",
         "client": "某国企下属培训业务事业部，约 5 人团队，承担集团内外部培训项目。",
         "summary": "课程发起、师资调配、教室车辆、学员、问卷、绩效核算收进一套系统，流程节点自动留痕，AI 生成学员手册和分析报告。",
         "result": "全流程在线协同，减少重复统计",
         "href": "./cases/#state-owned-training",
-        "source": "https://chenlingjun.com/fde/cases/state-owned-training-system/",
-        "featured": true,
+        "featured": false,
         "titleLines": [
           "国企培训业务：",
           "5 人团队跑完整条链路"
         ]
       },
       {
-        "no": "CASE 04",
+        "no": "CASE 06",
         "tag": "上市公司",
         "title": "镍行业上市公司：招投标信息变成每日商机雷达",
         "client": "某镍行业上市公司，业务覆盖镍资源、冶炼加工与新能源电池原材料。",
         "summary": "多个平台的招投标信息自动抓取，规则初筛后再用 AI 做匹配度评分，每天推给对应销售。",
         "result": "从人工搜索变成每日分级推送",
         "href": "./cases/#nickel-tender",
-        "source": "https://chenlingjun.com/fde/cases/nickel-tender-assistant/",
         "featured": false
       },
       {
-        "no": "CASE 05",
+        "no": "CASE 07",
         "tag": "企业服务",
         "title": "企业总部装修：2–3 天的报告压到分钟级",
         "client": "某企业总部装修服务商，客户包括 DeepSeek、群核科技等科技企业。",
         "summary": "问卷导入后自动解析关键维度，生成雷达图、ROI 测算和 PDF 报告，销售拿着同一份报告去谈客户。",
         "result": "报告从 2–3 天到分钟级",
         "href": "./cases/#office-insight",
-        "source": "https://chenlingjun.com/fde/cases/office-insight-report/",
         "featured": false
       },
       {
-        "no": "CASE 06",
+        "no": "CASE 08",
         "tag": "高校社团",
         "title": "浙大 MBA 俱乐部：一场活动的内容链，一个人跑完",
         "client": "浙江大学 MBA 跨界创新俱乐部，活动由学生团队兼职运营。",
         "summary": "嘉宾亮点、海报、宣传文案、通讯稿、精华分发放进同一个工作台，活动素材不再散落在群聊里。",
         "result": "5 类活动内容，一人闭环",
         "href": "./cases/#zju-mba",
-        "source": "https://chenlingjun.com/fde/cases/zju-mba-event-workbench/",
         "featured": false
       }
     ]
