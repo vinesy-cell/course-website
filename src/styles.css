@@ -3406,15 +3406,11 @@ a:hover .arrow,
 }
 
 .stats-units-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
+  display: block;
 }
 
 .stats-units-label {
-  margin: 0;
+  margin: 0 0 6px;
   color: var(--blue-800);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -3424,9 +3420,9 @@ a:hover .arrow,
 
 .stats-units-note {
   margin: 0;
-  color: var(--muted-light);
-  font-size: 10px;
-  line-height: 1.6;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .stats-units-note strong {
@@ -3468,14 +3464,6 @@ a:hover .arrow,
 }
 
 @media (max-width: 760px) {
-  .stats-units-head {
-    display: block;
-  }
-
-  .stats-units-note {
-    margin-top: 6px;
-  }
-
   .stats-unit-list li {
     padding: 6px 9px;
     font-size: 10px;
