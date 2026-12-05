@@ -107,7 +107,7 @@ const requiredText = [
   ["首屏简介", data.hero?.lead],
   ["联系电话", data.contact?.phone],
   ["联系邮箱", data.contact?.email],
-  ["现在做的事", data.work?.title],
+  ["客户合作路径", data.work?.title],
   ["工作方法", data.method?.title],
   ["服务与合作", data.services?.title],
   ["课程地图", data.courses?.title],
@@ -145,8 +145,8 @@ if ((data.faq?.items || []).length < 5) {
   process.exit(1);
 }
 
-if ((data.work?.items || []).length !== 6) {
-  console.error("现在做的事应有 6 个方向");
+if ((data.work?.items || []).length !== 4) {
+  console.error("客户合作路径应有 4 个步骤");
   process.exit(1);
 }
 

@@ -169,18 +169,22 @@ function renderSectionHead(prefix, section) {
 
 function renderWork(data) {
   renderSectionHead("work", data.work);
+  if (data.work.titleLines && data.work.titleLines.length) {
+    document.querySelector("[data-work-title]").innerHTML = data.work.titleLines
+      .map((line) => `<span class="work-title-line">${escapeHtml(line)}</span>`)
+      .join("");
+  }
   document.querySelector("[data-work-grid]").innerHTML = data.work.items
     .map(
-      (item, index) => `
-        <article class="work-card ${index === 0 ? "work-card--featured" : ""}" data-reveal>
-          <div class="work-card-top">
-            <span class="work-no">${escapeHtml(item.no)}</span>
-            <span class="chip ${toneClass(item.tagTone)}">${escapeHtml(item.tag)}</span>
+      (item) => `
+        <article class="work-step" data-reveal>
+          <div class="work-step-top">
+            <span class="work-step-no">${escapeHtml(item.no)}</span>
           </div>
+          <p class="work-step-tag">${escapeHtml(item.tag)}</p>
           <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.description)}</p>
-          ${index === 0 ? '<p class="work-card-quote">课程不是终点。能执行的任务、被验证的流程，才是。</p>' : ""}
-          <div class="work-card-foot">
+          <p class="work-step-desc">${escapeHtml(item.description)}</p>
+          <div class="work-step-foot">
             <span>${escapeHtml(item.meta)}</span>
             <a href="#services" aria-label="查看与${escapeHtml(item.title)}相关的服务">${iconArrow}</a>
           </div>
@@ -188,6 +192,16 @@ function renderWork(data) {
       `,
     )
     .join("");
+  const note = data.work.note;
+  const noteEl = document.querySelector("[data-work-note]");
+  if (noteEl && note) {
+    noteEl.innerHTML = `
+      <p>${escapeHtml(note.text)}</p>
+      <div class="work-note-links">
+        ${(note.links || []).map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)} <span aria-hidden="true">→</span></a>`).join("")}
+      </div>
+    `;
+  }
 }
 
 function renderCases(data) {
