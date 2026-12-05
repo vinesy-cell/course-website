@@ -4341,6 +4341,9 @@ a:hover .arrow,
 }
 
 .course-map-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0 0 9px;
   color: var(--orange-300);
   font-family: var(--font-mono);
@@ -4371,15 +4374,6 @@ a:hover .arrow,
   line-height: 1.8;
 }
 
-.course-map-side {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  padding-top: 3px;
-}
-
 .course-map-badge {
   padding: 5px 9px;
   border: 1px solid rgba(255, 154, 85, 0.45);
@@ -4394,6 +4388,7 @@ a:hover .arrow,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: 15px;
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   color: rgba(255, 255, 255, 0.82);
@@ -4537,16 +4532,13 @@ body.map-open {
     line-height: 1.42;
   }
 
-  .course-map-title-line {
-    display: block;
+  .course-map-kicker {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .course-map-side {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 16px;
-    padding-top: 0;
+  .course-map-title-line {
+    display: block;
   }
 
   .course-map-frame {
