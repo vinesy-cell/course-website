@@ -6,6 +6,7 @@
 :root {
   --blue-950: #001a3a;
   --blue-900: #002a56;
+  --blue-850: #00305f;
   --blue-800: #003f88;
   --blue-700: #0b5cab;
   --blue-600: #1f6fd0;
@@ -15,10 +16,14 @@
   --blue-50: #f1f6fd;
   --orange: #ff6a00;
   --orange-600: #e85d00;
+  --orange-700: #c2410c;
+  --orange-300: #ff9a55;
+  --orange-25: #fffaf6;
   --orange-100: #ffe7d6;
   --orange-50: #fff4ec;
   --green: #34c724;
-  --green-700: #15803d;
+  --green-300: #9bea8e;
+  --green-700: #1e8f1a;
   --green-100: #e6f9e2;
   --paper: #f7fafe;
   --card: #ffffff;

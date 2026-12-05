@@ -8,6 +8,7 @@
   /* 浙大蓝：主色，承担结构、背景、标题与大面积品牌识别 */
   --blue-950: #001a3a;
   --blue-900: #002a56;
+  --blue-850: #00305f;
   --blue-800: #003f88;
   --blue-700: #0b5cab;
   --blue-600: #1f6fd0;
@@ -20,12 +21,16 @@
   /* 阿里橙：行动、数字、关键强调 */
   --orange: #ff6a00;
   --orange-600: #e85d00;
+  --orange-700: #c2410c;
+  --orange-300: #ff9a55;
+  --orange-25: #fffaf6;
   --orange-100: #ffe7d6;
   --orange-50: #fff4ec;
 
   /* 飞书绿：状态、完成、可信信号 */
   --green: #34c724;
-  --green-700: #15803d;
+  --green-300: #9bea8e;
+  --green-700: #1e8f1a;
   --green-100: #e6f9e2;
 
   /* 中性色 */
@@ -1304,7 +1309,7 @@ a:hover .arrow,
   padding: 8px 10px;
   border: 1px solid rgba(52, 199, 36, 0.3);
   background: rgba(52, 199, 36, 0.08);
-  color: #9bea8e;
+  color: var(--green-300);
   font-size: 11px;
 }
 
@@ -1367,8 +1372,8 @@ a:hover .arrow,
 
 .service-card--featured {
   border-color: rgba(232, 93, 0, 0.34);
-  background: linear-gradient(180deg, #fffaf6 0%, var(--white) 46%);
-  box-shadow: 0 18px 50px rgba(16, 42, 67, 0.08);
+  background: linear-gradient(180deg, var(--orange-25) 0%, var(--white) 46%);
+  box-shadow: 0 18px 50px rgba(0, 42, 86, 0.08);
 }
 
 .service-card--featured::before {
@@ -1481,6 +1486,73 @@ a:hover .arrow,
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.02em;
+}
+
+.services-flow {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  margin-top: 26px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--blue-50);
+}
+
+.services-flow-kicker {
+  margin: 0 0 6px;
+  color: var(--orange-600);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.services-flow-head > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.services-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-flow-step {
+  display: flex;
+  gap: 9px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.services-flow-no {
+  flex: 0 0 auto;
+  color: var(--blue-600);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.services-flow-step strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.services-flow-step p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.6;
 }
 
 .services-price-note {
@@ -1618,14 +1690,6 @@ a:hover .arrow,
     box-shadow 220ms ease;
 }
 
-.course-card--orange {
-  border-top-color: var(--orange);
-}
-
-.course-card--green {
-  border-top-color: var(--green);
-}
-
 .course-card:hover {
   transform: translateY(-4px);
   border-color: var(--blue-300);
@@ -1641,7 +1705,7 @@ a:hover .arrow,
 }
 
 .course-no {
-  color: var(--muted-light);
+  color: var(--orange-600);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
@@ -1800,7 +1864,7 @@ a:hover .arrow,
 }
 
 .research-card--featured .research-status {
-  color: #9bea8e;
+  color: var(--green-300);
 }
 
 .research-desc {
@@ -2411,7 +2475,7 @@ a:hover .arrow,
 }
 
 .form-status.is-error {
-  color: #c2410c;
+  color: var(--orange-700);
 }
 
 .form-note {
@@ -3031,7 +3095,7 @@ a:hover .arrow,
   padding: 0;
   background:
     radial-gradient(1100px 680px at 78% 18%, rgba(31, 111, 208, 0.28), transparent 62%),
-    linear-gradient(118deg, #001a3a 0%, #002a56 52%, #00305f 100%);
+    linear-gradient(118deg, #001a3a 0%, #002a56 52%, var(--blue-850) 100%);
 }
 
 .hero-grid-bg {
@@ -4189,5 +4253,35 @@ a:hover .arrow,
 
   .cases-foot .text-link {
     white-space: normal;
+  }
+}
+
+
+/* ─── 服务交付四步：窄屏 ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .services-flow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .services-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-flow {
+    margin-top: 20px;
+    padding: 18px;
+  }
+
+  .services-flow-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .services-flow-step {
+    padding-left: 12px;
   }
 }

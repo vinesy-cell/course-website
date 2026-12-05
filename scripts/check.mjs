@@ -178,14 +178,12 @@ if (casePage.includes("case-disclaimer") || casePage.includes("case-source")) {
   process.exit(1);
 }
 
-const expectedArticleCounts = {
-  "产业园下半场": 23,
-  "AI 进产业": 18,
-  "城市产业笔记": 11,
-  "OPC与学习转型": 3,
-};
-if (articlesData.meta?.count !== 55 || (articlesData.items || []).length !== 55) {
-  console.error("文章库应包含 55 篇公开文章");
+const articleItems = articlesData.items || [];
+const articleTotal = articleItems.length;
+const localArticleCount = articleItems.filter((item) => item.local).length;
+const externalArticleCount = articleTotal - localArticleCount;
+if (articlesData.meta?.count !== articleTotal || articleTotal < 55) {
+  console.error(`文章库数量异常：应有 55 篇以上，实际 ${articleTotal} 篇`);
   process.exit(1);
 }
 if ((articlesData.categories || []).length !== 4) {
@@ -193,20 +191,21 @@ if ((articlesData.categories || []).length !== 4) {
   process.exit(1);
 }
 for (const category of articlesData.categories || []) {
-  if (category.count !== expectedArticleCounts[category.name]) {
-    console.error(`栏目数量不正确：${category.name}`);
+  const actual = articleItems.filter((item) => item.category === category.name).length;
+  if (category.count !== actual) {
+    console.error(`栏目数量不正确：${category.name} 标称 ${category.count}，实际 ${actual}`);
     process.exit(1);
   }
 }
-if ((articlesData.items || []).filter((item) => item.local).length !== 21) {
-  console.error("站内全文应为 21 篇");
+if (localArticleCount < 21) {
+  console.error(`站内全文不应少于 21 篇，实际 ${localArticleCount} 篇`);
   process.exit(1);
 }
-if ((articlesData.items || []).filter((item) => !item.local).length !== 34) {
-  console.error("公众号原文链接应为 34 篇");
+if (externalArticleCount < 1) {
+  console.error("公众号原文链接数量异常");
   process.exit(1);
 }
-for (const item of articlesData.items || []) {
+for (const item of articleItems) {
   if (!item.title || !item.date || !item.category || !item.summary || !item.path) {
     console.error(`文章元数据不完整：${item.title || "(无标题)"}`);
     process.exit(1);
@@ -233,18 +232,18 @@ for (const item of articlesData.items || []) {
     process.exit(1);
   }
 }
-const articleImageSet = new Set((articlesData.items || []).map((item) => item.image));
-if (articleImageSet.size !== 55) {
-  console.error("55 篇文章应各自使用不同配图");
+const articleImageSet = new Set(articleItems.map((item) => item.image));
+if (articleImageSet.size !== articleTotal) {
+  console.error(`${articleTotal} 篇文章应各自使用不同配图`);
   process.exit(1);
 }
 const articleHub = fs.readFileSync(path.join(projectRoot, "dist", "articles", "index.html"), "utf8");
-if ((articleHub.match(/data-index="\d+"/g) || []).length !== 55) {
-  console.error("文章库页面应有 55 张文章卡");
+if ((articleHub.match(/data-index="\d+"/g) || []).length !== articleTotal) {
+  console.error(`文章库页面应有 ${articleTotal} 张文章卡`);
   process.exit(1);
 }
-if ((articleHub.match(/class="article-card-media"/g) || []).length !== 55) {
-  console.error("文章库 55 张卡片都应有配图");
+if ((articleHub.match(/class="article-card-media"/g) || []).length !== articleTotal) {
+  console.error(`文章库 ${articleTotal} 张卡片都应有配图`);
   process.exit(1);
 }
 for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]) {
@@ -253,7 +252,7 @@ for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter=
     process.exit(1);
   }
 }
-for (const item of (articlesData.items || []).filter((item) => item.local)) {
+for (const item of articleItems.filter((item) => item.local)) {
   const html = fs.readFileSync(path.join(projectRoot, "dist", item.path.replace(/^\//, ""), "index.html"), "utf8");
   for (const marker of ['<div class="article-body">', '<figure class="article-cover">', 'rel="canonical"', "站内全文按发布前原稿整理", "回到文章库"]) {
     if (!html.includes(marker)) {
@@ -282,8 +281,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 27) {
-  console.error("站点地图应有 27 个公开 URL");
+if ((sitemap.match(/<loc>/g) || []).length !== 6 + localArticleCount) {
+  console.error(`站点地图应有 ${6 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {

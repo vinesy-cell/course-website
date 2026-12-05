@@ -364,7 +364,7 @@
   padding: clamp(64px, 8vw, 100px) 0 0;
   background:
     radial-gradient(900px 520px at 78% 8%, rgba(31, 111, 208, 0.34), transparent 64%),
-    linear-gradient(118deg, #001a3a 0%, #002a56 58%, #00305f 100%);
+    linear-gradient(118deg, #001a3a 0%, #002a56 58%, var(--blue-850) 100%);
   color: #fff;
 }
 

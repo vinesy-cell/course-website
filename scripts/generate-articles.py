@@ -18,6 +18,11 @@ from pathlib import Path
 
 import yaml
 
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:  # Pillow is available in the normal build environment.
+    Image = ImageDraw = ImageFont = None
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MAXNOTE = (
     Path.home()
@@ -102,7 +107,7 @@ CATEGORY_META = {
         "index": "03",
         "short": "城市如何形成长期产业能力",
         "description": "城市招商、产业培育、制度供给与出海。看一座城市怎样把一次试点变成下一轮产业能力。",
-        "color": "#15803d",
+        "color": "#1f6fd0",
     },
     "OPC与学习转型": {
         "id": "opc",
@@ -174,9 +179,96 @@ def article_image_key(item: dict) -> str:
     return f"{item['categoryId']}-{item['date']}"
 
 
+def _cover_font(path: str, size: int):
+    try:
+        return ImageFont.truetype(path, size=size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def _wrap_cover_title(text: str, font, max_width: int) -> list[str]:
+    lines: list[str] = []
+    current = ""
+    for char in text:
+        candidate = current + char
+        if font.getlength(candidate) <= max_width or not current:
+            current = candidate
+            continue
+        lines.append(current)
+        current = char
+    if current:
+        lines.append(current)
+    return lines
+
+
+def make_article_cover(item: dict, key: str) -> bool:
+    """Create a branded fallback cover when an article has no archived artwork."""
+    if Image is None:
+        return False
+    width, height = 1680, 720
+    image = Image.new("RGB", (width, height), "#001a3a")
+    draw = ImageDraw.Draw(image, "RGBA")
+
+    start, end = (0, 26, 58), (0, 63, 136)
+    for y in range(height):
+        ratio = y / max(height - 1, 1)
+        color = tuple(round(start[i] + (end[i] - start[i]) * ratio) for i in range(3))
+        draw.line((0, y, width, y), fill=color)
+
+    for x in range(0, width, 56):
+        draw.line((x, 0, x, height), fill=(255, 255, 255, 14))
+    for y in range(0, height, 56):
+        draw.line((0, y, width, y), fill=(255, 255, 255, 14))
+
+    draw.rectangle((0, 0, 10, height), fill="#ff6a00")
+    draw.ellipse((width - 360, -220, width + 180, 320), fill=(31, 111, 208, 60))
+    draw.ellipse((-260, height - 340, 340, height + 220), fill=(52, 199, 36, 22))
+
+    sans = "/System/Library/Fonts/STHeiti Medium.ttc"
+    serif = "/System/Library/Fonts/Supplemental/Songti.ttc"
+    font_brand = _cover_font(sans, 30)
+    font_label = _cover_font(sans, 18)
+    font_meta = _cover_font(sans, 20)
+    font_category = _cover_font(sans, 24)
+
+    draw.text((96, 68), "MICANG AI", font=font_brand, fill=(255, 255, 255, 255))
+    draw.text((96, 110), "李凯思考笔记", font=font_label, fill=(185, 210, 238, 210))
+
+    category = str(item.get("category") or "")
+    cat_width = draw.textlength(category, font=font_category)
+    draw.text((width - 96 - cat_width, 76), category, font=font_category, fill=(255, 154, 85, 255))
+    draw.line((width - 96 - cat_width, 112, width - 96, 112), fill=(255, 106, 0, 180), width=3)
+
+    title = re.sub(r"\s+", " ", str(item.get("title") or "")).strip()
+    title_font = _cover_font(serif, 74)
+    lines = _wrap_cover_title(title, title_font, 1460)
+    if len(lines) > 3:
+        title_font = _cover_font(serif, 62)
+        lines = _wrap_cover_title(title, title_font, 1460)
+    if len(lines) > 4:
+        lines = lines[:4]
+        lines[-1] = lines[-1].rstrip("，。；：") + "…"
+
+    line_height = int(title_font.size * 1.2)
+    block_height = line_height * len(lines)
+    y = (height - block_height) // 2 + 10
+    for line in lines:
+        draw.text((96, y), line, font=title_font, fill=(255, 255, 255, 255))
+        y += line_height
+
+    date = str(item.get("date") or "")
+    draw.text((96, height - 70), f"{date}  ·  lkaiopc.com", font=font_meta, fill=(185, 210, 238, 220))
+    draw.line((width - 330, height - 58, width - 96, height - 58), fill=(255, 255, 255, 60), width=1)
+
+    ARTICLE_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    image.save(ARTICLE_IMAGE_DIR / f"{key}.webp", "WEBP", quality=84, method=6)
+    return True
+
+
 def article_image_path(item: dict) -> str:
     key = article_image_key(item)
-    if (ARTICLE_IMAGE_DIR / f"{key}.webp").exists():
+    path = ARTICLE_IMAGE_DIR / f"{key}.webp"
+    if path.exists() or make_article_cover(item, key):
         return f"/assets/articles/{key}.webp"
     return ""
 
@@ -564,6 +656,9 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
         else:
             slug = ""
             path = url
+            if not url:
+                print(f"skip no public link: {row['date']} {row['title']}")
+                continue
 
         summary = clean_summary(row.get("summary") or "")
         if not summary and body_md:

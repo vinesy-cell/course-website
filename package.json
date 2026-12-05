@@ -21,6 +21,7 @@
     "robot:uninstall": "node scripts/uninstall-launch-agent.mjs",
     "watch": "node scripts/watch.mjs",
     "publish": "node scripts/publish.mjs",
-    "setup:github": "node scripts/setup-github.mjs"
+    "setup:github": "node scripts/setup-github.mjs",
+    "articles:weekly": "bash scripts/weekly-articles.sh"
   }
 }

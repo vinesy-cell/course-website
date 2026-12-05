@@ -12,7 +12,7 @@ const modules = [
     featured: true,
     items: [
       { title: "六条课程主线", meta: "企业经营 · 产业园区 · 办公效能 · Agent · 趋势 · 政企", href: "../#courses", action: "Explore" },
-      { title: "主题分享与企业内训", meta: "3 小时标准场 · 1 万/场", href: "../#services", action: "Plan" },
+      { title: "主题分享与企业内训", meta: "3 小时标准场 · 10,000 元/场起", href: "../#services", action: "Plan" },
       { title: "场景诊断与闭门研讨", meta: "90–180 分钟 · 2 万/场起", href: "../#services", action: "Diagnose" },
       { title: "行动工作坊与小闭环", meta: "半天 / 1 天 + 30 天验证 · 5 万起", href: "../#services", action: "Build" },
       { title: "30–90 天顾问陪跑", meta: "按场景定制报价", href: "../#services", action: "Connect" },
@@ -87,7 +87,7 @@ const modules = [
       { title: "公众号「李凯思考笔记」", meta: "MICANG AI 旗下 · 最新 6 篇", href: "../#insights", action: "Read" },
       { title: "视频号「凯总聊产城」", meta: "产业、园区与 AI 的短内容", href: "../#insights", action: "View" },
       { title: "近期观点", meta: "AI 进产业 · 城市产业 · 产业园下半场", href: "../#insights", action: "Browse" },
-      { title: "预约 3 小时认知课", meta: "1 万/场 · 先建立共同语言", href: "../#contact", action: "Book" },
+      { title: "预约 3 小时认知课", meta: "10,000 元/场起 · 先建立共同语言", href: "../#contact", action: "Book" },
       { title: "发来一个真实问题", meta: "先判断问题属于认知、流程、数据还是组织", href: "../#contact", action: "Start" },
     ],
   },

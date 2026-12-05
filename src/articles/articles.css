@@ -81,7 +81,7 @@
 
 .articles-kicker {
   margin: 0 0 18px;
-  color: #ff9a55;
+  color: var(--orange-300);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;

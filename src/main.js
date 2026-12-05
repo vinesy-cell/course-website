@@ -246,6 +246,25 @@ function renderServices(data) {
     )
     .join("");
 
+  const flowRoot = document.querySelector("[data-services-flow]");
+  if (flowRoot && data.services.delivery) {
+    const flow = data.services.delivery;
+    flowRoot.innerHTML = `
+      <div class="services-flow-head">
+        <p class="services-flow-kicker">${escapeHtml(flow.label)}</p>
+        <p>${escapeHtml(flow.note)}</p>
+      </div>
+      <ol class="services-flow-grid">
+        ${flow.steps.map((step) => `
+          <li class="services-flow-step">
+            <span class="services-flow-no">${escapeHtml(step.no)}</span>
+            <div><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.text)}</p></div>
+          </li>
+        `).join("")}
+      </ol>
+    `;
+  }
+
   const priceNote = document.querySelector("[data-services-price-note]");
   if (priceNote) priceNote.textContent = data.services.priceNote || "";
 
@@ -267,21 +286,13 @@ function renderServices(data) {
 
 function renderCourses(data) {
   renderSectionHead("courses", data.courses);
-  const tones = {
-    企业经营: "orange",
-    产业园区: "blue",
-    办公效能: "blue",
-    技术进阶: "green",
-    认知与趋势: "orange",
-    政企协同: "blue",
-  };
   document.querySelector("[data-course-grid]").innerHTML = data.courses.items
     .map(
       (course) => `
-        <article class="course-card course-card--${tones[course.category] || "blue"}" data-reveal>
+        <article class="course-card" data-reveal>
           <div class="course-top">
             <span class="course-no">${escapeHtml(course.no)}</span>
-            <span class="chip ${toneClass(tones[course.category] || "blue")}">${escapeHtml(course.category)}</span>
+            <span class="chip tone-blue">${escapeHtml(course.category)}</span>
           </div>
           <h3>${escapeHtml(course.title)}</h3>
           <p class="course-desc">${escapeHtml(course.description)}</p>
