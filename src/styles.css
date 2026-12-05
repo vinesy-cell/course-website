@@ -61,7 +61,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -796,20 +796,10 @@ a:hover .arrow,
   white-space: nowrap;
 }
 
-.trust-note {
-  flex: 0 0 280px;
-  margin: 0;
-  color: var(--muted-light);
-  font-size: 9px;
-  line-height: 1.5;
-  text-align: right;
-}
-
 /* ─── 章节通用 ─────────────────────────────────────── */
 .section {
   position: relative;
-  padding: 104px 0;
-  scroll-margin-top: calc(var(--header-h) + 10px);
+  padding: 56px 0;
 }
 
 .section--work,
@@ -841,8 +831,8 @@ a:hover .arrow,
   grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
   align-items: end;
   gap: clamp(28px, 5vw, 72px);
-  margin-bottom: 52px;
-  padding-top: 26px;
+  margin-bottom: 32px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 
@@ -2597,10 +2587,6 @@ a:hover .arrow,
   .work-card:last-child:nth-child(odd) {
     grid-column: span 2;
   }
-
-  .trust-note {
-    display: none;
-  }
 }
 
 @media (max-width: 900px) {
@@ -2715,7 +2701,7 @@ a:hover .arrow,
   }
 
   .section {
-    padding: 76px 0;
+    padding: 44px 0;
   }
 
   .section-head {
@@ -2894,13 +2880,9 @@ a:hover .arrow,
     max-width: 46%;
   }
 
-  .section {
-    padding: 58px 0;
-  }
-
   .section-head {
-    margin-bottom: 34px;
-    padding-top: 20px;
+    margin-bottom: 26px;
+    padding-top: 16px;
   }
 
   .section-title {
@@ -3204,12 +3186,6 @@ a:hover .arrow,
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
 
-.hero-quicknav a span {
-  color: var(--orange);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-}
 
 .hero-quicknav a:first-child {
   border-color: var(--orange);
@@ -3217,9 +3193,6 @@ a:hover .arrow,
   color: var(--white);
 }
 
-.hero-quicknav a:first-child span {
-  color: rgba(255, 255, 255, 0.78);
-}
 
 .hero-quicknav a:hover {
   border-color: rgba(255, 255, 255, 0.5);
@@ -3232,7 +3205,7 @@ a:hover .arrow,
   flex-direction: column;
   align-items: center;
   gap: 0;
-  margin: 0 auto 56px;
+  margin: 0 auto 32px;
   padding-top: 0;
   border-top: 0;
   text-align: center;
@@ -3258,7 +3231,7 @@ a:hover .arrow,
 
 .section-head--center .section-intro {
   max-width: 840px;
-  margin: 18px auto 0;
+  margin: 14px auto 0;
 }
 
 /* ─── 01 问题 ─── */
@@ -3390,7 +3363,7 @@ a:hover .arrow,
 
 /* ─── 信任条：像客户文字云，而不是 logo 墙 ─── */
 .trust-strip {
-  padding: 34px 0 38px;
+  padding: 20px 0 22px;
   border-bottom: 1px solid var(--line);
   background: var(--white);
 }
@@ -3405,12 +3378,6 @@ a:hover .arrow,
 .trust-logos {
   flex: 0 0 auto;
   justify-content: center;
-}
-
-.trust-note {
-  flex: 0 0 auto;
-  max-width: 640px;
-  text-align: center;
 }
 
 /* ─── 04 关于：大肖像 + 右侧叙事 ─── */
@@ -3596,11 +3563,11 @@ a:hover .arrow,
 
 /* ─── 11 联系：先聊 30 分钟，再决定要不要做 ─── */
 .section--contact {
-  padding-top: 96px;
+  padding-top: 56px;
 }
 
 .section--contact .section-head--center {
-  margin-bottom: 50px;
+  margin-bottom: 32px;
 }
 
 .contact-layout {
@@ -3823,11 +3790,11 @@ a:hover .arrow,
   }
 
   .section {
-    padding: 68px 0;
+    padding: 34px 0;
   }
 
   .section-head--center {
-    margin-bottom: 38px;
+    margin-bottom: 26px;
   }
 
   .section-head--center .section-title {
@@ -3835,7 +3802,7 @@ a:hover .arrow,
   }
 
   .section-head--center .section-intro {
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .problem-grid {
@@ -3985,11 +3952,6 @@ a:hover .arrow,
   font-size: 12px;
 }
 
-.trust-note {
-  font-size: 10px;
-  line-height: 1.6;
-}
-
 @media (max-width: 640px) {
   .section-head--center .section-title {
     text-wrap: normal;
@@ -4075,8 +4037,8 @@ a:hover .arrow,
 
 /* ─── 授课现场：关于区下方的照片案例 ─── */
 .teaching-gallery {
-  margin-top: clamp(48px, 7vw, 88px);
-  padding-top: 28px;
+  margin-top: clamp(28px, 4.2vw, 48px);
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 

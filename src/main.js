@@ -65,10 +65,8 @@ function renderHero(data) {
   if (quicknav) {
     quicknav.innerHTML = (hero.quicknav || [])
       .map(
-        (item, index) => `
-          <a href="${escapeHtml(item.href)}">
-            <span aria-hidden="true">0${index + 1}</span>${escapeHtml(item.label)}
-          </a>
+        (item) => `
+          <a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>
         `,
       )
       .join("");
@@ -87,7 +85,6 @@ function renderTrust(data) {
       `,
     )
     .join("");
-  document.querySelector("[data-trust-note]").textContent = data.trust.note;
 }
 
 function renderProblems(data) {
@@ -488,7 +485,8 @@ function setupInteractions() {
   const navLinks = [...document.querySelectorAll(".site-nav a")];
   const sections = navLinks
     .map((link) => {
-      const hash = link.getAttribute("href");
+      const href = link.getAttribute("href");
+      const hash = href === "./articles/" ? "#insights" : href;
       if (!hash || !hash.startsWith("#")) return null;
       const target = document.querySelector(hash);
       return target ? { link, target } : null;
