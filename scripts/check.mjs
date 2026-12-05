@@ -269,12 +269,12 @@ for (const item of articleItems.filter((item) => item.local)) {
 }
 const sitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "utf8");
 for (const loc of [
-  "https://lkaiopc.com/",
-  "https://lkaiopc.com/about/",
-  "https://lkaiopc.com/cases/",
-  "https://lkaiopc.com/research/external-operating-system/",
-  "https://lkaiopc.com/research/operating-pnl/",
-  "https://lkaiopc.com/articles/",
+  "https://www.micangai.com/",
+  "https://www.micangai.com/about/",
+  "https://www.micangai.com/cases/",
+  "https://www.micangai.com/research/external-operating-system/",
+  "https://www.micangai.com/research/operating-pnl/",
+  "https://www.micangai.com/articles/",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     console.error(`站点地图缺少：${loc}`);
@@ -286,7 +286,7 @@ if ((sitemap.match(/<loc>/g) || []).length !== 6 + localArticleCount) {
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
-  if (!sitemap.includes(`https://lkaiopc.com${item.path}`)) {
+  if (!sitemap.includes(`https://www.micangai.com${item.path}`)) {
     console.error(`站点地图缺少文章页：${item.path}`);
     process.exit(1);
   }

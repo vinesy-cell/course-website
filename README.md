@@ -1,8 +1,8 @@
 # 李凯个人网站
 
-这是 `lkaiopc.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口。原个人工作台已退出公开导航，只保留 `noindex` 内部页与知识资产页。
+这是 `www.micangai.com` 的静态站点工程，对外是李凯的个人品牌站与 MICANG AI 业务入口。原个人工作台已退出公开导航，只保留 `noindex` 内部页与知识资产页。
 
-> 计划迁移域名：`www.micangai.com`。DNS 已就绪，但 GitHub Pages 的 Custom domain 仍是 `lkaiopc.com`，切换前对外只使用 `lkaiopc.com`。
+> 当前对外域名：`www.micangai.com`。DNS 与 GitHub Pages Custom domain 已切换，HTTPS 证书签发后启用强制 HTTPS。
 
 ## 当前定位
 
@@ -25,7 +25,7 @@ scripts/weekly-articles.sh        每周四同步新归档文章（生成 -> 构
   -> scripts/build.mjs
   -> dist 静态网站（src + public + content）
   -> Git 推送
-  -> GitHub Pages（lkaiopc.com）
+  -> GitHub Pages（www.micangai.com）
 ```
 
 旧版 Obsidian 内容同步仍保留在 `scripts/sync-content.mjs`。`site.config.json` 的 `contentRoot` 默认留空，脚本会跳过同步，直接使用 `content/site-data.json`，不阻塞构建与发布。只有显式配置外部内容源时才执行旧版同步。

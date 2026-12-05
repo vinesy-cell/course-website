@@ -39,7 +39,7 @@ ARCHIVE_INDEX = MAXNOTE / "03_已发布归档" / "00_Index.md"
 SITE_DATA = ROOT / "content" / "site-data.json"
 OUT_JSON = ROOT / "content" / "articles.json"
 OUT_DIR = ROOT / "src" / "articles"
-SITE_URL = "https://lkaiopc.com"
+SITE_URL = "https://www.micangai.com"
 TODAY = date.today().isoformat()
 
 ARTICLE_TITLE_SCRIPT = r"""<script>
@@ -257,7 +257,7 @@ def make_article_cover(item: dict, key: str) -> bool:
         y += line_height
 
     date = str(item.get("date") or "")
-    draw.text((96, height - 70), f"{date}  ·  lkaiopc.com", font=font_meta, fill=(185, 210, 238, 220))
+    draw.text((96, height - 70), f"{date}  ·  www.micangai.com", font=font_meta, fill=(185, 210, 238, 220))
     draw.line((width - 330, height - 58, width - 96, height - 58), fill=(255, 255, 255, 60), width=1)
 
     ARTICLE_IMAGE_DIR.mkdir(parents=True, exist_ok=True)

@@ -232,3 +232,10 @@
   - 页脚品牌改为和表头同一套 lockup：第一行 `MICANG AI` + 小号灰色 `李凯思考笔记`，第二行 tagline；标识恢复 40px 并垂直居中，文字块高度 36px，整体锁定在 40px 高度内。
   - 去掉页脚里重复的橙色副标题，tagline 字号收到 10px、行高 1.4；页脚导航恢复与品牌块中心对齐，不再靠 padding 补位。1440/1024/390px 下品牌块均为 40px 高，导航中心线与标识中心线一致。
   - `npm run build`、`npm run check` 通过。
+
+- 2026-12-05 第二十八轮：把站点正式切到 www.micangai.com
+  - 在 GitHub Pages 后台把 Custom domain 从 `lkaiopc.com` 改为 `www.micangai.com` 并保存；GitHub 返回“主 DNS 有效”，证书已签发（Let's Encrypt，有效期至 2027-03-05），已勾选“强制执行 HTTPS”。
+  - 全站域名引用统一替换：`public/CNAME`、`public/sitemap.xml`、`public/robots.txt`、40 个 `src/` 页面、`scripts/check.mjs`、`scripts/generate-articles.py`、README 与发布文档；canonical、`og:url`、JSON-LD、文章库和 sitemap 全部指向 `https://www.micangai.com`。
+  - 保留 `progress.md` 的历史记录不改写；`dist 2/` 为旧构建目录，不纳入本次提交。
+  - `npm run build`、`npm run check` 通过；`dist/CNAME` 为 `www.micangai.com`，首页 canonical 为 `https://www.micangai.com/`。
+  - 待办：`micangai.com` 顶级域仍无 A 记录，GitHub Pages 后台提示裸域“配置不正确”；如需裸域也访问，需在阿里云补 4 条 GitHub Pages A 记录。当前 `www.micangai.com` 的 HTTPS 已可访问。
