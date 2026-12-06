@@ -1339,7 +1339,7 @@ a:hover .arrow,
 }
 
 .method-quote {
-  max-width: 940px;
+  max-width: none;
   margin: 64px 0 0;
   padding: 28px 0 0;
   border-top: 1px solid var(--line-light);
@@ -1350,10 +1350,11 @@ a:hover .arrow,
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: clamp(17px, 2.2vw, 28px);
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 
 /* ─── 服务与合作 ───────────────────────────────────── */
