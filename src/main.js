@@ -310,10 +310,19 @@ function renderServices(data) {
     `;
   }
 
-  document.querySelector("[data-services-addons]").innerHTML = `
-    <li class="addon-title">其他合作方式</li>
-    ${data.services.addons.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-  `;
+  document.querySelector("[data-services-addons]").innerHTML = data.services.addons
+    .map(
+      (item, index) => `
+        <li class="addon-item">
+          <span class="addon-no" aria-hidden="true">0${index + 1}</span>
+          <div class="addon-body">
+            <p class="addon-name">${escapeHtml(item.title)}</p>
+            <p class="addon-desc">${escapeHtml(item.desc)}</p>
+          </div>
+        </li>
+      `,
+    )
+    .join("");
 
   const callout = data.services.callout;
   document.querySelector("[data-services-callout]").innerHTML = `

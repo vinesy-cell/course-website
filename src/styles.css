@@ -1484,44 +1484,30 @@ a:hover .arrow,
 .services-foot {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: start;
+  align-items: stretch;
   gap: 20px;
   margin-top: 32px;
 }
 
-.addon-list {
+.services-addons {
+  display: flex;
+  min-width: 0;
+}
+
+.addon-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.addon-label {
   margin: 0;
-  padding: 10px 0 10px 24px;
-  border-left: 3px solid var(--green);
-  background: transparent;
-  list-style: none;
-}
-
-.addon-list li {
-  position: relative;
-  padding-left: 14px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.addon-list li + li {
-  margin-top: 8px;
-}
-
-.addon-list li::before {
-  position: absolute;
-  top: 0.7em;
-  left: 0;
-  width: 4px;
-  height: 4px;
-  background: var(--green);
-  content: "";
-}
-
-.addon-list .addon-title {
-  margin-bottom: 10px;
-  padding-left: 0;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid var(--line);
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -1529,8 +1515,49 @@ a:hover .arrow,
   letter-spacing: 0.12em;
 }
 
-.addon-list .addon-title::before {
-  display: none;
+.addon-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.addon-item {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-content: center;
+  padding: 22px 24px;
+}
+
+.addon-item + .addon-item {
+  border-top: 1px solid var(--line);
+}
+
+.addon-no {
+  padding-top: 3px;
+  color: var(--blue-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.addon-name {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.addon-desc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .services-callout {
@@ -1539,6 +1566,7 @@ a:hover .arrow,
   justify-content: space-between;
   gap: 22px;
   padding: 30px;
+  border-radius: var(--radius);
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 60%),
     var(--orange);
