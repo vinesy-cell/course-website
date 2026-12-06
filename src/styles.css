@@ -1520,29 +1520,42 @@ a:hover .arrow,
 }
 
 .addon-panel {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  border: 1px solid var(--line);
+  grid-template-columns: 120px minmax(0, 1fr);
   border-radius: var(--radius);
-  background: #fff;
+  background:
+    radial-gradient(420px 220px at 88% 0%, rgba(31, 111, 208, 0.28), transparent 68%),
+    linear-gradient(155deg, var(--blue-850), var(--blue-950) 78%);
   overflow: hidden;
 }
 
 .addon-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   margin: 0;
-  padding: 16px 24px 12px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-soft);
+  padding: 22px 20px;
+  border-right: 1px solid var(--line-light);
+  color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.addon-label::before {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin-bottom: 12px;
+  background: var(--orange);
+  content: "";
 }
 
 .addon-list {
   display: flex;
-  flex: 1;
   flex-direction: column;
   margin: 0;
   padding: 0;
@@ -1552,37 +1565,75 @@ a:hover .arrow,
 .addon-item {
   display: grid;
   flex: 1;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
   align-content: center;
-  padding: 22px 24px;
+  padding: 24px 26px 24px 20px;
+  transition: background 200ms ease;
 }
 
 .addon-item + .addon-item {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-light);
+}
+
+.addon-item:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .addon-no {
-  padding-top: 3px;
-  color: var(--blue-300);
+  padding-top: 5px;
+  color: var(--orange);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .addon-name {
   margin: 0;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 
 .addon-desc {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .addon-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addon-label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 16px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .addon-label::before {
+    width: 16px;
+    margin: 0;
+  }
+
+  .addon-item {
+    padding: 18px;
+  }
+
+  .addon-name {
+    font-size: 19px;
+  }
 }
 
 .services-callout {
