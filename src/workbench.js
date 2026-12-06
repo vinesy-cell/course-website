@@ -86,7 +86,7 @@ const modules = [
     items: [
       { title: "公众号「李凯思考笔记」", meta: "MICANG AI 旗下 · 最新 6 篇", href: "../#insights", action: "Read" },
       { title: "视频号「凯总聊产城」", meta: "产业、园区与 AI 的短内容", href: "../#insights", action: "View" },
-      { title: "近期观点", meta: "AI 进产业 · 城市产业 · 产业园下半场", href: "../#insights", action: "Browse" },
+      { title: "近期观点", meta: "AI进产业 · 城市产业笔记 · 产业园下半场", href: "../#insights", action: "Browse" },
       { title: "先聊 30 分钟", meta: "不收费 · 先判断值不值得做", href: "../#contact", action: "Talk" },
       { title: "发来一个真实问题", meta: "先判断问题属于认知、流程、数据还是组织", href: "../#contact", action: "Start" },
     ],

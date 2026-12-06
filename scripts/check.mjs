@@ -248,7 +248,7 @@ if ((articleHub.match(/class="article-card-media"/g) || []).length !== articleTo
   console.error(`文章库 ${articleTotal} 张卡片都应有配图`);
   process.exit(1);
 }
-for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI 进产业", "城市产业笔记", "OPC与学习转型"]) {
+for (const marker of ['id="article-search"', 'data-filter="park"', 'data-filter="ai"', 'data-filter="city"', 'data-filter="opc"', "产业园下半场", "AI进产业", "城市产业笔记", "OPC与学习转型"]) {
   if (!articleHub.includes(marker)) {
     console.error(`文章库页面缺少：${marker}`);
     process.exit(1);

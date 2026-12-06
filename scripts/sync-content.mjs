@@ -196,13 +196,13 @@ const CATEGORY_COLORS = {
   "产业园区": "blue",
   "产业园下半场": "blue",
   "AI落地": "brass",
-  "AI 进产业": "brass",
+  "AI进产业": "brass",
   "产业研究": "muted",
   "城市产业笔记": "muted",
 };
 const CATEGORY_NAMES = {
   "产业园下半场": "产业园区",
-  "AI 进产业": "AI落地",
+  "AI进产业": "AI落地",
   "城市产业笔记": "产业研究",
 };
 

@@ -684,12 +684,12 @@
     "index": "10",
     "label": "近期文章",
     "title": "把正在思考的问题公开出来",
-    "intro": "产业园、AI 进产业、城市产业、OPC，四条线持续写。",
+    "intro": "产业园下半场、AI进产业、城市产业笔记、OPC与学习转型，四条线持续写。",
     "items": [
       {
         "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
         "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
-        "category": "AI 进产业",
+        "category": "AI进产业",
         "date": "2026-11-25",
         "excerpt": "模型越来越容易获得，应用出海更考验行业经验的可复制程度、本地交付成本，以及客户关系由谁掌握。",
         "urlLabel": "公众号原文",
@@ -698,7 +698,7 @@
       {
         "title": "FDE 做到最后，为什么还得把本事留在企业里？",
         "href": "./articles/ai-2026-11-18/",
-        "category": "AI 进产业",
+        "category": "AI进产业",
         "date": "2026-11-18",
         "excerpt": "外部 FDE 可以长期提供技术支持，但企业需要在真实项目里培养能讲清业务问题、组织试验并判断结果的骨干，使这套本事留在内部而不只留在顾问手里。",
         "urlLabel": "站内阅读",
@@ -707,7 +707,7 @@
       {
         "title": "AI 工具陆续上线，谁来决定哪些应当退出？",
         "href": "./articles/ai-2026-11-11/",
-        "category": "AI 进产业",
+        "category": "AI进产业",
         "date": "2026-11-11",
         "excerpt": "AI 工具从试验走向正式使用，不能以「做出来了」或「有人打开」作为留用依据；企业需要同时确认它是否减少原有工作、谁负责长期维护，以及停用时如何完成业务交接。",
         "urlLabel": "站内阅读",
