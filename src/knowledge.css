@@ -1322,3 +1322,7 @@ a:hover {
 .about-boundary strong {
   color: var(--blue-800);
 }
+
+/* 备案号：管局下发后由构建脚本注入，未下号时页面不出现该元素 */
+.footer-icp{color:inherit;text-decoration:none;opacity:.85;letter-spacing:inherit}
+.footer-icp:hover{opacity:1;text-decoration:underline}

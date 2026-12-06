@@ -22,4 +22,36 @@ if (fs.existsSync(articlesFile)) {
 }
 fs.writeFileSync(path.join(dist, ".nojekyll"), "", "utf8");
 
+injectIcpLicense();
+
 console.log(`网站构建完成：${dist}`);
+
+// 备案号只在拿到号之后注入：content/site-data.json 的 footer.icp 留空时，全站不出现任何备案信息。
+function injectIcpLicense() {
+  const siteData = JSON.parse(fs.readFileSync(contentFile, "utf8"));
+  const icp = String((siteData.footer && siteData.footer.icp) || "").trim();
+  if (!icp) return;
+
+  const badge = `<a class="footer-icp" data-icp href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${icp}</a>`;
+  const htmlFiles = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".html")) htmlFiles.push(full);
+    }
+  };
+  walk(dist);
+
+  let touched = 0;
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    if (html.includes("data-icp") || !html.includes("</footer>")) continue;
+    const next = html.replace(/(\s*)<\/footer>/g, (match, space) => `${space}${badge}${space}</footer>`);
+    if (next !== html) {
+      fs.writeFileSync(file, next, "utf8");
+      touched += 1;
+    }
+  }
+  console.log(`备案号已注入 ${touched} 个页面：${icp}`);
+}
