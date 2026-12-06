@@ -310,9 +310,6 @@ function renderServices(data) {
     `;
   }
 
-  const priceNote = document.querySelector("[data-services-price-note]");
-  if (priceNote) priceNote.textContent = data.services.priceNote || "";
-
   document.querySelector("[data-services-addons]").innerHTML = `
     <li class="addon-title">其他合作方式</li>
     ${data.services.addons.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}

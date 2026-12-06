@@ -332,11 +332,6 @@ if ((data.services?.items || []).some((item) => !String(item.price || "").trim()
   process.exit(1);
 }
 
-if (!String(data.services?.priceNote || "").trim()) {
-  console.error("缺少服务价格说明");
-  process.exit(1);
-}
-
 if (!data.meta?.company?.includes("杭州下河迷仓文化创意有限公司")) {
   console.error("缺少公司主体信息");
   process.exit(1);

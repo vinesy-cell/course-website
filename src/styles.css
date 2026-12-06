@@ -1467,14 +1467,6 @@ a:hover .arrow,
   letter-spacing: 0.02em;
 }
 
-.services-price-note {
-  margin: 14px 0 0;
-  color: var(--muted-light);
-  font-size: 10.5px;
-  line-height: 1.7;
-  text-align: center;
-}
-
 .service-link {
   display: inline-flex;
   align-items: center;
@@ -1494,7 +1486,7 @@ a:hover .arrow,
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: start;
   gap: 20px;
-  margin-top: 20px;
+  margin-top: 32px;
 }
 
 .addon-list {
