@@ -3693,6 +3693,11 @@ a:hover .arrow,
   background: var(--white);
 }
 
+.section--services .section-intro {
+  max-width: 880px;
+  text-wrap: pretty;
+}
+
 .service-trigger {
   margin: 0 0 18px;
   padding-bottom: 14px;
