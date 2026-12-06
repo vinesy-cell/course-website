@@ -87,7 +87,7 @@
         <nav class="site-nav" aria-label="主要导航" data-nav></nav>
 
         <div class="header-actions">
-          <a class="button button--orange button--small" href="#contact">先聊 30 分钟</a>
+          <a class="button button--orange button--small" href="#contact" data-wechat-open>加微信咨询</a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航">
             <span></span><span></span>
           </button>
@@ -432,8 +432,17 @@
     </footer>
 
     <div class="floating-cta" data-floating-cta aria-hidden="true">
-      <a href="#contact">先聊 30 分钟 <span aria-hidden="true">→</span></a>
+      <a href="#contact" data-wechat-open>加微信咨询 <span aria-hidden="true">→</span></a>
     </div>
+
+    <dialog class="wechat-dialog" data-wechat-dialog tabindex="-1" aria-labelledby="wechat-dialog-title">
+      <button class="wechat-close" type="button" data-wechat-close aria-label="关闭">×</button>
+      <p class="wechat-kicker">WECHAT · 微信</p>
+      <h3 id="wechat-dialog-title">扫码加我微信</h3>
+      <p class="wechat-lead">微信同号 <strong data-wechat-phone></strong>。加好友时说明来意。</p>
+      <div class="wechat-qr-box"><img data-wechat-img alt="李凯微信二维码" /></div>
+      <p class="wechat-hint">长按识别，或截图后在微信「扫一扫」里选相册。</p>
+    </dialog>
 
     <noscript>
       <div class="noscript">

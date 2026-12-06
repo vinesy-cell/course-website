@@ -31,7 +31,7 @@ function renderNavigation(data) {
   mobile.innerHTML = `
     <nav aria-label="移动端导航">${links}</nav>
     <div class="mobile-nav-actions">
-      <a class="button button--orange" href="#contact">先聊 30 分钟 ${iconArrow}</a>
+      <a class="button button--orange" href="#contact" data-wechat-open>加微信咨询 ${iconArrow}</a>
     </div>
   `;
 }
@@ -53,8 +53,9 @@ function renderHero(data) {
   document.querySelector("[data-hero-lead]").textContent = hero.lead;
   document.querySelector("[data-hero-description]").textContent = hero.description;
 
+  const primaryWechat = /微信/.test(hero.primaryCta.label) ? " data-wechat-open" : "";
   document.querySelector("[data-hero-actions]").innerHTML = `
-    <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}">${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
+    <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}"${primaryWechat}>${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
     <a class="button button--ghost" href="${escapeHtml(hero.secondaryCta.href)}">${escapeHtml(hero.secondaryCta.label)}</a>
   `;
 
@@ -501,6 +502,41 @@ function renderContact(data) {
   `;
 
   document.querySelector("[data-form-note]").textContent = contact.formNote;
+
+  const wechatImg = document.querySelector("[data-wechat-img]");
+  if (wechatImg) wechatImg.src = `./${contact.qr.wechat}`;
+  const wechatPhone = document.querySelector("[data-wechat-phone]");
+  if (wechatPhone) wechatPhone.textContent = contact.phone;
+}
+
+function setupWechatDialog() {
+  const dialog = document.querySelector("[data-wechat-dialog]");
+  if (!dialog) return;
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-wechat-open]");
+    if (!trigger) return;
+    event.preventDefault();
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+      dialog.focus();
+    } else {
+      window.location.hash = "#contact";
+    }
+  });
+
+  dialog.addEventListener("click", (event) => {
+    const rect = dialog.getBoundingClientRect();
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (outside) dialog.close();
+  });
+
+  const close = dialog.querySelector("[data-wechat-close]");
+  if (close) close.addEventListener("click", () => dialog.close());
 }
 
 function renderFooter(data) {
@@ -652,6 +688,7 @@ async function main() {
   renderContact(data);
   renderFooter(data);
   setupInteractions();
+  setupWechatDialog();
 }
 
 main().catch((error) => {
