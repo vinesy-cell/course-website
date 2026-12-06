@@ -164,7 +164,10 @@ function renderSectionHead(prefix, section) {
   document.querySelector(`[data-${prefix}-label]`).textContent = section.label;
   document.querySelector(`[data-${prefix}-title]`).textContent = section.title;
   const intro = document.querySelector(`[data-${prefix}-intro]`);
-  if (intro) intro.textContent = section.intro;
+  if (intro) {
+    if (section.introHtml) intro.innerHTML = section.introHtml;
+    else intro.textContent = section.intro;
+  }
 }
 
 function renderWork(data) {

@@ -898,6 +898,19 @@ a:hover .arrow,
   line-height: 1.85;
 }
 
+.section-intro .text-link {
+  margin-right: 2px;
+  font-size: inherit;
+  font-weight: 500;
+  vertical-align: baseline;
+}
+
+@media (max-width: 640px) {
+  .section-intro .intro-tail {
+    display: block;
+  }
+}
+
 .section-head--light .section-intro {
   color: var(--blue-200);
 }
