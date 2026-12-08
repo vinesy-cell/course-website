@@ -1,0 +1,62 @@
+== GET before ==
+{
+  "url": "https://api.github.com/repos/vinesy-cell/course-website/pages",
+  "status": null,
+  "cname": "www.micangai.com",
+  "custom_404": false,
+  "html_url": "https://www.micangai.com/",
+  "build_type": "workflow",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_certificate": {
+    "state": "approved",
+    "description": "The certificate has been approved.",
+    "domains": [
+      "www.micangai.com"
+    ],
+    "expires_at": "2027-03-05"
+  },
+  "https_enforced": true
+}
+
+HTTP 200
+== PUT lkaiopc.com ==
+{
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/pages/pages#update-information-about-a-apiname-pages-site",
+  "status": "403"
+}
+
+HTTP 403
+== GET after ==
+{
+  "url": "https://api.github.com/repos/vinesy-cell/course-website/pages",
+  "status": null,
+  "cname": "www.micangai.com",
+  "custom_404": false,
+  "html_url": "https://www.micangai.com/",
+  "build_type": "workflow",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_certificate": {
+    "state": "approved",
+    "description": "The certificate has been approved.",
+    "domains": [
+      "www.micangai.com"
+    ],
+    "expires_at": "2027-03-05"
+  },
+  "https_enforced": true
+}
+
+HTTP 200
