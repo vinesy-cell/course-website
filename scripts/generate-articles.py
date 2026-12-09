@@ -926,6 +926,7 @@ def sync_home_insights(items: list[dict]) -> None:
         )
     insights["label"] = "近期文章"
     insights["items"] = home_items
+    insights["total"] = len(items)
     insights["note"] = f"从 {len(items)} 篇公开文章里选最新 6 篇；完整目录已按四个栏目整理，其中 {sum(1 for item in items if item['local'])} 篇可站内阅读。"
     SITE_DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

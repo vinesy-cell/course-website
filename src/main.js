@@ -447,6 +447,11 @@ function renderInsights(data) {
       `,
     )
     .join("");
+
+  const totalNode = document.querySelector("[data-insight-total]");
+  if (totalNode) {
+    totalNode.textContent = String(data.insights.total || data.insights.items.length);
+  }
 }
 
 function renderContact(data) {
