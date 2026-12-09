@@ -6,7 +6,18 @@
 
 前置条件：**ICP 备案号已下发**。没下号之前不要执行第 3 步之后的任何一步，域名必须保持关闭。
 
-## 0. 上线前状态（当前）
+## 0. 备案期红线（每次动服务器前先看这一节）
+
+备案号没下来之前，服务器上**任何时刻都不许把站点目录挂出去**。判断标准只有一条：`curl -o /dev/null -w "%{http_code}" http://8.136.37.33/` 必须是 **403**；返回 200 就是在给备案添风险。
+
+- Nginx `/etc/nginx/conf.d/micangai.conf` 的 root 必须是 `/var/www/micangai/closed`（空目录）
+- 站点文件放在 `/var/www/micangai/current`，只做同步、不对外
+- 服务器装了守护脚本 `/usr/local/bin/icp-guard.sh`，由 `/etc/cron.d/icp-guard` 每分钟跑一次：只要发现 root 被改回 `current`，立刻改回 `closed` 并 reload，日志在 `/var/log/icp-guard.log`
+- 守护脚本靠标记文件 `/etc/micangai-icp-approved` 停止工作。**备案号正式下发、准备真正上线时，才创建这个文件**：`touch /etc/micangai-icp-approved`
+- 备案期可以正常 rsync 站点文件、构建、改代码，但同步完不要 reload 成对外可访问状态；如需临时看效果，本地 `npm run dev`，不要占用公网 80
+- 域名解析（www CNAME、@ A）在备案号下来前保持停用，只留企业邮箱那 8 条记录
+
+## 0.1 上线前状态（当前）
 
 - `micangai.com` 的 www CNAME 指向 `vinesy-cell.github.io`，已在老账号 maxlee008833 的云解析里**暂停**
 - 企业邮箱相关 8 条记录（mail / smtp / imap / pop3 / @TXT / @MX×3）保持启用，不要动
