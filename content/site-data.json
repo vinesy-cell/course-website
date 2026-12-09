@@ -687,6 +687,15 @@
     "intro": "产业园下半场、AI进产业、城市产业笔记、OPC与学习转型，四条线持续写。",
     "items": [
       {
+        "title": "十五五第一年城市招商的底牌换了",
+        "href": "./articles/city-2026-12-03/",
+        "category": "城市产业笔记",
+        "date": "2026-12-03",
+        "excerpt": "抢一个总部，地方能拿到这家企业所得税的十分之一；抢一个独立法人，拿全部。这套算法在十五五要改了：往后按营收、薪酬、资产来分，三样都搬不走。",
+        "urlLabel": "站内阅读",
+        "image": "/assets/articles/city-2026-12-03.webp"
+      },
+      {
         "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
         "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
         "category": "AI进产业",
@@ -730,15 +739,6 @@
         "excerpt": "独立个体离开平台后，首先失去的往往不是收入，而是由职位、组织和同事网络带来的机会入口；OPC 的意义，是重新建立可见度、信用和协作。",
         "urlLabel": "站内阅读",
         "image": "/assets/articles/opc-2026-10-28.webp"
-      },
-      {
-        "title": "学张江，谁来承担“还没成功”的那些年（下篇）",
-        "href": "./articles/park-2026-10-21/",
-        "category": "产业园下半场",
-        "date": "2026-10-21",
-        "excerpt": "长期产业能力的形成，需要有人承担「还没成功」的那些年；评价周期、投入责任和退出后的能力留存，决定一座城市能不能学会张江。",
-        "urlLabel": "站内阅读",
-        "image": "/assets/articles/park-2026-10-21.webp"
       }
     ],
     "channels": [
@@ -754,7 +754,8 @@
         "name": "小宇宙 / 喜马拉雅",
         "value": "凯总聊产城"
       }
-    ]
+    ],
+    "note": "从 56 篇公开文章里选最新 6 篇；完整目录已按四个栏目整理，其中 22 篇可站内阅读。"
   },
   "contact": {
     "index": "12",
