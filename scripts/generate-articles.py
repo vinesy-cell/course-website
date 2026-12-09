@@ -592,6 +592,7 @@ def load_canonical_items() -> list[dict]:
                 continue
             url_match = re.search(r"https?://mp\.weixin\.qq\.com/s[^\s\)]+", text)
             summary = parse_one_line(text) or fallback_summary(text)
+            subtitle = str(meta.get("subtitle") or "").strip()
             rows.append(
                 {
                     "title": title,
@@ -599,6 +600,7 @@ def load_canonical_items() -> list[dict]:
                     "column": canonical_column(column),
                     "file": stub,
                     "summary": summary,
+                    "subtitle": subtitle,
                     "url": url_match.group(0) if url_match else "",
                 }
             )
@@ -675,7 +677,7 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
         display_title = spaced_title(row["title"])
         title_parts = re.split(r"\s*——\s*", display_title, maxsplit=1)
         card_title = title_parts[0].strip()
-        subtitle = title_parts[1].strip() if len(title_parts) > 1 else ""
+        subtitle = str(row.get("subtitle") or "").strip() or (title_parts[1].strip() if len(title_parts) > 1 else "")
         items.append(
             {
                 "title": display_title,
