@@ -74,6 +74,10 @@ python3 scripts/import-lecture.py \
 
 脚本用 PowerPoint（或 LibreOffice）导出 PDF，渲染成 WebP 幻灯片和封面，读取演讲者备注，并更新 `public/lectures/library/decks.json`。完成后提交、推送，再运行同步脚本部署。
 
+- 字体：这套课件原稿使用 `Noto Sans SC`、`Noto Serif SC`、`Inter`，封面标题使用方正公文小标宋。导出前需在机器上安装前三套字体，否则 PowerPoint 会替换成微软雅黑/Calibri，网页里的字就会和原稿不一致。方正小标宋是商业字体，目前封面暂用 `Noto Serif SC Bold` 代替；拿到字体文件后可换成原字体重新导出。
+- 全屏：放映器进入全屏后会隐藏工具栏、页码和箭头，只保留幻灯片；画面比例和屏幕不一致时，留边颜色取幻灯片边缘主色，不再出现黑色背景。
+- 更新课件图片后，把 `decks.json` 里的 `version` 改一下，列表封面和放映器会带新版本号，避免浏览器继续用旧图。
+
 - 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
 
 ## 视觉规范

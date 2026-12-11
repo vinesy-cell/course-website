@@ -21,6 +21,9 @@
   var notesIndex = document.getElementById("notes-index");
   var notesText = document.getElementById("notes-text");
   var fullscreenButton = document.getElementById("fullscreen-toggle");
+  var presentExit = document.getElementById("present-exit");
+  var presentHint = document.getElementById("present-hint");
+  var presentTimer = null;
   var deckCategory = document.querySelector("[data-deck-category]");
   var deckTitle = document.querySelector("[data-deck-title]");
 
@@ -47,7 +50,8 @@
   }
 
   function slideUrl(index) {
-    return "./decks/" + encodeURIComponent(state.deck.slug) + "/slides/" + pad(index + 1) + ".webp";
+    var version = encodeURIComponent(state.deck.version || state.deck.updated || "1");
+    return "./decks/" + encodeURIComponent(state.deck.slug) + "/slides/" + pad(index + 1) + ".webp?v=" + version;
   }
 
   function titleFor(index) {
@@ -133,6 +137,7 @@
     if (image.complete && image.naturalWidth) {
       image.classList.add("is-loaded");
       loading.classList.add("is-hidden");
+      sampleSlideColor(image);
     }
 
     if (gridDrawer && !gridDrawer.hidden) updateThumbActive();
@@ -184,15 +189,130 @@
     else closeNotes();
   }
 
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      var request = document.documentElement.requestFullscreen ||
-        document.documentElement.webkitRequestFullscreen;
-      if (request) request.call(document.documentElement);
+  function isPresenting() {
+    return document.body.classList.contains("is-presenting");
+  }
+
+  function showPresentUI() {
+    if (!isPresenting()) return;
+    document.body.classList.add("show-ui");
+    if (presentHint) presentHint.classList.add("is-visible");
+    if (presentTimer) clearTimeout(presentTimer);
+    presentTimer = setTimeout(function () {
+      document.body.classList.remove("show-ui");
+      if (presentHint) presentHint.classList.remove("is-visible");
+      presentTimer = null;
+    }, 2600);
+  }
+
+  function setPresenting(on) {
+    var active = !!on;
+    document.body.classList.toggle("is-presenting", active);
+    document.documentElement.classList.toggle("is-presenting", active);
+    if (active) {
+      if (!gridDrawer.hidden) gridDrawer.hidden = true;
+      if (!notesDrawer.hidden) notesDrawer.hidden = true;
+      if (image.complete && image.naturalWidth) sampleSlideColor(image);
+      showPresentUI();
     } else {
-      var exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) exit.call(document);
+      document.body.classList.remove("show-ui");
+      if (presentHint) presentHint.classList.remove("is-visible");
+      if (presentTimer) {
+        clearTimeout(presentTimer);
+        presentTimer = null;
+      }
     }
+    if (fullscreenButton) {
+      fullscreenButton.setAttribute("aria-label", active ? "退出全屏放映" : "全屏放映");
+    }
+  }
+
+  function sampleSlideColor(img) {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    try {
+      var w = 48;
+      var h = 27;
+      var canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      var pixels = ctx.getImageData(0, 0, w, h).data;
+      var buckets = {};
+
+      function addPixel(x, y) {
+        var offset = (y * w + x) * 4;
+        var r = pixels[offset];
+        var g = pixels[offset + 1];
+        var b = pixels[offset + 2];
+        var key = (r >> 4) + "," + (g >> 4) + "," + (b >> 4);
+        var bucket = buckets[key];
+        if (!bucket) {
+          bucket = buckets[key] = { count: 0, r: 0, g: 0, b: 0 };
+        }
+        bucket.count += 1;
+        bucket.r += r;
+        bucket.g += g;
+        bucket.b += b;
+      }
+
+      for (var x = 0; x < w; x += 1) {
+        addPixel(x, 0);
+        addPixel(x, h - 1);
+      }
+      for (var y = 1; y < h - 1; y += 1) {
+        addPixel(0, y);
+        addPixel(w - 1, y);
+      }
+
+      var best = null;
+      Object.keys(buckets).forEach(function (key) {
+        var bucket = buckets[key];
+        if (!best || bucket.count > best.count) best = bucket;
+      });
+      if (!best || !best.count) return;
+      var color = "rgb(" + Math.round(best.r / best.count) + ", " +
+        Math.round(best.g / best.count) + ", " + Math.round(best.b / best.count) + ")";
+      document.documentElement.style.setProperty("--present-bg", color);
+    } catch (error) {
+      /* Canvas 不可用时保留默认深蓝，不影响放映 */
+    }
+  }
+
+  function exitPresentation() {
+    var active = document.fullscreenElement || document.webkitFullscreenElement;
+    if (active) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try {
+          var result = exit.call(document);
+          if (result && result.catch) result.catch(function () {});
+        } catch (error) { /* ignore */ }
+      }
+    }
+    setPresenting(false);
+  }
+
+  function toggleFullscreen() {
+    if (isPresenting()) {
+      exitPresentation();
+      return;
+    }
+    setPresenting(true);
+    var root = document.documentElement;
+    var request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (request) {
+      try {
+        var result = request.call(root);
+        if (result && result.catch) result.catch(function () {});
+      } catch (error) { /* CSS 放映模式 */ }
+    }
+  }
+
+  function syncFullscreen() {
+    var active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (active && !isPresenting()) setPresenting(true);
+    else if (!active && isPresenting()) setPresenting(false);
   }
 
   function showError(message) {
@@ -203,6 +323,7 @@
   image.addEventListener("load", function () {
     image.classList.add("is-loaded");
     loading.classList.add("is-hidden");
+    sampleSlideColor(image);
   });
 
   image.addEventListener("error", function () {
@@ -218,6 +339,11 @@
   notesButton.addEventListener("click", toggleNotes);
   notesClose.addEventListener("click", closeNotes);
   fullscreenButton.addEventListener("click", toggleFullscreen);
+  if (presentExit) presentExit.addEventListener("click", exitPresentation);
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncFullscreen);
+  document.addEventListener("mousemove", showPresentUI, { passive: true });
+  document.addEventListener("touchstart", showPresentUI, { passive: true });
 
   stage.addEventListener("click", function (event) {
     if (event.target.closest("button")) return;
@@ -269,7 +395,10 @@
     } else if (event.key === "Escape") {
       if (!gridDrawer.hidden) closeGrid();
       else if (!notesDrawer.hidden) closeNotes();
-      else if (document.fullscreenElement) toggleFullscreen();
+      else if (isPresenting()) {
+        event.preventDefault();
+        exitPresentation();
+      }
     }
   });
 

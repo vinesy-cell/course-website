@@ -21,10 +21,11 @@
 
   function cardHtml(deck) {
     var meta = deck.slides ? deck.slides + " 页" : "网页版";
+    var version = deck.version || "1";
     return [
       '<a class="deck-card" href="./viewer.html?deck=' + encodeURIComponent(deck.slug) + '">',
       '  <div class="deck-cover">',
-      '    <img src="./' + escapeHtml(deck.cover) + '" alt="' + escapeHtml(deck.title) + ' 封面" loading="lazy" width="1280" height="720">',
+      '    <img src="./' + escapeHtml(deck.cover + "?v=" + version) + '" alt="' + escapeHtml(deck.title) + ' 封面" loading="lazy" width="1280" height="720">',
       deck.category ? '<span class="deck-category">' + escapeHtml(deck.category) + "</span>" : "",
       "  </div>",
       '  <div class="deck-body">',

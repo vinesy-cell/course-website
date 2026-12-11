@@ -847,3 +847,104 @@ button { font: inherit; cursor: pointer; }
   .notes { max-height: 55vh; padding: 18px 16px 24px; }
   .notes-text { font-size: 13px; line-height: 1.9; }
 }
+
+/* ─── 全屏放映：只留幻灯片 ─────────────────────────────
+   进入放映后隐藏工具栏/页码/箭头，幻灯片铺满视口。
+   画面比例与屏幕不一致时，留边颜色取幻灯片边缘主色，
+   避免出现黑边；默认深蓝用于封面加载前。 */
+
+:root { --present-bg: #0b2d51; }
+
+html:fullscreen,
+html:-webkit-full-screen,
+html.is-presenting,
+body.is-presenting {
+  background: var(--present-bg);
+}
+
+.viewer-body.is-presenting .viewer-top,
+.viewer-body.is-presenting .viewer-bottom,
+.viewer-body.is-presenting .stage-arrow {
+  display: none !important;
+}
+
+.viewer-body.is-presenting .viewer-stage {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+  background: var(--present-bg);
+}
+
+.viewer-body.is-presenting .slide-wrap {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+}
+
+.viewer-body.is-presenting .slide-image {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.viewer-body.is-presenting .viewer-loading {
+  inset: 0;
+  background: var(--present-bg);
+}
+
+.viewer-body.is-presenting .drawer,
+.viewer-body.is-presenting .notes {
+  display: none !important;
+}
+
+.present-hint {
+  position: fixed;
+  z-index: 70;
+  bottom: 30px;
+  left: 50%;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.38);
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 260ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.present-hint.is-visible { opacity: 1; }
+
+.present-exit {
+  position: fixed;
+  z-index: 70;
+  top: 18px;
+  right: 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.34);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.viewer-body.is-presenting.show-ui .present-exit {
+  opacity: 1;
+  pointer-events: auto;
+}
