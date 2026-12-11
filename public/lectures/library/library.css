@@ -249,10 +249,13 @@ button { font: inherit; cursor: pointer; }
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(26px, 2.8vw, 36px);
+  font-size: clamp(21px, 2.1vw, 30px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .deck-sub {
@@ -859,7 +862,7 @@ button { font: inherit; cursor: pointer; }
   .library-nav a:not(.library-badge) { display: none; }
   .library-hero h1 { font-size: clamp(40px, 12vw, 54px); }
   .deck-body { padding: 20px 20px 22px; }
-  .deck-body h3 { font-size: 27px; }
+  .deck-body h3 { font-size: 18px; }
   .deck-placeholder { align-items: flex-start; flex-direction: column; gap: 8px; }
   .viewer-top { height: 56px; padding: 0 12px; gap: 10px; }
   .viewer-heading span { display: none; }
