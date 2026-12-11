@@ -273,14 +273,13 @@ body {
 }
 
 @media (max-width: 760px) {
-  .deck-bar { min-height: 58px; padding: 9px 12px; gap: 10px; }
-  .deck-title { padding-left: 0; }
-  .deck-title span { display: none; }
-  .deck-title strong { font-size: 12px; }
-  .deck-tools { gap: 4px; }
-  .deck-tools button { min-width: 31px; height: 31px; padding: 0 8px; font-size: 12px; }
-  .deck-counter { min-width: 42px; font-size: 10px; }
-  .deck-full { min-width: 52px !important; }
+  .deck-bar { min-height: 54px; padding: 8px 10px; gap: 6px; }
+  .deck-title { display: none; }
+  .deck-tools { gap: 4px; margin-left: auto; }
+  .deck-tools button { min-width: 30px; height: 30px; padding: 0 8px; font-size: 12px; }
+  .deck-counter { min-width: 46px; font-size: 10px; }
+  .deck-full { display: none; }
+  .deck-back { font-size: 12px; }
   .deck-foot { display: none; }
 }
 

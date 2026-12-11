@@ -1,20 +1,20 @@
 {
   "updated": "2026-12-11",
-  "version": "20261211-html9",
+  "version": "20261211-html15",
   "decks": [
     {
       "slug": "ai-real-work",
-      "version": "20261211-html9",
-      "title": "让 AI 进入真实工作",
-      "subtitle": "李凯的 AI 应用课 · 讲师课程介绍",
-      "category": "讲师课程介绍",
-      "date": "2026-12-04",
-      "description": "AI 趋势、办公提效、产业运营：六门课，三个入口。",
-      "slides": 9,
+      "version": "20261211-html15",
+      "title": "AI 进入真实工作",
+      "subtitle": "李凯的 AI 应用课 · 企业交流版",
+      "category": "企业交流课件",
+      "date": "2026-12-11",
+      "description": "从 AI 能接的活，到四步落地与共创：一份 15 页的企业交流课件。",
+      "slides": 15,
       "cover": "decks/ai-real-work/cover.webp",
-      "htmlPreview": "decks/ai-real-work/html-preview/?v=20261211-html9",
-      "htmlPreviewLabel": "HTML 版（9 页）",
-      "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底"
+      "htmlPreview": "decks/ai-real-work/html-preview/?v=20261211-html15",
+      "htmlPreviewLabel": "HTML 版（15 页）",
+      "htmlPreviewNote": "文字可改 · 电脑手机都能翻页"
     }
   ]
 }
