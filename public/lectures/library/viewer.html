@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>课件放映 · MICANG AI</title>
+  <link rel="stylesheet" href="./library.css">
+</head>
+<body class="viewer-body">
+  <header class="viewer-top">
+    <a class="viewer-back" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      课件库
+    </a>
+    <div class="viewer-heading">
+      <span data-deck-category>COURSE DECK</span>
+      <strong data-deck-title>正在打开</strong>
+    </div>
+    <div class="viewer-tools">
+      <button class="viewer-tool" id="notes-toggle" type="button" aria-label="打开本页讲稿">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>讲稿</span>
+      </button>
+      <button class="viewer-tool" id="grid-toggle" type="button" aria-label="打开幻灯片目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
+        <span>目录</span>
+      </button>
+      <button class="viewer-tool" id="fullscreen-toggle" type="button" aria-label="全屏放映">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="viewer-stage" id="viewer-stage">
+    <button class="stage-arrow stage-arrow--prev" id="prev-slide" type="button" aria-label="上一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <figure class="slide-wrap">
+      <img class="slide-image" id="slide-image" alt="" width="1920" height="1082" draggable="false">
+      <figcaption class="slide-caption" id="slide-caption"></figcaption>
+    </figure>
+
+    <button class="stage-arrow stage-arrow--next" id="next-slide" type="button" aria-label="下一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </main>
+
+  <footer class="viewer-bottom">
+    <div class="viewer-progress"><span id="progress-bar"></span></div>
+    <div class="viewer-status">
+      <span class="viewer-counter" id="counter" aria-live="polite">01 / 09</span>
+      <span id="slide-title"></span>
+      <span class="viewer-hint">← → 翻页 · F 全屏 · G 目录</span>
+    </div>
+  </footer>
+
+  <div class="viewer-loading" id="viewer-loading">正在打开课件</div>
+
+  <section class="drawer" id="grid-drawer" hidden aria-label="幻灯片目录">
+    <div class="drawer-head">
+      <div>
+        <h2>幻灯片目录</h2>
+        <p>点击任意一页跳转</p>
+      </div>
+      <button class="drawer-close" id="grid-close" type="button" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="thumb-grid" id="thumb-grid"></div>
+  </section>
+
+  <section class="notes" id="notes-drawer" hidden aria-label="本页讲稿">
+    <div class="notes-head">
+      <h2 id="notes-title">本页讲稿</h2>
+      <span id="notes-index"></span>
+      <button class="notes-close" id="notes-close" type="button" aria-label="关闭讲稿">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="notes-text" id="notes-text"></p>
+  </section>
+
+  <script src="./viewer.js"></script>
+</body>
+</html>

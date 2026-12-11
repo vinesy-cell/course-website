@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-11",
+  "decks": [
+    {
+      "slug": "ai-real-work",
+      "title": "让 AI 进入真实工作",
+      "subtitle": "李凯的 AI 应用课 · 讲师课程介绍",
+      "category": "讲师课程介绍",
+      "date": "2026-12-04",
+      "description": "AI 趋势、办公提效、产业运营：六门课，三个入口。",
+      "slides": 9,
+      "cover": "decks/ai-real-work/cover.webp"
+    }
+  ]
+}

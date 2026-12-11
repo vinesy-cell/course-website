@@ -38,6 +38,10 @@
       "href": "#research"
     },
     {
+      "label": "课件",
+      "href": "./lectures/"
+    },
+    {
       "label": "问答",
       "href": "./faq/"
     },

@@ -1794,6 +1794,14 @@ a:hover .arrow,
   font-size: 11px;
 }
 
+.course-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
 /* ─── 研究框架 ─────────────────────────────────────── */
 .research-grid {
   display: grid;
@@ -3065,6 +3073,12 @@ a:hover .arrow,
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .course-foot-links {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .about-side {

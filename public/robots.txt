@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /project-workbench/
 Disallow: /workbench/
+Disallow: /lectures/
 
 User-agent: OAI-SearchBot
 Allow: /
