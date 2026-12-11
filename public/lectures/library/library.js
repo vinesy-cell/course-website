@@ -22,24 +22,31 @@
   function cardHtml(deck) {
     var meta = deck.slides ? deck.slides + " 页" : "网页版";
     var version = deck.version || "1";
+    var htmlLink = deck.htmlPreview
+      ? '<a class="deck-html-link" href="./' + escapeHtml(deck.htmlPreview) + '">' +
+        'HTML 版预览（3 页）<span>文字可改 · 先看保真度</span><b>→</b></a>'
+      : "";
     return [
-      '<a class="deck-card" href="./viewer.html?deck=' + encodeURIComponent(deck.slug) + '">',
-      '  <div class="deck-cover">',
-      '    <img src="./' + escapeHtml(deck.cover + "?v=" + version) + '" alt="' + escapeHtml(deck.title) + ' 封面" loading="lazy" width="1280" height="720">',
+      '<article class="deck-card">',
+      '  <a class="deck-card-main" href="./viewer.html?deck=' + encodeURIComponent(deck.slug) + '">',
+      '    <div class="deck-cover">',
+      '      <img src="./' + escapeHtml(deck.cover + "?v=" + version) + '" alt="' + escapeHtml(deck.title) + ' 封面" loading="lazy" width="1280" height="720">',
       deck.category ? '<span class="deck-category">' + escapeHtml(deck.category) + "</span>" : "",
-      "  </div>",
-      '  <div class="deck-body">',
-      '    <p class="deck-date">' + escapeHtml(formatDate(deck.date)) + "</p>",
-      "    <h3>" + escapeHtml(deck.title) + "</h3>",
-      deck.subtitle ? '<p class="deck-sub">' + escapeHtml(deck.subtitle) + "</p>" : "",
-      '    <div class="deck-meta">',
-      "      <span>" + escapeHtml(meta) + " · 网页版</span>",
-      '      <span class="deck-open">打开课件',
-      '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-      "      </span>",
       "    </div>",
-      "  </div>",
-      "</a>"
+      '    <div class="deck-body">',
+      '      <p class="deck-date">' + escapeHtml(formatDate(deck.date)) + "</p>",
+      "      <h3>" + escapeHtml(deck.title) + "</h3>",
+      deck.subtitle ? '<p class="deck-sub">' + escapeHtml(deck.subtitle) + "</p>" : "",
+      '      <div class="deck-meta">',
+      "        <span>" + escapeHtml(meta) + " · 网页版</span>",
+      '        <span class="deck-open">打开课件',
+      '          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      "        </span>",
+      "      </div>",
+      "    </div>",
+      "  </a>",
+      htmlLink,
+      "</article>"
     ].join("");
   }
 

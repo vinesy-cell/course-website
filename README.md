@@ -80,6 +80,23 @@ python3 scripts/import-lecture.py \
 
 - 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
 
+### HTML 版课件（实验）
+
+- 转换脚本：`scripts/build_html_deck.py`，把 PPTX 里的文本框、图片、线条和渐变遮罩转成 1600×900 的 HTML 画布；文字仍是文字，图片单独导出为 WebP，字体用 `Noto Sans SC` / `Noto Serif SC` / `Inter` 自托管 WOFF2。
+- 当前样例：`public/lectures/library/decks/ai-real-work/html-preview/`，只转了第 1、3、6 页，用来对比保真度。入口在课件库卡片的「HTML 版预览（3 页）」。
+- 生成命令：
+
+```bash
+python3 scripts/build_html_deck.py \
+  --pptx "/path/to/课件.pptx" \
+  --slides 1,3,6 \
+  --out public/lectures/library/decks/<slug>/html-preview \
+  --title "课程标题 · HTML 版预览"
+```
+
+- 目前只支持普通文本框、图片、线条、矩形和渐变；SmartArt、图表、动画、嵌入视频需要单独降级或重做。固定 16:9 画布在手机上会等比缩小，阅读舒适度需要另做响应式版本。
+- 部署 tar 包后要补一次权限，否则 Nginx 会 403：`find /var/www/micangai/current -type d -exec chmod 755 {} +; find /var/www/micangai/current -type f -exec chmod 644 {} +`。
+
 ## 视觉规范
 
 - 浙大蓝 70%：`#003F88`，深色大面积 `#002A56` / `#001A3A`

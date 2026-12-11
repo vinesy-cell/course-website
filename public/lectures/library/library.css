@@ -820,6 +820,41 @@ button { font: inherit; cursor: pointer; }
   .side-panel + .side-panel { margin-top: 0; }
 }
 
+.deck-card-main {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.deck-card-main:focus-visible {
+  outline: 2px solid var(--orange-600);
+  outline-offset: -3px;
+}
+
+.deck-html-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-top: 1px solid var(--line);
+  background: #fffaf5;
+  color: var(--orange-700, #b44a05);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+
+.deck-html-link:hover { background: #fff0e2; }
+.deck-html-link span { color: var(--muted-light); letter-spacing: 0; }
+.deck-html-link b { margin-left: auto; font-weight: 400; }
+
+@media (max-width: 760px) {
+  .deck-html-link { padding: 12px 20px; }
+  .deck-html-link span { display: none; }
+}
+
 @media (max-width: 760px) {
   .library-nav a:not(.library-badge) { display: none; }
   .library-hero h1 { font-size: clamp(40px, 12vw, 54px); }

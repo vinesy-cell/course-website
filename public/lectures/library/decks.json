@@ -11,7 +11,8 @@
       "date": "2026-12-04",
       "description": "AI 趋势、办公提效、产业运营：六门课，三个入口。",
       "slides": 9,
-      "cover": "decks/ai-real-work/cover.webp"
+      "cover": "decks/ai-real-work/cover.webp",
+      "htmlPreview": "decks/ai-real-work/html-preview/"
     }
   ]
 }
