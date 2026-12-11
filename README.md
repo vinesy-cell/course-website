@@ -56,6 +56,26 @@ npm run robot          # 启动本地网站后台（4174）
 - 工作台（内部保留，不对外链接）：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
 - 站点配置：`site.config.json`；价格是否公开由 `content/site-data.json` 的 `meta.publicPrices` 控制。
 
+## 课程课件库
+
+- 入口：`/lectures/`。主站受 ICP 保护关闭时，这个入口仍可通过 ECS IP 访问；`/lectures/library/` 由 Nginx Basic Auth 保护。
+- 新增一套课件：
+
+```bash
+python3 scripts/import-lecture.py \
+  --pptx "/path/to/课件.pptx" \
+  --slug "course-slug" \
+  --title "课程标题" \
+  --subtitle "副标题" \
+  --category "课程分类" \
+  --date "2026-12-11" \
+  --description "一句话说明"
+```
+
+脚本用 PowerPoint（或 LibreOffice）导出 PDF，渲染成 WebP 幻灯片和封面，读取演讲者备注，并更新 `public/lectures/library/decks.json`。完成后提交、推送，再运行同步脚本部署。
+
+- 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
+
 ## 视觉规范
 
 - 浙大蓝 70%：`#003F88`，深色大面积 `#002A56` / `#001A3A`
