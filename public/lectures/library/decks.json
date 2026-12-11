@@ -1,10 +1,10 @@
 {
   "updated": "2026-12-11",
-  "version": "20261211-font",
+  "version": "20261211-html9",
   "decks": [
     {
       "slug": "ai-real-work",
-      "version": "20261211-font",
+      "version": "20261211-html9",
       "title": "让 AI 进入真实工作",
       "subtitle": "李凯的 AI 应用课 · 讲师课程介绍",
       "category": "讲师课程介绍",
@@ -12,7 +12,9 @@
       "description": "AI 趋势、办公提效、产业运营：六门课，三个入口。",
       "slides": 9,
       "cover": "decks/ai-real-work/cover.webp",
-      "htmlPreview": "decks/ai-real-work/html-preview/"
+      "htmlPreview": "decks/ai-real-work/html-preview/?v=20261211-html9",
+      "htmlPreviewLabel": "HTML 版（9 页）",
+      "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底"
     }
   ]
 }

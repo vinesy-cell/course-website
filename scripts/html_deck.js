@@ -20,9 +20,19 @@
   exitBtn.textContent = "退出全屏";
   app.appendChild(exitBtn);
 
+  var exitTimer = null;
+  function revealExit() {
+    if (!app.classList.contains("is-fullscreen")) return;
+    exitBtn.classList.add("is-visible");
+    clearTimeout(exitTimer);
+    exitTimer = setTimeout(function () { exitBtn.classList.remove("is-visible"); }, 1800);
+  }
+  document.addEventListener("mousemove", revealExit);
+
   function slideColor(slide) {
+    if (slide.dataset.bg) return slide.dataset.bg;
     var canvas = slide.querySelector(".canvas");
-    return slide.classList.contains("slide-dark") ? "#072a56" : (getComputedStyle(canvas).backgroundColor || "#ffffff");
+    return getComputedStyle(canvas).backgroundColor || "#ffffff";
   }
 
   function applyScale() {
@@ -71,6 +81,8 @@
     var active = isFullscreen();
     app.classList.toggle("is-fullscreen", active);
     if (fullBtn) fullBtn.textContent = active ? "退出全屏" : "全屏";
+    if (active) revealExit();
+    else exitBtn.classList.remove("is-visible");
     applyScale();
     show(index);
   }
@@ -142,6 +154,7 @@
   document.addEventListener("webkitfullscreenchange", syncFullscreenState);
 
   stage.addEventListener("touchstart", function (event) {
+    revealExit();
     if (event.touches.length !== 1) { touchStartX = null; return; }
     touchStartX = event.touches[0].clientX;
   }, { passive: true });

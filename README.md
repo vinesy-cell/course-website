@@ -80,21 +80,24 @@ python3 scripts/import-lecture.py \
 
 - 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
 
-### HTML 版课件（实验）
+### HTML 版课件
 
 - 转换脚本：`scripts/build_html_deck.py`，把 PPTX 里的文本框、图片、线条和渐变遮罩转成 1600×900 的 HTML 画布；文字仍是文字，图片单独导出为 WebP，字体用 `Noto Sans SC` / `Noto Serif SC` / `Inter` 自托管 WOFF2。
-- 当前样例：`public/lectures/library/decks/ai-real-work/html-preview/`，只转了第 1、3、6 页，用来对比保真度。入口在课件库卡片的「HTML 版预览（3 页）」。
+- 当前样例：`public/lectures/library/decks/ai-real-work/html-preview/`，9 页里 8 页是 HTML 文本，第 2 页讲师介绍是整页图片兜底。入口在课件库卡片的「HTML 版（9 页）」。
 - 生成命令：
 
 ```bash
 python3 scripts/build_html_deck.py \
   --pptx "/path/to/课件.pptx" \
-  --slides 1,3,6 \
+  --slides 1,2,3,4,5,6,7,8,9 \
+  --fallback-slides 2 \
+  --fallback-source public/lectures/library/decks/<slug>/slides \
   --out public/lectures/library/decks/<slug>/html-preview \
-  --title "课程标题 · HTML 版预览"
+  --title "课程标题 · 全 9 页 HTML 版"
 ```
 
 - 目前只支持普通文本框、图片、线条、矩形和渐变；SmartArt、图表、动画、嵌入视频需要单独降级或重做。固定 16:9 画布在手机上会等比缩小，阅读舒适度需要另做响应式版本。
+- 页码、页脚、全屏工具栏由 `html_deck.css` / `html_deck.js` 控制；全屏时只保留幻灯片，退出按钮会在鼠标移动时短暂出现。
 - 部署 tar 包后要补一次权限，否则 Nginx 会 403：`find /var/www/micangai/current -type d -exec chmod 755 {} +; find /var/www/micangai/current -type f -exec chmod 644 {} +`。
 
 ## 视觉规范

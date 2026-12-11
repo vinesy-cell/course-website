@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 from pptx import Presentation
 from pptx.enum.dml import MSO_FILL
-from pptx.enum.shapes import MSO_SHAPE_TYPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import PP_ALIGN
 from pptx.oxml.ns import qn
 
@@ -135,9 +135,16 @@ def text_box_html(shape) -> str:
             PP_ALIGN.CENTER: "center",
             PP_ALIGN.JUSTIFY: "justify",
         }.get(para.alignment, "left")
+        sizes = [r.font.size.pt for r in para.runs if r.font.size]
+        base_size = max(sizes) if sizes else 14
         line = para.line_spacing
         if isinstance(line, (int, float)):
-            line_css = f"{float(line):.3f}"
+            value = float(line)
+            # 0.96 的多段落标题在 PowerPoint 里是“接近单倍行距”，
+            # 但网页按 0.96em 会压在一起，这里补到 1.30。
+            if len(shape.text_frame.paragraphs) > 1 and 0.95 <= value <= 0.97 and base_size < 50:
+                value = 1.30
+            line_css = f"{value:.3f}"
         elif line is not None:
             line_css = f"{float(line.pt) * FONT_PX_PER_PT:.2f}px"
         else:
@@ -148,7 +155,7 @@ def text_box_html(shape) -> str:
         if para.space_after is not None:
             margin += f"margin-bottom:{float(para.space_after.pt) * FONT_PX_PER_PT:.2f}px;"
         parts.append(
-            f"<p style=\"margin:0;text-align:{align};line-height:{line_css};{margin}\">{runs}</p>"
+            f"<p style=\"margin:0;text-align:{align};line-height:{line_css};font-size:{base_size * FONT_PX_PER_PT:.2f}px;{margin}\">{runs}</p>"
         )
     if not parts:
         return ""
@@ -171,10 +178,38 @@ def picture_html(shape, assets_dir: Path, slide_no: int) -> str:
         if max(img.size) > 2200:
             img.thumbnail((2200, 2200), Image.LANCZOS)
         img.save(out, "WEBP", quality=88, method=6)
+
+    box_w, box_h = px(shape.width), py(shape.height)
+    img_w, img_h = image.size
+    crop_l = float(shape.crop_left or 0)
+    crop_r = float(shape.crop_right or 0)
+    crop_t = float(shape.crop_top or 0)
+    crop_b = float(shape.crop_bottom or 0)
+    visible_w = max(0.001, 1 - crop_l - crop_r)
+    visible_h = max(0.001, 1 - crop_t - crop_b)
+    # 按可见区域做 cover，保证容器里刚好是 PPT 裁完的那块。
+    scale = max(box_w / (visible_w * img_w), box_h / (visible_h * img_h))
+    render_w, render_h = img_w * scale, img_h * scale
+    off_x, off_y = -crop_l * render_w, -crop_t * render_h
     return (
-        f'<img class="shape photo" src="./assets/{out.name}" alt="" '
-        f'style="left:{px(shape.left):.2f}px;top:{py(shape.top):.2f}px;'
-        f'width:{px(shape.width):.2f}px;height:{py(shape.height):.2f}px;">'
+        f'<div class="shape photo-frame" style="left:{px(shape.left):.2f}px;top:{py(shape.top):.2f}px;'
+        f'width:{box_w:.2f}px;height:{box_h:.2f}px;">'
+        f'<img src="./assets/{out.name}" alt="" style="left:{off_x:.2f}px;top:{off_y:.2f}px;'
+        f'width:{render_w:.2f}px;height:{render_h:.2f}px;">'
+        f"</div>"
+    )
+
+
+def fallback_html(slide_no: int, fallback_source: Path, assets_dir: Path) -> str:
+    src = fallback_source / f"{slide_no:02d}.webp"
+    if not src.exists():
+        raise FileNotFoundError(f"fallback slide not found: {src}")
+    out = assets_dir / f"fallback-{slide_no:02d}.webp"
+    out.write_bytes(src.read_bytes())
+    return (
+        f'<section class="slide slide-fallback" data-page="{slide_no}" aria-label="第 {slide_no} 页（图片兜底）">'
+        f'<div class="canvas"><img class="fallback-img" src="./assets/{out.name}" alt=""></div>'
+        f"</section>"
     )
 
 
@@ -217,10 +252,18 @@ def shape_html(shape, assets_dir: Path, slide_no: int) -> str:
                 background = gradient_css(shape, slide_no)
         except Exception:
             pass
+        radius = ""
+        try:
+            if shape.auto_shape_type == MSO_SHAPE.ROUNDED_RECTANGLE:
+                adj = float(shape.adjustments[0]) if len(shape.adjustments) else 0
+                if adj > 0:
+                    radius = f"border-radius:{adj * min(width, height):.2f}px;"
+        except Exception:
+            pass
         if background:
             return (
                 f'<div class="shape block" style="left:{left:.2f}px;top:{top:.2f}px;'
-                f'width:{width:.2f}px;height:{height:.2f}px;background:{background};"></div>'
+                f'width:{width:.2f}px;height:{height:.2f}px;background:{background};{radius}"></div>'
             )
     return ""
 
@@ -231,6 +274,8 @@ def main() -> None:
     parser.add_argument("--slides", required=True, help="1-based, comma separated")
     parser.add_argument("--out", required=True)
     parser.add_argument("--title", default="课件 HTML 预览")
+    parser.add_argument("--fallback-slides", default="", help="1-based, comma separated; use rendered slide images")
+    parser.add_argument("--fallback-source", default="public/lectures/library/decks/ai-real-work/slides")
     args = parser.parse_args()
 
     global PRESENTATION_HEIGHT_EMU
@@ -241,9 +286,14 @@ def main() -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     selected = [int(x.strip()) for x in args.slides.split(",") if x.strip()]
+    fallback = {int(x.strip()) for x in args.fallback_slides.split(",") if x.strip()}
+    fallback_source = Path(args.fallback_source)
     slides_html = []
     all_text = []
     for idx in selected:
+        if idx in fallback:
+            slides_html.append(fallback_html(idx, fallback_source, assets_dir))
+            continue
         slide = prs.slides[idx - 1]
         pieces = []
         for shape in slide.shapes:
@@ -262,11 +312,29 @@ def main() -> None:
         except Exception:
             bg_map[n] = None
     for n, color in bg_map.items():
-        if n == 1 or (color and color.upper() not in ("#FFFFFF", "#FFF")):
-            slides_html = [s.replace(f'<section class="slide" data-page="{n}"', f'<section class="slide slide-dark" data-page="{n}"', 1) if f'data-page="{n}"' in s else s for s in slides_html]
+        if n == 1:
+            color = "#072A56"
+        elif not color:
+            color = "#FFFFFF"
+        if n in fallback:
+            color = "#FFFFFF"
+        slides_html = [
+            s.replace(
+                f'<section class="slide" data-page="{n}"',
+                f'<section class="slide slide-dark" data-page="{n}" data-bg="{color}" style="background:{color}"',
+                1,
+            ) if (n == 1 or color.upper() not in ("#FFFFFF", "#FFF")) else s.replace(
+                f'<section class="slide" data-page="{n}"',
+                f'<section class="slide" data-page="{n}" data-bg="{color}" style="background:{color}"',
+                1,
+            )
+            if f'data-page="{n}"' in s else s
+            for s in slides_html
+        ]
 
     # 字体子集需要的字符
-    ui_text = "课件库返回上一页下一页全屏退出放映HTML 版预览第页共页左右方向键翻页Esc退出全屏"
+    ui_text = ("课件库返回上一页下一页全屏退出放映HTML 版预览第页共页左右方向键翻页Esc退出全屏"
+               "文字是文字图片是图片第页为图片兜底其余为HTML 文本可直接改文字后重新发布")
     all_text.append(ui_text)
     subset_text_path = out_dir / ".subset-text.txt"
     subset_text_path.write_text("\n".join(all_text), encoding="utf-8")
@@ -299,7 +367,7 @@ def main() -> None:
   </main>
   <footer class="deck-foot">
     <span>MICANG AI · 课件库 HTML 原型</span>
-    <span>先用第 1、3、6 页看保真度；确认后再批量转其余页</span>
+    <span>第 2 页为图片兜底，其余为 HTML 文本；可直接改文字后重新发布</span>
   </footer>
 </div>
 <script src="./deck.js"></script>

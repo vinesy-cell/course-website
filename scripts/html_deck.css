@@ -179,14 +179,28 @@ body {
 }
 
 .shape { position: absolute; }
-.shape.photo {
+.photo-frame {
+  overflow: hidden;
+  pointer-events: none;
+}
+.photo-frame img {
+  position: absolute;
   display: block;
-  object-fit: cover;
-  object-position: center center;
+  max-width: none;
   user-select: none;
   pointer-events: none;
 }
 .shape.block, .shape.line { pointer-events: none; }
+
+.slide-fallback .canvas { background: #fff; }
+.fallback-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
 
 .shape.text {
   z-index: 3;
@@ -247,7 +261,16 @@ body {
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
-.deck-app.is-fullscreen .deck-exit { display: block; }
+.deck-app.is-fullscreen .deck-exit {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.deck-app.is-fullscreen .deck-exit.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
 
 @media (max-width: 760px) {
   .deck-bar { min-height: 58px; padding: 9px 12px; gap: 10px; }

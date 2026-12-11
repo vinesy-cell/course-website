@@ -11,3 +11,5 @@ tmp/
 00_历史与备份/
 
 .tmp/
+
+.subset-text.txt

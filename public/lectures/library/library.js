@@ -24,7 +24,8 @@
     var version = deck.version || "1";
     var htmlLink = deck.htmlPreview
       ? '<a class="deck-html-link" href="./' + escapeHtml(deck.htmlPreview) + '">' +
-        'HTML 版预览（3 页）<span>文字可改 · 先看保真度</span><b>→</b></a>'
+        escapeHtml(deck.htmlPreviewLabel || 'HTML 版预览') +
+        '<span>' + escapeHtml(deck.htmlPreviewNote || '文字可改 · 先看保真度') + '</span><b>→</b></a>'
       : "";
     return [
       '<article class="deck-card">',
