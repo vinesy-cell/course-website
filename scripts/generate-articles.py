@@ -1090,6 +1090,7 @@ def main() -> None:
         (f"{SITE_URL}/research/external-operating-system/", "monthly", "0.8"),
         (f"{SITE_URL}/research/operating-pnl/", "monthly", "0.8"),
         (f"{SITE_URL}/articles/", "daily", "0.9"),
+        (f"{SITE_URL}/podcast/", "weekly", "0.8"),
     ]
     sitemap_urls += [(f"{SITE_URL}{item['path']}", "monthly", "0.7") for item in local_items]
     sitemap_lines = [

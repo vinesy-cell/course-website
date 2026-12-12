@@ -1,0 +1,495 @@
+/* ============================================================
+   播客页 · 凯总聊产城
+   浙大蓝 70% · 阿里橙 20% · 飞书绿 10%
+   ============================================================ */
+
+.podcast-page {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 88% 4%, rgba(255, 106, 0, 0.07), transparent 26%),
+    var(--paper);
+}
+
+.pod-main {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 42px 0 76px;
+}
+
+/* ─── Hero ─────────────────────────────────────────── */
+.pod-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 54px);
+  background:
+    linear-gradient(115deg, rgba(0, 26, 58, 0.98), rgba(0, 63, 136, 0.93)),
+    var(--blue-900);
+  box-shadow: 0 30px 80px rgba(0, 42, 86, 0.18);
+}
+
+.pod-hero::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(120deg, #000 18%, transparent 76%);
+}
+
+.pod-hero::after {
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(255, 154, 85, 0.3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 46px rgba(255, 106, 0, 0.055), 0 0 0 92px rgba(255, 106, 0, 0.028);
+  content: "";
+}
+
+.pod-hero-copy,
+.pod-facts {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.pod-kicker,
+.pod-label,
+.pod-no,
+.pod-month,
+.pod-facts dt,
+.pod-show-grid article > span {
+  font-family: var(--font-mono);
+}
+
+.pod-kicker {
+  margin: 0 0 18px;
+  color: var(--orange-300);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.pod-hero h1 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.pod-hero h1 span {
+  color: #ffb27a;
+}
+
+.pod-deck {
+  max-width: 34em;
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.pod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pod-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 650;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pod-button:hover {
+  transform: translateY(-1px);
+}
+
+.pod-button--primary {
+  background: var(--orange);
+  color: #fff;
+}
+
+.pod-button--primary:hover {
+  background: var(--orange-600);
+  color: #fff;
+}
+
+.pod-button--ghost {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+.pod-button--ghost:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.pod-button--dark {
+  background: var(--blue-900);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pod-button--dark:hover {
+  background: var(--blue-800);
+  color: #fff;
+}
+
+.pod-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: end;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.pod-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pod-facts dt {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.pod-facts dd {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.pod-facts dd span {
+  margin-left: 5px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-sans);
+  font-size: 10px;
+}
+
+/* ─── 最新一期 ─────────────────────────────────────── */
+.pod-latest {
+  position: relative;
+  margin-top: 22px;
+  padding: clamp(26px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.pod-latest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pod-label {
+  color: var(--orange-600);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.pod-date {
+  color: var(--muted-light);
+  font-size: 12px;
+}
+
+.pod-latest h2 {
+  margin: 16px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.pod-latest p {
+  max-width: 46em;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.pod-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue-800);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pod-listen:hover {
+  color: var(--orange-600);
+}
+
+/* ─── 单集列表 ─────────────────────────────────────── */
+.pod-list-section,
+.pod-shows {
+  margin-top: clamp(38px, 5vw, 56px);
+}
+
+.pod-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--blue-900);
+}
+
+.pod-section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: -0.02em;
+}
+
+.pod-section-head span {
+  color: var(--muted-light);
+  font-size: 12px;
+}
+
+.pod-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.pod-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.pod-list a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 88px 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 8px;
+  color: var(--ink);
+  transition: background 160ms ease, padding 160ms ease;
+}
+
+.pod-list a:hover {
+  padding-left: 14px;
+  background: var(--blue-50);
+  color: var(--blue-800);
+}
+
+.pod-no {
+  color: var(--muted-light);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.pod-title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pod-month {
+  color: var(--muted-light);
+  font-size: 11px;
+  text-align: right;
+}
+
+.pod-arrow {
+  color: var(--orange);
+  font-size: 15px;
+}
+
+.pod-more {
+  display: inline-flex;
+  margin-top: 20px;
+  padding: 11px 18px;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-800);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pod-more:hover {
+  border-color: var(--orange);
+  color: var(--orange-600);
+}
+
+/* ─── 四个栏目 ─────────────────────────────────────── */
+.pod-show-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.pod-show-grid article {
+  padding: 24px 20px 26px;
+  background: var(--card);
+}
+
+.pod-show-grid article > span {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--orange);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.pod-show-grid h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.pod-show-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ─── 收听说明 ─────────────────────────────────────── */
+.pod-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: clamp(38px, 5vw, 56px);
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid var(--line);
+  background: var(--blue-50);
+}
+
+.pod-note h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.pod-note p {
+  max-width: 52em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* ─── 响应式 ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .pod-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pod-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .pod-facts > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    border-bottom: 0;
+  }
+
+  .pod-facts dd {
+    font-size: 22px;
+  }
+
+  .pod-show-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pod-main {
+    width: calc(100% - 32px);
+    padding-top: 20px;
+  }
+
+  .pod-hero {
+    padding: 28px 22px;
+  }
+
+  .pod-hero h1 {
+    font-size: 34px;
+  }
+
+  .pod-facts dd {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .pod-facts dd span {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  .pod-actions {
+    flex-direction: column;
+  }
+
+  .pod-button {
+    justify-content: center;
+  }
+
+  .pod-list a {
+    grid-template-columns: 38px minmax(0, 1fr) 20px;
+    gap: 10px;
+  }
+
+  .pod-month {
+    display: none;
+  }
+
+  .pod-title {
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  .pod-show-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pod-note {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pod-note .pod-button {
+    width: 100%;
+  }
+}

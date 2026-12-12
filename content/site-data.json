@@ -48,6 +48,10 @@
     {
       "label": "文章",
       "href": "./articles/"
+    },
+    {
+      "label": "播客",
+      "href": "./podcast/"
     }
   ],
   "hero": {
@@ -804,6 +808,10 @@
       {
         "label": "文章库",
         "href": "./articles/"
+      },
+      {
+        "label": "播客",
+        "href": "./podcast/"
       },
       {
         "label": "问答中心",

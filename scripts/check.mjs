@@ -278,13 +278,14 @@ for (const loc of [
   "https://www.micangai.com/research/external-operating-system/",
   "https://www.micangai.com/research/operating-pnl/",
   "https://www.micangai.com/articles/",
+    "https://www.micangai.com/podcast/",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     console.error(`站点地图缺少：${loc}`);
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 7 + localArticleCount) {
+if ((sitemap.match(/<loc>/g) || []).length !== 8 + localArticleCount) {
   console.error(`站点地图应有 ${7 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
