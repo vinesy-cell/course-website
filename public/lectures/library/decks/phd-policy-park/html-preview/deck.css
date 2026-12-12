@@ -310,3 +310,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .slide, .deck-stage { transition: none; }
 }
+
+/* SVG 文字层：按 PDF 原坐标重排，背景图只保留图形与照片。 */
+.text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.text-layer text {
+  white-space: pre;
+  font-kerning: none;
+  text-rendering: geometricPrecision;
+}

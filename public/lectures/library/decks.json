@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-12",
-  "version": "20261212-grid1",
+  "version": "20261212-kz49",
   "decks": [
     {
       "slug": "ai-real-work",
@@ -30,6 +30,21 @@
       "htmlPreview": "decks/ai-course-overview/html-preview/?v=20261211-html9",
       "htmlPreviewLabel": "HTML 版（9 页）",
       "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底",
+      "primary": "html"
+    },
+    {
+      "slug": "china-ai-real-work-kz",
+      "version": "20261212-kz49",
+      "title": "中国的 AI 如何进入真实工作 @ 哈萨克斯坦访问团",
+      "subtitle": "哈萨克斯坦 AI 产业参访团杭州授课版",
+      "category": "国际交流",
+      "date": "2026-11-19",
+      "description": "医疗、教学训练与信息咨询中的观察和实践：一份 49 页的跨语言授课课件。",
+      "slides": 49,
+      "cover": "decks/china-ai-real-work-kz/cover.webp",
+      "htmlPreview": "decks/china-ai-real-work-kz/html-preview/?v=20261212-kz49",
+      "htmlPreviewLabel": "HTML 版（49 页）",
+      "htmlPreviewNote": "可选中文字 · 电脑手机都能翻页",
       "primary": "html"
     },
     {

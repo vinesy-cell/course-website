@@ -81,6 +81,24 @@ python3 scripts/import-lecture.py \
 
 - 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
 
+### PDF 版课件
+
+如果手上只有 PDF，用 `scripts/import-pdf-lecture.py` 直接生成 HTML 版：
+
+```bash
+python3 scripts/import-pdf-lecture.py \
+  --pdf "/path/to/课件.pdf" \
+  --slug "course-slug" \
+  --title "课程标题 @ 客户/场合" \
+  --subtitle "副标题" \
+  --category "课程分类" \
+  --date "2026-11-19" \
+  --version "20261212-slug" \
+  --description "一句话说明"
+```
+
+脚本会保留每页背景图和照片，把 PDF 文字层擦除后按原坐标重排成 HTML/SVG 文字，文字可选中、复制；字号 18pt 以上映射宋体，其余用黑体。PDF 里没有文字层的整页信息图（例如人物介绍页）会保留为整页图片兜底，需在页数和说明里如实体现。
+
 ### HTML 版课件
 
 - 转换脚本：`scripts/build_html_deck.py`，把 PPTX 里的文本框、图片、线条和渐变遮罩转成 1600×900 的 HTML 画布；文字仍是文字，图片单独导出为 WebP，字体用 `Noto Sans SC` / `Noto Serif SC` / `Inter` 自托管 WOFF2。
