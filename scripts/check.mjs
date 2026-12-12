@@ -125,7 +125,7 @@ if (blank.length) {
   process.exit(1);
 }
 
-if ((data.services?.items || []).length !== 5) {
+if ((data.services?.items || []).length !== 4) {
   console.error("服务与合作应有 4 种合作方式");
   process.exit(1);
 }
@@ -188,8 +188,8 @@ if (articlesData.meta?.count !== articleTotal || articleTotal < 55) {
   console.error(`文章库数量异常：应有 55 篇以上，实际 ${articleTotal} 篇`);
   process.exit(1);
 }
-if ((articlesData.categories || []).length !== 4) {
-  console.error("文章库应有 4 个栏目");
+if ((articlesData.categories || []).length !== 5) {
+  console.error("文章库应有 5 个栏目");
   process.exit(1);
 }
 for (const category of articlesData.categories || []) {
@@ -207,7 +207,8 @@ if (externalArticleCount < 1) {
   process.exit(1);
 }
 for (const item of articleItems) {
-  if (!item.title || !item.date || !item.category || !item.summary || !item.path) {
+  const summaryRequired = item.category !== "活动与现场";
+  if (!item.title || !item.date || !item.category || (summaryRequired && !item.summary) || !item.path) {
     console.error(`文章元数据不完整：${item.title || "(无标题)"}`);
     process.exit(1);
   }
@@ -219,7 +220,12 @@ for (const item of articleItems) {
     console.error(`文章配图文件不存在：${item.image}`);
     process.exit(1);
   }
-  if (item.local) {
+  if (!item.local && item.linkType === "image") {
+    if (!/^\/assets\/articles\/[a-z0-9-]+\.webp$/.test(item.path)) {
+      console.error(`图片消息应指向站内大图：${item.title}`);
+      process.exit(1);
+    }
+  } else if (item.local) {
     if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(item.slug)) {
       console.error(`站内文章路径不合法：${item.path}`);
       process.exit(1);
