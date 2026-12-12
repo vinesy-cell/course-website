@@ -10,4 +10,4 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-Sitemap: https://www.micangai.com/sitemap.xml
+Sitemap: https://lkaiopc.com/sitemap.xml
