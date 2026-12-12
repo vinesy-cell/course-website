@@ -50,6 +50,10 @@
       "href": "./articles/"
     },
     {
+      "label": "活动与现场",
+      "href": "./scenes/"
+    },
+    {
       "label": "播客",
       "href": "./podcast/"
     }

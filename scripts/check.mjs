@@ -350,6 +350,10 @@ if ((data.insights?.items || []).length !== 6 || (data.insights.items || []).som
   console.error("首页近期文章应为 6 篇且都带链接");
   process.exit(1);
 }
+if (!(data.navigation || []).some((item) => item.label === "活动与现场" && item.href === "./scenes/")) {
+  console.error("主导航缺少活动与现场入口");
+  process.exit(1);
+}
 if (!(data.navigation || []).some((item) => item.label === "文章" && item.href === "./articles/")) {
   console.error("首页导航缺少文章库入口");
   process.exit(1);
