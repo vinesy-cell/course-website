@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-12",
-  "version": "20261212-kz49",
+  "version": "20261212-opc16",
   "decks": [
     {
       "slug": "ai-real-work",
@@ -45,6 +45,21 @@
       "htmlPreview": "decks/china-ai-real-work-kz/html-preview/?v=20261212-kz49",
       "htmlPreviewLabel": "HTML 版（49 页）",
       "htmlPreviewNote": "可选中文字 · 电脑手机都能翻页",
+      "primary": "html"
+    },
+    {
+      "slug": "ai-opc-zhejiang-2",
+      "version": "20261212-opc16",
+      "title": "商学院 AI OPC 创业工作坊 @ 浙江站第二期",
+      "subtitle": "从盲投组队到项目路演 · 现场流程版",
+      "category": "创业工作坊",
+      "date": "2026-11-08",
+      "description": "16 页现场流程课件：盲投、90 秒自我介绍、组队、导师配对、项目共创与路演。",
+      "slides": 16,
+      "cover": "decks/ai-opc-zhejiang-2/cover.webp",
+      "htmlPreview": "decks/ai-opc-zhejiang-2/html-preview/?v=20261212-opc16",
+      "htmlPreviewLabel": "HTML 版（16 页）",
+      "htmlPreviewNote": "文字可改 · 电脑手机都能翻页",
       "primary": "html"
     },
     {
