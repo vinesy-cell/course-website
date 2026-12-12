@@ -164,7 +164,78 @@ LOCAL_DRAFTS = {
     ("2026-06-12", "城市产业笔记"): "03_已发布归档/02_归档包/101_已发布归档_2026-06_四大栏目周包_第23周/03 产业大脑招商：真正改变的不是找企业，而是城市的判断方式.md",
     ("2026-06-06", "城市产业笔记"): "03_已发布归档/02_归档包/100_已发布归档_2026-06_四大栏目周包_第22周/03 政府做第一客户，关键不是开放场景，而是写清任务书.md",
     ("2026-10-28", "OPC与学习转型"): "03_已发布归档/02_归档包/126_已发布归档_2026-10_单篇_OPC被看见的机会_正文与配图/04 OPC真正难的，不是独立出来，而是重新获得被看见的机会.md",
+    ("2026-09-27", "产业园下半场"): "03_已发布归档/02_归档包/121_已发布归档_2026-09_三个人的小工厂单篇_正文与配图/2026-09-27 三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事.md",
+    ("2026-08-21", "AI进产业"): "03_已发布归档/01_单篇文章/02_AI进产业/2026-08-21 AI回答得很完整，员工为什么还是转头去问老同事？.md",
+    ("2026-08-19", "产业园下半场"): "03_已发布归档/01_单篇文章/01_产业园下半场/2026-08-19 园区每次都把事办成了，为什么还是越来越累？.md",
+    ("2026-08-17", "城市产业笔记"): "03_已发布归档/01_单篇文章/03_城市产业笔记/2026-08-17 公共平台建好了，企业为什么还要跑去外地？.md",
 }
+
+# 公众号后台发表记录里有、但归档索引“按栏目归档”清单漏列的条目（2026-12-12 补齐）。
+# 这些文章不靠索引清单进入文章库，直接在这里登记，避免每次重新生成又漏掉。
+SUPPLEMENT_ITEMS = [
+    {
+        "date": "2026-09-27",
+        "column": "产业园下半场",
+        "title": "三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事",
+        "summary": "园区的价值，不在于把所有服务都做进自己体内，而在于能否把分散的专业能力组织成企业随时可调用的一张任务单。",
+    },
+    {
+        "date": "2026-08-21",
+        "column": "AI进产业",
+        "title": "AI回答得很完整，员工为什么还是转头去问老同事？",
+        "summary": "企业知识库的关键不在收录多少文档，而在能否识别哪些答案被业务人员拒绝、为什么被拒绝，并把真实使用反馈变成内容和流程的持续修订。",
+    },
+    {
+        "date": "2026-08-19",
+        "column": "产业园下半场",
+        "title": "园区每次都把事办成了，为什么还是越来越累？",
+        "summary": "园区服务的成熟度，取决于每次出现例外以后，团队能否把新的判断沉淀成下一次更清楚的规则。",
+    },
+    {
+        "date": "2026-08-17",
+        "column": "城市产业笔记",
+        "title": "公共平台建好了，企业为什么还要跑去外地？",
+        "summary": "产业公共平台的价值不在建成那一天，而在企业是否反复用它解决真实任务，并把使用结果变成下一轮能力升级的依据。",
+    },
+    {
+        "date": "2026-08-14",
+        "column": "AI进产业",
+        "title": "AI进产业，第一步不是找场景，而是把问题分成三种工作",
+        "summary": "企业用 AI 不必先做万能助手，而应先把真实业务问题分成可直接回答、需要推动执行和必须专业判断三类，再为每一类安排不同的人机分工。",
+    },
+    {
+        "date": "2026-08-12",
+        "column": "产业园下半场",
+        "title": "园区服务不能平均用力：先把企业需求分成三种事",
+        "summary": "园区服务应把企业问题分成公共能力、市场服务和专业判断，再用不同方式承接，避免把所有需求都揽在自己手里。",
+    },
+    {
+        "date": "2026-08-10",
+        "column": "城市产业笔记",
+        "title": "城市补产业链，最怕把每个缺口都变成一个招商任务",
+        "summary": "产业缺口不等于招商任务，城市真正要判断的是，哪些短板值得补成公共能力，哪些只需要连接外部，哪些暂时不值得投入。",
+    },
+]
+
+# 公众号原文链接登记表：键为“发布日期|栏目”。
+# 登记了链接的文章一律挂公众号原文；没登记、但归档里有完整原稿的，才做站内全文。
+LINKS_FILE = ROOT / "content" / "article-links.json"
+
+
+def load_link_overrides() -> dict[tuple[str, str], str]:
+    if not LINKS_FILE.exists():
+        return {}
+    data = json.loads(LINKS_FILE.read_text(encoding="utf-8"))
+    overrides: dict[tuple[str, str], str] = {}
+    for key, url in (data.get("links") or {}).items():
+        if not isinstance(url, str) or not url.startswith("http"):
+            continue
+        date, _, column = key.partition("|")
+        overrides[(date.strip(), canonical_column(column.strip()))] = url.strip()
+    return overrides
+
+
+LINK_OVERRIDES = load_link_overrides()
 
 
 def esc(value: object) -> str:
@@ -348,6 +419,9 @@ def clean_summary(value: str, limit: int = 170) -> str:
 def extract_body(text: str) -> str:
     match = re.search(r"^##\s*正文\s*$", text, re.M)
     body = text[match.end() :] if match else text
+    # 少数归档把 Meta 放在正文开头（如 2026-09-27 三个人的小工厂），
+    # 先整段剥掉，否则下面的截断规则会把正文直接切空。
+    body = re.sub(r"^##\s*Meta\s*$[\s\S]*?(?=^##\s)", "", body, count=1, flags=re.M)
     body = re.sub(r"^#\s+.*?\n", "", body, count=1)
     body = re.sub(r"^\s*\*\*\s*——[^\n]*\*\*\s*\n+", "", body, count=1)
     body = re.sub(r"^\s*\*\*\s*一句话概括[：:][^\n]*\*\*\s*\n+", "", body, count=1)
@@ -605,6 +679,23 @@ def load_canonical_items() -> list[dict]:
                     "url": url_match.group(0) if url_match else "",
                 }
             )
+    known = {(row["date"], row["column"]) for row in rows}
+    for extra in SUPPLEMENT_ITEMS:
+        key = (extra["date"], extra["column"])
+        if key in known:
+            continue
+        rows.append(
+            {
+                "title": extra["title"],
+                "date": extra["date"],
+                "column": extra["column"],
+                "file": None,
+                "summary": extra.get("summary", ""),
+                "subtitle": "",
+                "url": "",
+            }
+        )
+        known.add(key)
     return rows
 
 
@@ -660,7 +751,12 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
             else:
                 print(f"missing draft: {draft}")
 
-        url = row.get("url", "")
+        override = LINK_OVERRIDES.get((row["date"], column))
+        if override:
+            local = False
+            reading = None
+
+        url = override or row.get("url", "")
         if local:
             slug = f"{meta['id']}-{row['date']}"
             path = f"/articles/{slug}/"

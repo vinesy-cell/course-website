@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "文章库",
-    "description": "李凯思考笔记的 57 篇公开文章，按四个栏目整理。",
+    "description": "李凯思考笔记的 64 篇公开文章，按四个栏目整理。",
     "updated": "2026-12-12",
-    "count": 57,
-    "localCount": 23,
-    "externalCount": 34
+    "count": 64,
+    "localCount": 26,
+    "externalCount": 38
   },
   "categories": [
     {
@@ -15,7 +15,7 @@
       "short": "园区从空间转向经营能力",
       "description": "空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。",
       "color": "#0b5cab",
-      "count": 23
+      "count": 26
     },
     {
       "name": "AI进产业",
@@ -24,7 +24,7 @@
       "short": "AI 进入业务现场之后",
       "description": "AI 进入企业真实业务现场后的分工、责任、工具治理与组织能力，不写工具清单，写落地判断。",
       "color": "#e85d00",
-      "count": 19
+      "count": 21
     },
     {
       "name": "城市产业笔记",
@@ -33,7 +33,7 @@
       "short": "城市如何形成长期产业能力",
       "description": "城市招商、产业培育、制度供给与出海。看一座城市怎样把一次试点变成下一轮产业能力。",
       "color": "#1f6fd0",
-      "count": 12
+      "count": 14
     },
     {
       "name": "OPC与学习转型",
@@ -54,11 +54,11 @@
       "category": "AI进产业",
       "categoryId": "ai",
       "summary": "AI 工具越来越便宜，多数企业却还用不起来——卡住的不是工具，是没人把 AI 翻译进自己的业务。先让关键岗位会用、拿小闭环清单替采购排雷，再决定买什么。工具越便宜，会用的人越值钱。",
-      "path": "/articles/ai-2026-12-09/",
+      "path": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
       "external": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
-      "local": true,
-      "slug": "ai-2026-12-09",
-      "reading": 6,
+      "local": false,
+      "slug": "",
+      "reading": null,
       "image": "/assets/articles/ai-2026-12-09.webp"
     },
     {
@@ -180,6 +180,111 @@
       "slug": "city-2026-10-14",
       "reading": 8,
       "image": "/assets/articles/city-2026-10-14.webp"
+    },
+    {
+      "title": "三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事",
+      "cardTitle": "三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事",
+      "subtitle": "",
+      "date": "2026-09-27",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "园区的价值，不在于把所有服务都做进自己体内，而在于能否把分散的专业能力组织成企业随时可调用的一张任务单。",
+      "path": "/articles/park-2026-09-27/",
+      "external": "",
+      "local": true,
+      "slug": "park-2026-09-27",
+      "reading": 5,
+      "image": "/assets/articles/park-2026-09-27.webp"
+    },
+    {
+      "title": "AI 回答得很完整，员工为什么还是转头去问老同事？",
+      "cardTitle": "AI 回答得很完整，员工为什么还是转头去问老同事？",
+      "subtitle": "",
+      "date": "2026-08-21",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "企业知识库的关键不在收录多少文档，而在能否识别哪些答案被业务人员拒绝、为什么被拒绝，并把真实使用反馈变成内容和流程的持续修订。",
+      "path": "/articles/ai-2026-08-21/",
+      "external": "",
+      "local": true,
+      "slug": "ai-2026-08-21",
+      "reading": 6,
+      "image": "/assets/articles/ai-2026-08-21.webp"
+    },
+    {
+      "title": "园区每次都把事办成了，为什么还是越来越累？",
+      "cardTitle": "园区每次都把事办成了，为什么还是越来越累？",
+      "subtitle": "",
+      "date": "2026-08-19",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "园区服务的成熟度，取决于每次出现例外以后，团队能否把新的判断沉淀成下一次更清楚的规则。",
+      "path": "/articles/park-2026-08-19/",
+      "external": "",
+      "local": true,
+      "slug": "park-2026-08-19",
+      "reading": 6,
+      "image": "/assets/articles/park-2026-08-19.webp"
+    },
+    {
+      "title": "公共平台建好了，企业为什么还要跑去外地？",
+      "cardTitle": "公共平台建好了，企业为什么还要跑去外地？",
+      "subtitle": "",
+      "date": "2026-08-17",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "产业公共平台的价值不在建成那一天，而在企业是否反复用它解决真实任务，并把使用结果变成下一轮能力升级的依据。",
+      "path": "/articles/city-2026-08-17/",
+      "external": "",
+      "local": true,
+      "slug": "city-2026-08-17",
+      "reading": 5,
+      "image": "/assets/articles/city-2026-08-17.webp"
+    },
+    {
+      "title": "AI 进产业，第一步不是找场景，而是把问题分成三种工作",
+      "cardTitle": "AI 进产业，第一步不是找场景，而是把问题分成三种工作",
+      "subtitle": "",
+      "date": "2026-08-14",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "企业用 AI 不必先做万能助手，而应先把真实业务问题分成可直接回答、需要推动执行和必须专业判断三类，再为每一类安排不同的人机分工。",
+      "path": "https://mp.weixin.qq.com/s/Ihi6bRH-mFkUj15CfeidFQ",
+      "external": "https://mp.weixin.qq.com/s/Ihi6bRH-mFkUj15CfeidFQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-08-14.webp"
+    },
+    {
+      "title": "园区服务不能平均用力：先把企业需求分成三种事",
+      "cardTitle": "园区服务不能平均用力：先把企业需求分成三种事",
+      "subtitle": "",
+      "date": "2026-08-12",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "园区服务应把企业问题分成公共能力、市场服务和专业判断，再用不同方式承接，避免把所有需求都揽在自己手里。",
+      "path": "https://mp.weixin.qq.com/s/Ozp-zwLpcI-gjBbV8Lmzcg",
+      "external": "https://mp.weixin.qq.com/s/Ozp-zwLpcI-gjBbV8Lmzcg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/park-2026-08-12.webp"
+    },
+    {
+      "title": "城市补产业链，最怕把每个缺口都变成一个招商任务",
+      "cardTitle": "城市补产业链，最怕把每个缺口都变成一个招商任务",
+      "subtitle": "",
+      "date": "2026-08-10",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "产业缺口不等于招商任务，城市真正要判断的是，哪些短板值得补成公共能力，哪些只需要连接外部，哪些暂时不值得投入。",
+      "path": "https://mp.weixin.qq.com/s/B1aghNpg8EKs2r-Rk5N24g",
+      "external": "https://mp.weixin.qq.com/s/B1aghNpg8EKs2r-Rk5N24g",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/city-2026-08-10.webp"
     },
     {
       "title": "企业用 AI 做客户经营，最有价值的不是多发消息，而是让下一步不断档",
@@ -864,8 +969,8 @@
       "category": "产业园下半场",
       "categoryId": "park",
       "summary": "紧随《园区的黄昏与黎明：当「房东」逻辑失效，我们拿什么定义未来？》的探讨，葛培健老师以「靠人、靠景、靠基金」七字概括未来招商核心。这引发了更深层次的思考：为何此三者成为关键驱动力？其背后是产业招商底层逻辑的根本性重构。 从「财政补贴」到「市场开拓」：场景招商的政治经济学分析合肥模式将整座城市打造为…",
-      "path": "https://mp.weixin.qq.com/s/zdcfe9LgazZiaJCxn-8h8Q",
-      "external": "https://mp.weixin.qq.com/s/zdcfe9LgazZiaJCxn-8h8Q",
+      "path": "https://mp.weixin.qq.com/s/CRfnQ-GLhRO9zbw5LAnj7Q",
+      "external": "https://mp.weixin.qq.com/s/CRfnQ-GLhRO9zbw5LAnj7Q",
       "local": false,
       "slug": "",
       "reading": null,

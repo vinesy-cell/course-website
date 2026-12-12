@@ -692,11 +692,11 @@
     "items": [
       {
         "title": "AI 这堂课，企业越早补越划算",
-        "href": "./articles/ai-2026-12-09/",
+        "href": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
         "category": "AI进产业",
         "date": "2026-12-09",
         "excerpt": "AI 工具越来越便宜，多数企业却还用不起来——卡住的不是工具，是没人把 AI 翻译进自己的业务。先让关键岗位会用、拿小闭环清单替采购排雷，再决定买什么。工具越便宜，会用的人越值钱。",
-        "urlLabel": "站内阅读",
+        "urlLabel": "公众号原文",
         "image": "/assets/articles/ai-2026-12-09.webp"
       },
       {
@@ -759,8 +759,8 @@
         "value": "凯总聊产城"
       }
     ],
-    "note": "从 57 篇公开文章里选最新 6 篇；完整目录已按四个栏目整理，其中 23 篇可站内阅读。",
-    "total": 57
+    "note": "从 64 篇公开文章里选最新 6 篇；完整目录已按四个栏目整理，其中 26 篇可站内阅读。",
+    "total": 64
   },
   "contact": {
     "index": "12",
