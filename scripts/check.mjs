@@ -125,7 +125,7 @@ if (blank.length) {
   process.exit(1);
 }
 
-if ((data.services?.items || []).length !== 4) {
+if ((data.services?.items || []).length !== 5) {
   console.error("服务与合作应有 4 种合作方式");
   process.exit(1);
 }
