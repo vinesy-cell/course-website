@@ -136,6 +136,14 @@ CATEGORY_META = {
 
 # Short posts, previews, course promos and duplicate reposts are not part of the
 # long-form article library. Keep them in MaxNote, but do not publish them as articles.
+# 2026-12-12 修正：后台里这几条是「贴图」（item_show_type=8），不是长文，
+# 从文章库剔除，改由「活动与现场」承接。
+MOVED_TO_SCENE_TITLES = {
+    "当智力成为基础设施，我们该担心什么？",
+    "30 天搭好，此后它每天自己出报",
+    "AI，正在进入真实的企业",
+}
+
 EXCLUDED_DATES = {
     "2026-05-02",  # hashtag-only OPC post
     "2026-05-03",  # week preview
@@ -1552,8 +1560,33 @@ MOVED_SCENE_TITLES = {
     "二十二年后，我带着两个孩子回到青春出发的地方",
     "企业真正的困难，为什么总是在搬走以后才被园区知道？",
 }
-SUPPLEMENT_ITEMS = [item for item in SUPPLEMENT_ITEMS if not (item["column"] == "活动与现场" and item["title"] in MOVED_SCENE_TITLES)]
+SUPPLEMENT_ITEMS = [item for item in SUPPLEMENT_ITEMS if not (item["column"] == "活动与现场" and item["title"] in MOVED_SCENE_TITLES) and item["title"] not in MOVED_TO_SCENE_TITLES]
 SUPPLEMENT_ITEMS.extend(MOVE_TO_ARTICLES)
+
+# 上述三篇贴图，归入「活动与现场」
+SUPPLEMENT_ITEMS.extend([
+    {
+        "date": "2026-10-10",
+        "column": "活动与现场",
+        "title": "当智力成为基础设施，我们该担心什么？",
+        "summary": "今天在浙大 C9+ MBA「AI+领导力」论坛听了一下午，三位教授轮番分享；越听越觉得，AI 最容易被讲成技术话题，其实从头到尾都是人的话题。",
+        "image_key": "scene-2026-10-10",
+    },
+    {
+        "date": "2026-09-13",
+        "column": "活动与现场",
+        "title": "30 天搭好，此后它每天自己出报",
+        "summary": "上个月给一家餐饮社群从零搭了一条每日情报产线，现在每天 10:30 自己出报，不用人盯。",
+        "image_key": "scene-2026-09-13",
+    },
+    {
+        "date": "2026-09-06",
+        "column": "活动与现场",
+        "title": "AI，正在进入真实的企业",
+        "summary": "2026 企业 AI 发展大会上听了十几个分享，也在展区看了不同企业怎样用 AI：订单、语音、图片、微信，已经落在具体流程里。",
+        "image_key": "scene-2026-09-06",
+    },
+])
 
 # 公众号实际发布日期与归档日不一致时，以公众号为准。
 DATE_OVERRIDES = {
@@ -2032,6 +2065,9 @@ def load_canonical_items() -> list[dict]:
             published = str(meta.get("published_at") or stub.stem[:10]).strip()
             if published in EXCLUDED_DATES:
                 print(f"skip excluded: {published} {title}")
+                continue
+            if title.strip() in MOVED_TO_SCENE_TITLES:
+                print(f"skip moved-to-scene: {published} {title}")
                 continue
             url_match = re.search(r"https?://mp\.weixin\.qq\.com/s[^\s\)\"'|]+", text)
             summary = parse_one_line(text) or fallback_summary(text)

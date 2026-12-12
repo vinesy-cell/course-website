@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "活动与现场",
-    "description": "李凯思考笔记的 141 条活动与现场记录。",
+    "description": "李凯思考笔记的 144 条活动与现场记录。",
     "updated": "2026-12-12",
-    "count": 141
+    "count": 144
   },
   "categories": [
     {
@@ -13,7 +13,7 @@
       "short": "在会议、走访和现场里留下的判断",
       "description": "活动、走访、随笔与日常贴图。不是正式长文，是判断在真实现场里长出来的过程。",
       "color": "#5b4a8a",
-      "count": 141
+      "count": 144
     }
   ],
   "items": [
@@ -154,6 +154,23 @@
       "linkType": "wechat"
     },
     {
+      "title": "当智力成为基础设施，我们该担心什么？",
+      "cardTitle": "当智力成为基础设施，我们该担心什么？",
+      "subtitle": "",
+      "date": "2026-10-10",
+      "category": "活动与现场",
+      "categoryId": "scene",
+      "summary": "今天在浙大 C9+ MBA「AI+领导力」论坛听了一下午，三位教授轮番分享；越听越觉得，AI 最容易被讲成技术话题，其实从头到尾都是人的话题。",
+      "path": "https://mp.weixin.qq.com/s/Jx77_rWa8FK2CE1xKYRyaw",
+      "external": "https://mp.weixin.qq.com/s/Jx77_rWa8FK2CE1xKYRyaw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "scene-2026-10-10",
+      "image": "/assets/articles/scene-2026-10-10.webp",
+      "linkType": "wechat"
+    },
+    {
       "title": "盛世华诞，向未来出发",
       "cardTitle": "盛世华诞，向未来出发",
       "subtitle": "",
@@ -171,6 +188,23 @@
       "linkType": "wechat"
     },
     {
+      "title": "30 天搭好，此后它每天自己出报",
+      "cardTitle": "30 天搭好，此后它每天自己出报",
+      "subtitle": "",
+      "date": "2026-09-13",
+      "category": "活动与现场",
+      "categoryId": "scene",
+      "summary": "上个月给一家餐饮社群从零搭了一条每日情报产线，现在每天 10:30 自己出报，不用人盯。",
+      "path": "https://mp.weixin.qq.com/s/AFKA8M8MrPP1D1fld_BtfQ",
+      "external": "https://mp.weixin.qq.com/s/AFKA8M8MrPP1D1fld_BtfQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "scene-2026-09-13",
+      "image": "/assets/articles/scene-2026-09-13.webp",
+      "linkType": "wechat"
+    },
+    {
       "title": "老师教给我们的，不只是答案",
       "cardTitle": "老师教给我们的，不只是答案",
       "subtitle": "",
@@ -185,6 +219,23 @@
       "reading": null,
       "imageKey": "scene-2026-09-10",
       "image": "/assets/articles/scene-2026-09-10.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "AI，正在进入真实的企业",
+      "cardTitle": "AI，正在进入真实的企业",
+      "subtitle": "",
+      "date": "2026-09-06",
+      "category": "活动与现场",
+      "categoryId": "scene",
+      "summary": "2026 企业 AI 发展大会上听了十几个分享，也在展区看了不同企业怎样用 AI：订单、语音、图片、微信，已经落在具体流程里。",
+      "path": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg",
+      "external": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "scene-2026-09-06",
+      "image": "/assets/articles/scene-2026-09-06.webp",
       "linkType": "wechat"
     },
     {
