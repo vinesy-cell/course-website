@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-12",
-  "version": "20261212-kz49",
+  "version": "20261212-opc2",
   "decks": [
     {
       "slug": "ai-real-work",
@@ -45,6 +45,21 @@
       "htmlPreview": "decks/china-ai-real-work-kz/html-preview/?v=20261212-kz49",
       "htmlPreviewLabel": "HTML 版（49 页）",
       "htmlPreviewNote": "可选中文字 · 电脑手机都能翻页",
+      "primary": "html"
+    },
+    {
+      "slug": "alibaba-opc-community",
+      "version": "20261212-opc2",
+      "title": "阿里巴巴创业社区，助力 OPC 创新创业 @ 商学院 OPC 浙江站",
+      "subtitle": "OPC 浙江站第二期 · 阿里创业社区介绍",
+      "category": "企业交流",
+      "date": "2026-11-08",
+      "description": "阿里创业社区的城市布局、一站式服务、社群生态与社区体验：一份 2 页的图片型介绍课件。",
+      "slides": 2,
+      "cover": "decks/alibaba-opc-community/cover.webp",
+      "htmlPreview": "decks/alibaba-opc-community/html-preview/?v=20261212-opc2",
+      "htmlPreviewLabel": "HTML 版（2 页）",
+      "htmlPreviewNote": "图片型源文件 · 整页图",
       "primary": "html"
     },
     {
