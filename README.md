@@ -80,6 +80,8 @@ python3 scripts/import-lecture.py \
 - 更新课件图片后，把 `decks.json` 里的 `version` 改一下，列表封面和放映器会带新版本号，避免浏览器继续用旧图。
 
 - 访问密码保存在服务器 `/etc/nginx/.htpasswd-micangai`，不在仓库里。
+- 正式域名 `lkaiopc.com` 由 GitHub Pages 托管，不能使用 Nginx Basic Auth；`public/lectures/library/auth.js` 在浏览器端提供统一入口密码，覆盖课件库、放映器和每套 HTML 课件。密码与 IP 站一致，页面只保存 PBKDF2 校验值，不出现明文。
+- 这层前端门禁能挡住正常入口和直接打开的课件链接，但不能阻止有人抓取静态 HTML/图片资源；需要防止资源被抓取时，应走 IP 站或独立的受保护域名。修改入口密码时，同时更新 Nginx 的 `.htpasswd-micangai` 和 `auth.js` 里的 `SALT`/`EXPECTED`。
 
 ### PDF 版课件
 
