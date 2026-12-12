@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11",
-  "version": "20261211-html15",
+  "updated": "2026-12-12",
+  "version": "20261212-phd8",
   "decks": [
     {
       "slug": "ai-real-work",
@@ -29,6 +29,21 @@
       "htmlPreview": "decks/ai-course-overview/html-preview/?v=20261211-html9",
       "htmlPreviewLabel": "HTML 版（9 页）",
       "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底"
+    },
+    {
+      "slug": "phd-policy-park",
+      "version": "20261212-phd8",
+      "title": "博士生科研项目如何借力政策与园区资源完成落地",
+      "subtitle": "从技术课题到产业承接的资源路径",
+      "category": "现场分享",
+      "date": "2026-05-26",
+      "description": "面向博士生项目，拆解政策、园区、场景和承接平台的资源路径。",
+      "slides": 8,
+      "cover": "decks/phd-policy-park/cover.webp",
+      "htmlPreview": "decks/phd-policy-park/html-preview/?v=20261212-phd8",
+      "htmlPreviewLabel": "HTML 版（8 页）",
+      "htmlPreviewNote": "7 页文字可改 · 第 2 页图片版",
+      "primary": "html"
     }
   ]
 }

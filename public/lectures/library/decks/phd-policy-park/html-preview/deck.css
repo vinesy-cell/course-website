@@ -1,0 +1,312 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("./fonts/NotoSansSC-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("./fonts/NotoSansSC-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("./fonts/NotoSerifSC-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.slide-bg .canvas { background: transparent; }
+.slide-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.slide-bg .shape.text { z-index: 3; }
+.slide-fallback .fallback-img { object-fit: cover; }
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("./fonts/NotoSerifSC-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b1b2b;
+  --paper: #ffffff;
+  --bar: #07121f;
+  --bar-line: rgba(255, 255, 255, 0.12);
+  --orange: #e86a17;
+  --muted: #8fa3b8;
+  --slide-bg: #072a56;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #050b12;
+}
+
+body {
+  color: #e9f1f8;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.deck-app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: #050b12;
+}
+
+.deck-bar {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: 0 0 auto;
+  min-height: 64px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--bar-line);
+  background: var(--bar);
+}
+
+.deck-back {
+  color: #a9bdd0;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.deck-back:hover { color: #fff; }
+
+.deck-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  margin-right: auto;
+  padding-left: 22px;
+}
+.deck-title strong {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.deck-title span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+.deck-tools button {
+  min-width: 36px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #dce9f5;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.deck-tools button:hover { border-color: rgba(255, 255, 255, 0.36); background: rgba(255, 255, 255, 0.12); }
+.deck-tools button:active { transform: translateY(1px); }
+.deck-full { min-width: 62px !important; }
+.deck-counter {
+  min-width: 56px;
+  color: #c6d7e6;
+  font-family: Inter, "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.deck-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0d2033 0%, #050b12 72%);
+  transition: background-color 220ms ease;
+}
+
+.slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--deck-scale, 0.5));
+  transform-origin: center center;
+  background: var(--paper);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
+}
+.slide.is-active { display: block; }
+.slide.slide-dark { background: var(--slide-bg); }
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  background: inherit;
+}
+
+.shape { position: absolute; }
+.photo-frame {
+  overflow: hidden;
+  pointer-events: none;
+}
+.photo-frame img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+.shape.block, .shape.line { pointer-events: none; }
+
+.slide-fallback .canvas { background: #fff; }
+.fallback-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.shape.text {
+  z-index: 3;
+  overflow: visible;
+  color: #1f2937;
+}
+.shape.text p { margin: 0; }
+.latin {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.deck-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 8px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #71879b;
+  font-family: Inter, "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* 全屏：只保留幻灯片。 */
+.deck-app.is-fullscreen .deck-bar,
+.deck-app.is-fullscreen .deck-foot {
+  display: none;
+}
+.deck-app.is-fullscreen .deck-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--slide-bg) !important;
+  background-image: none !important;
+  transition: none;
+}
+.deck-app.is-fullscreen .slide {
+  box-shadow: none;
+}
+
+.deck-exit {
+  position: fixed;
+  z-index: 60;
+  top: 14px;
+  right: 16px;
+  display: none;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(6, 18, 30, 0.72);
+  color: #fff;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.deck-app.is-fullscreen .deck-exit {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.deck-app.is-fullscreen .deck-exit.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  .deck-bar { min-height: 58px; padding: 9px 12px; gap: 10px; }
+  .deck-title { padding-left: 0; }
+  .deck-title span { display: none; }
+  .deck-title strong { font-size: 12px; }
+  .deck-tools { gap: 4px; }
+  .deck-tools button { min-width: 31px; height: 31px; padding: 0 8px; font-size: 12px; }
+  .deck-counter { min-width: 42px; font-size: 10px; }
+  .deck-full { min-width: 52px !important; }
+  .deck-foot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .deck-stage { transition: none; }
+}

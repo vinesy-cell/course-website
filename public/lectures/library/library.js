@@ -27,9 +27,12 @@
         escapeHtml(deck.htmlPreviewLabel || 'HTML 版预览') +
         '<span>' + escapeHtml(deck.htmlPreviewNote || '文字可改 · 先看保真度') + '</span><b>→</b></a>'
       : "";
+    var mainHref = deck.primary === 'html' && deck.htmlPreview
+      ? './' + escapeHtml(deck.htmlPreview)
+      : './viewer.html?deck=' + encodeURIComponent(deck.slug);
     return [
       '<article class="deck-card">',
-      '  <a class="deck-card-main" href="./viewer.html?deck=' + encodeURIComponent(deck.slug) + '">',
+      '  <a class="deck-card-main" href="' + mainHref + '">',
       '    <div class="deck-cover">',
       '      <img src="./' + escapeHtml(deck.cover + "?v=" + version) + '" alt="' + escapeHtml(deck.title) + ' 封面" loading="lazy" width="1280" height="720">',
       deck.category ? '<span class="deck-category">' + escapeHtml(deck.category) + "</span>" : "",
