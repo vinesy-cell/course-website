@@ -64,7 +64,10 @@ def collect_page(page: fitz.Page) -> tuple[list[dict], list[tuple[float, float, 
             elif first_color.upper() in {"#FFFFFF", "#FF6A00", "#FF0000"}:
                 family = "Noto Sans SC"
                 weight = 700
-            elif max_size >= 10.5 and len(line_text) <= 20:
+            elif first_color.upper() == "#003F88" and max_size >= 10.5 and len(line_text) <= 24:
+                family = "Noto Sans SC"
+                weight = 700
+            elif first_color.upper() == "#0F2346" and max_size >= 10.5 and len(line_text) <= 14:
                 family = "Noto Sans SC"
                 weight = 700
             else:
