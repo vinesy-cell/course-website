@@ -350,6 +350,23 @@ def load_link_overrides() -> dict[tuple[str, str], str]:
 LINK_OVERRIDES = load_link_overrides()
 
 
+def load_title_link_overrides() -> dict[tuple[str, str, str], str]:
+    """同日同栏目的多篇，用“日期|栏目|标题”精确登记。"""
+    if not LINKS_FILE.exists():
+        return {}
+    data = json.loads(LINKS_FILE.read_text(encoding="utf-8"))
+    out: dict[tuple[str, str, str], str] = {}
+    for key, url in (data.get("links") or {}).items():
+        parts = [part.strip() for part in key.split("|")]
+        if len(parts) != 3 or not isinstance(url, str) or not url.startswith("http"):
+            continue
+        out[(parts[0], canonical_column(parts[1]), parts[2])] = url.strip()
+    return out
+
+
+TITLE_LINK_OVERRIDES = load_title_link_overrides()
+
+
 def esc(value: object) -> str:
     return html.escape(str(value or ""), quote=False)
 
@@ -872,6 +889,9 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
                 print(f"missing draft: {draft}")
 
         override = LINK_OVERRIDES.get((row["date"], column))
+        for (odate, ocolumn, otitle), olink in TITLE_LINK_OVERRIDES.items():
+            if odate == row["date"] and ocolumn == column and row["title"].startswith(otitle):
+                override = olink
         if override:
             local = False
             reading = None
@@ -1005,10 +1025,10 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <body class="articles-page">
 {header_html("../")}
 <main class="articles-main">
-<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的文章。按四条长期主线整理，不追热点堆量；能拿到完整原稿的，做成站内存档，暂时只有公众号链接的，也保留原文入口。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{local_count:02d}</strong><span>篇站内全文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的文章。按四条长期主线整理，不追热点堆量；每篇都直接跳到公众号原文，读到的是最初发布的样子。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{external_count}</strong><span>篇公众号原文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
 <section class="articles-categories" aria-label="文章栏目">{cat_cards}</section>
-<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · {local_count} 篇站内全文 · {external_count} 篇公众号原文</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
-<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」。站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
+<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · 全部跳转公众号原文</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
+<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」。站内只做索引，正文以公众号发布版为准。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
 </main>
 {footer_html("../")}
 <script>
@@ -1115,7 +1135,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理，和公众号发布版可能存在个别编辑差异；引用和数据以发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内只做索引，正文以公众号发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
 </body></html>'''
