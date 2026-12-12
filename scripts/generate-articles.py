@@ -2270,7 +2270,7 @@ def scene_card_html(item: dict, index: int) -> str:
     href_attr = attr(href or item["image"])
     summary_html = f'<p>{esc(item["summary"])}</p>' if item.get("summary") else ""
     return f'''<a class="scene-card" href="{href_attr}" target="_blank" rel="noopener" data-index="{index}">
-  <div class="scene-card-media"><img src="{attr(item["image"])}" alt="" width="1680" height="720" loading="lazy" decoding="async" /></div>
+  <div class="scene-card-media"><img src="{attr(item["image"])}" alt="" width="1080" height="1440" loading="lazy" decoding="async" /></div>
   <div class="scene-card-body">
   <div class="scene-card-top"><time datetime="{attr(item["date"])}">{esc(item["date"].replace("-", "."))}</time><span class="scene-kind">{label} <span aria-hidden="true">↗</span></span></div>
   <h3>{esc(item.get("cardTitle", item["title"]))}</h3>
