@@ -13,3 +13,11 @@ tmp/
 .tmp/
 
 .subset-text.txt
+
+# 原始素材：不进仓库，避免部署包和 git 历史被大图撑大
+_raw/
+*.psd
+*.ai
+*.sketch
+*.mov
+*.mp4
