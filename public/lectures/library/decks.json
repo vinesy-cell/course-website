@@ -1,26 +1,27 @@
 {
   "updated": "2026-12-12",
-  "version": "20261212-phd8",
+  "version": "20261212-grid1",
   "decks": [
     {
       "slug": "ai-real-work",
       "version": "20261211-html15",
       "title": "AI 进入真实工作 @ 意煌控股",
-      "subtitle": "李凯的 AI 应用课 · 企业交流版",
-      "category": "企业交流课件",
+      "subtitle": "意煌控股企业交流版",
+      "category": "企业交流",
       "date": "2026-12-11",
       "description": "从 AI 能接的活，到四步落地与共创：一份 15 页的企业交流课件。",
       "slides": 15,
       "cover": "decks/ai-real-work/cover.webp",
       "htmlPreview": "decks/ai-real-work/html-preview/?v=20261211-html15",
       "htmlPreviewLabel": "HTML 版（15 页）",
-      "htmlPreviewNote": "文字可改 · 电脑手机都能翻页"
+      "htmlPreviewNote": "文字可改 · 电脑手机都能翻页",
+      "primary": "html"
     },
     {
       "slug": "ai-course-overview",
       "version": "20261211-html9",
       "title": "让 AI 进入真实工作 @ 又见深研",
-      "subtitle": "李凯的 AI 应用课 · 讲师课程介绍",
+      "subtitle": "又见深研课程介绍版",
       "category": "讲师课程介绍",
       "date": "2026-12-04",
       "description": "AI 趋势、办公提效、产业运营：六门课，三个入口。",
@@ -28,14 +29,15 @@
       "cover": "decks/ai-course-overview/cover.webp",
       "htmlPreview": "decks/ai-course-overview/html-preview/?v=20261211-html9",
       "htmlPreviewLabel": "HTML 版（9 页）",
-      "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底"
+      "htmlPreviewNote": "8 页文字可改 · 第 2 页图片兜底",
+      "primary": "html"
     },
     {
       "slug": "phd-policy-park",
       "version": "20261212-phd8",
-      "title": "博士生科研项目如何借力政策与园区资源完成落地",
-      "subtitle": "从技术课题到产业承接的资源路径",
-      "category": "现场分享",
+      "title": "博士生项目如何借力政策与园区资源完成落地 @ 浙江大学博士生会",
+      "subtitle": "从技术课题到产业承接",
+      "category": "高校现场分享",
       "date": "2026-05-26",
       "description": "面向博士生项目，拆解政策、园区、场景和承接平台的资源路径。",
       "slides": 8,
