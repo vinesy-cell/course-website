@@ -18,7 +18,7 @@
 content/site-data.json     全站内容单一事实源
 content/articles.json      文章库公开数据（截至 2026-12-05 为 55 篇，含 21 篇站内全文、55 张独立配图；之后随归档增长）
 src/articles/              /articles/ 文章库与站内文章页
-src/podcast/               /podcast/ 播客《凯总聊产城》索引页（不嵌播放器，跳转喜马拉雅）
+src/podcast/               /podcast/ 播客《凯总聊产城》索引页（站内可播放，音频由喜马拉雅托管）
 src/assets/articles/       文章配图（21:9 WebP，按文章 slug 命名；缺图时自动生成品牌封面）
 scripts/generate-articles.py  从 MaxNote 公众号归档生成文章库
 scripts/import-article-images.py  从 MaxNote 归档导入并统一文章配图
@@ -52,7 +52,7 @@ npm run robot          # 启动本地网站后台（4174）
 - 首页：`src/index.html` + `src/main.js` + `src/styles.css`
 - 文章库：`content/articles.json` + `src/articles/`；源稿更新后运行 `npm run articles:generate`
 - 关于页：`src/about/index.html` + `src/knowledge.css`
-- 播客页：`src/podcast/` + `src/knowledge.css`；节目托管在喜马拉雅，站内只做索引与跳转，单集列表更新时改 `src/podcast/index.html` 并同步 `scripts/generate-articles.py` 的 sitemap 列表
+- 播客页：`src/podcast/` + `src/knowledge.css`；节目托管在喜马拉雅，站内播放器直接拉取音频，单集列表更新时改 `src/podcast/index.html` 并同步 `scripts/generate-articles.py` 的 sitemap 列表。当前站内嵌入最近 10 期；更多节目走喜马拉雅专辑页。`podcast.js` 在音频地址失效时，会调用 `revision/play/tracks` 接口换源。
 - 案例库：`src/cases/` + `src/cases/cases.css`
 - 研究页：`src/research/`
 - 工作台（内部保留，不对外链接）：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
