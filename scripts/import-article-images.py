@@ -32,6 +32,9 @@ GENERATED = Path("/tmp/article-covers")
 TARGET = (1680, 720)
 QUALITY = 84
 
+# 已人工定稿、不希望被归档配图覆盖的封面（键为文章图片 slug）。
+KEEP = {"ai-2026-12-09"}
+
 # Existing article artwork in the MaxNote archive. Keyed by (published date,
 # category id). The two 2026-03-30 park essays are handled by title below.
 SOURCES = {
@@ -75,7 +78,6 @@ SOURCES = {
     ("2026-08-21", "ai"): "116_已发布归档_2026-08_四大栏目周包_第34周/92_配图_03_AI知识库答案反馈/01-main-visual.png",
     ("2026-09-27", "park"): "121_已发布归档_2026-09_三个人的小工厂单篇_正文与配图/01-main-small-factory-network.png",
     ("2026-12-02", "city"): "128_已发布归档_2026-12_单篇_十五五底牌_正文与配图/91_配图/01-封面-政务中心.jpg",
-    ("2026-12-09", "ai"): "129_已发布归档_2026-12_单篇_AI这堂课_正文与配图/配图/01-两种卡法.jpg",
 }
 
 TITLE_KEYS = {
@@ -115,6 +117,10 @@ def main() -> None:
     missing: list[str] = []
     for item in data["items"]:
         key = image_key(item)
+        # 手工定稿的封面不参与自动导入，避免每次重跑把定稿换掉。
+        if key in KEEP and (OUT / f"{key}.webp").exists():
+            print(f"{key} keep manual cover")
+            continue
         source = MAXNOTE / SOURCES[(item["date"], item["categoryId"])] if (item["date"], item["categoryId"]) in SOURCES else None
         if source is None:
             generated = GENERATED / f"{key}.png"
