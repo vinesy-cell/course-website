@@ -695,15 +695,6 @@
     "intro": "产业园下半场、AI进产业、城市产业笔记、OPC与学习转型四条线持续写，活动与现场记录判断长出来的过程。",
     "items": [
       {
-        "title": "聚力国产化·同芯向未来",
-        "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486134&idx=1&sn=46c698aa9b69df2f7b6cb241449ce1c7&chksm=f4c974b8c3befdaedde5d4e95fe86eafec4cd718c1d8fde92f9eba533d93074bd780c104154a",
-        "category": "活动与现场",
-        "date": "2026-12-12",
-        "excerpt": "12 月 11 日，杭州临平。DPU 国产化之路 2026 发展大会暨首颗全国产化 DPU 芯片点亮仪式，主题是「聚力国产化，同芯向未来」。 全场最激动的一刻就是芯片被点亮。首颗全国产化 DPU 芯片在大屏上亮起，前后几秒。就这几秒，行业等了很多年。 国产 DPU 从「能不能做出来」，到「完全自研做出来了」。芯片这行认死理：流片、点亮、…",
-        "urlLabel": "公众号原文",
-        "image": "/assets/articles/scene-2026-12-12.webp"
-      },
-      {
         "title": "AI 这堂课，企业越早补越划算",
         "href": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
         "category": "AI进产业",
@@ -722,24 +713,6 @@
         "image": "/assets/articles/city-2026-12-02.webp"
       },
       {
-        "title": "会长们问的最多的是怎么把 AI 用起来",
-        "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486077&idx=1&sn=b9675c4b6631f413f781ea397a5e1902&chksm=f4c97473c3befd6582449b24766b2a8b8efbf5eb0501f40a6ce403ccb12b8778068a9d65dd2c",
-        "category": "活动与现场",
-        "date": "2026-11-30",
-        "excerpt": "作为临平区小创联盟的特聘专家，周日下午受邀为联盟的会长单位的负责人作了一场 AI 落地的分享。虽说是我分享，其实我也收获了满满的真问题！ 最触动我的还是企业家们的状态，周日下午加班学习！大家不只是来听听概念，而是问题一个接一个：这个我们园区能不能做、成本多少、我们一线的同事学得会吗？有没有适合宝妈创业，视频自动剪辑后去重入库的 AI 产…",
-        "urlLabel": "公众号原文",
-        "image": "/assets/articles/scene-2026-11-30.webp"
-      },
-      {
-        "title": "走进太希智能｜外骨骼，AI 赋能人的行动",
-        "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486066&idx=1&sn=80de067b6f3c258354da8c76ce6c30f1&chksm=f4c9747cc3befd6a5d495b5dc9f78b1431e0b8e7db8e5cd7f329e249012a42d7bcdf7a762eb7",
-        "category": "活动与现场",
-        "date": "2026-11-28",
-        "excerpt": "下午如期跟随浙大 MBA 创业俱乐部走进太希智能 TRANSITX 总部，一场很有收获的硬科技参访。 太希走的是人体物理 AI，有清晰的三步发展路径：先识别基础人体运动，再做到千人千面的适配，最后融合环境感知，实现人与机器的协同。和我们日常看到的大模型 AI 不一样，它不是停留在文字对话里，而是落地在硬件之上，跟着人的步伐同步发力。 很…",
-        "urlLabel": "公众号原文",
-        "image": "/assets/articles/scene-2026-11-28.webp"
-      },
-      {
         "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
         "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
         "category": "AI进产业",
@@ -747,6 +720,33 @@
         "excerpt": "模型越来越容易获得，应用出海更考验行业经验的可复制程度、本地交付成本，以及客户关系由谁掌握。",
         "urlLabel": "公众号原文",
         "image": "/assets/articles/ai-2026-11-25.webp"
+      },
+      {
+        "title": "FDE 做到最后，为什么还得把本事留在企业里？",
+        "href": "https://mp.weixin.qq.com/s/CIUTYLf5W_6SBghgjifGjQ",
+        "category": "AI进产业",
+        "date": "2026-11-18",
+        "excerpt": "外部 FDE 可以长期提供技术支持，但企业需要在真实项目里培养能讲清业务问题、组织试验并判断结果的骨干，使这套本事留在内部而不只留在顾问手里。",
+        "urlLabel": "公众号原文",
+        "image": "/assets/articles/ai-2026-11-18.webp"
+      },
+      {
+        "title": "AI 工具陆续上线，谁来决定哪些应当退出？",
+        "href": "https://mp.weixin.qq.com/s/LUtJYLMS3pYBzDvVtxOmIw",
+        "category": "AI进产业",
+        "date": "2026-11-11",
+        "excerpt": "AI 工具从试验走向正式使用，不能以「做出来了」或「有人打开」作为留用依据；企业需要同时确认它是否减少原有工作、谁负责长期维护，以及停用时如何完成业务交接。",
+        "urlLabel": "公众号原文",
+        "image": "/assets/articles/ai-2026-11-11.webp"
+      },
+      {
+        "title": "中国企业到越南，真正要重建的是什么？",
+        "href": "https://mp.weixin.qq.com/s/xlq9XpPON_7klivNyzBs3Q",
+        "category": "城市产业笔记",
+        "date": "2026-11-04",
+        "excerpt": "出海不只是把设备、厂房和成本搬到海外，而是在当地重建规则、关系与组织三层协同能力；商会和园区是必要但不充分的两套基础设施。",
+        "urlLabel": "公众号原文",
+        "image": "/assets/articles/city-2026-11-04.webp"
       }
     ],
     "channels": [
@@ -763,8 +763,8 @@
         "value": "凯总聊产城"
       }
     ],
-    "note": "从 231 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 0 篇可站内阅读。",
-    "total": 231
+    "note": "从 80 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 0 篇可站内阅读。",
+    "total": 80
   },
   "contact": {
     "index": "12",

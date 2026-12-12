@@ -39,6 +39,8 @@ ARCHIVE_INDEX = MAXNOTE / "03_已发布归档" / "00_Index.md"
 SITE_DATA = ROOT / "content" / "site-data.json"
 OUT_JSON = ROOT / "content" / "articles.json"
 OUT_DIR = ROOT / "src" / "articles"
+SCENES_JSON = ROOT / "content" / "scenes.json"
+SCENES_DIR = ROOT / "src" / "scenes"
 SITE_URL = "https://www.micangai.com"
 TODAY = date.today().isoformat()
 
@@ -1900,6 +1902,7 @@ def header_html(prefix: str, current: str = "articles") -> str:
         ("index", "首页", f"{prefix}index.html"),
         ("about", "关于李凯", f"{prefix}about/"),
         ("articles", "文章", f"{prefix}articles/"),
+        ("scenes", "活动与现场", f"{prefix}scenes/"),
         ("cases", "案例库", f"{prefix}cases/"),
         ("external", "企业外部操作系统", f"{prefix}research/external-operating-system/"),
         ("pnl", "园区运营损益表", f"{prefix}research/operating-pnl/"),
@@ -2195,7 +2198,7 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
         }
         for item in items
     ]
-    description = f"李凯思考笔记的 {total} 篇公开文章，按产业园下半场、AI进产业、城市产业笔记、OPC与学习转型、活动与现场五栏整理。"
+    description = f"李凯思考笔记的 {total} 篇公开文章，按产业园下半场、AI进产业、城市产业笔记、OPC与学习转型四栏整理。"
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -2208,10 +2211,10 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <body class="articles-page">
 {header_html("../")}
 <main class="articles-main">
-<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的文章和现场记录。按长期栏目整理，不追热点堆量；图文直接跳到公众号原文，图片消息在站内看大图。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>05</strong><span>个长期栏目</span></div><div><strong>{external_count}</strong><span>篇公众号原文</span></div></div></div><div class="articles-hero-mark"><strong>05</strong><span>条线，<br>持续写。</span></div></div></section>
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的长文，按四个长期栏目整理，不追热点堆量。每篇都直接跳到公众号原文。会议、走访和日常贴图另放在<a href="../scenes/">活动与现场</a>。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{external_count}</strong><span>篇公众号原文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
 <section class="articles-categories" aria-label="文章栏目">{cat_cards}</section>
-<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · 图文跳转公众号原文，图片消息站内看大图</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
-<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」。站内只做索引，正文以公众号发布版为准。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
+<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · 全部跳转公众号原文</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
+<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」，站内只做索引，正文以公众号发布版为准。活动现场另有一页：<a href="../scenes/">活动与现场</a>。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
 </main>
 {footer_html("../")}
 <script>
@@ -2257,6 +2260,74 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
   apply();
 }})();
 </script>
+</body></html>'''
+
+
+def scene_card_html(item: dict, index: int) -> str:
+    is_image = item.get("linkType") == "image"
+    href = item["image"] if is_image else item["external"]
+    label = "看大图" if is_image else "原文"
+    href_attr = attr(href or item["image"])
+    summary_html = f'<p>{esc(item["summary"])}</p>' if item.get("summary") else ""
+    return f'''<a class="scene-card" href="{href_attr}" target="_blank" rel="noopener" data-index="{index}">
+  <div class="scene-card-media"><img src="{attr(item["image"])}" alt="" width="1680" height="720" loading="lazy" decoding="async" /></div>
+  <div class="scene-card-body">
+  <div class="scene-card-top"><time datetime="{attr(item["date"])}">{esc(item["date"].replace("-", "."))}</time><span class="scene-kind">{label} <span aria-hidden="true">↗</span></span></div>
+  <h3>{esc(item.get("cardTitle", item["title"]))}</h3>
+  {summary_html}
+  </div>
+</a>'''
+
+
+def scene_hub_html(items: list[dict]) -> str:
+    total = len(items)
+    photo_count = sum(1 for item in items if item.get("linkType") == "image")
+    groups: dict[str, list[dict]] = {}
+    for item in items:
+        groups.setdefault(item["date"][:7], []).append(item)
+    blocks = []
+    index = 0
+    for month in sorted(groups, reverse=True):
+        rows = groups[month]
+        year, mm = month.split("-")
+        cards = []
+        for item in rows:
+            cards.append(scene_card_html(item, index))
+            index += 1
+        blocks.append(
+            f'''<section class="scene-month" aria-label="{year}年{int(mm)}月">
+  <div class="scene-month-head"><h2>{year}<span>·</span>{mm}</h2><p>{len(rows)} 条记录</p></div>
+  <div class="scene-grid">{"".join(cards)}</div>
+</section>'''
+        )
+    timeline = "\n".join(blocks)
+    items_ld = [
+        {
+            "@type": "ImageObject" if item.get("linkType") == "image" else "Article",
+            "name": item["title"],
+            "url": f"{SITE_URL}{item['image']}" if item.get("linkType") == "image" else item["external"],
+            "datePublished": item["date"],
+        }
+        for item in items
+    ]
+    description = f"李凯思考笔记的活动与现场记录，共 {total} 条：会议、走访、沙龙、随笔与日常贴图，按时间倒序。"
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>活动与现场｜{total} 条记录 · 李凯思考笔记</title><link rel="canonical" href="{SITE_URL}/scenes/"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="活动与现场｜{total} 条记录">
+<meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/scenes/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "活动与现场", "description": description, "url": f"{SITE_URL}/scenes/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../articles/articles.css"></head>
+<body class="articles-page scene-page">
+{header_html("../", "scenes")}
+<main class="articles-main">
+<section class="scene-hero"><div class="scene-hero-inner"><p class="articles-kicker">李凯思考笔记 · 活动与现场</p><h1>现场先发生，<br><span>判断才写得出来。</span></h1><p class="scene-deck">会议、走访、沙龙、随笔，还有日常贴图。这里是记录，不是成稿：先把当时看到的留住，正式的判断再写进文章。</p><div class="scene-stats"><div><strong>{total}</strong><span>条现场记录</span></div><div><strong>{photo_count}</strong><span>张原图记录</span></div><div><strong>{len(groups)}</strong><span>个月连续记录</span></div></div></div></section>
+<section class="scene-timeline">{timeline}</section>
+<section class="articles-note"><p><strong>另有一处</strong>成篇的判断在<a href="../articles/">文章库</a>，按产业园、AI 进产业、城市与 OPC 四栏放着。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
+</main>
+{footer_html("../")}
 </body></html>'''
 
 
@@ -2373,20 +2444,48 @@ def main() -> None:
             }
         )
 
-    local_count = sum(1 for item in items if item["local"])
+    writing_items = [item for item in items if item["category"] != "活动与现场"]
+    scene_items = [item for item in items if item["category"] == "活动与现场"]
+    writing_categories = [cat for cat in categories if cat["id"] != "scene"]
+    for cat in writing_categories:
+        cat["count"] = sum(1 for item in writing_items if item["category"] == cat["name"])
+    scene_categories = [cat for cat in categories if cat["id"] == "scene"]
+    for cat in scene_categories:
+        cat["count"] = len(scene_items)
+
+    local_count = sum(1 for item in writing_items if item["local"])
     OUT_JSON.write_text(
         json.dumps(
             {
                 "meta": {
                     "title": "文章库",
-                    "description": f"李凯思考笔记的 {len(items)} 篇公开文章，按五个栏目整理。",
+                    "description": f"李凯思考笔记的 {len(writing_items)} 篇公开文章，按四个长期栏目整理。",
                     "updated": TODAY,
-                    "count": len(items),
+                    "count": len(writing_items),
                     "localCount": local_count,
-                    "externalCount": len(items) - local_count,
+                    "externalCount": len(writing_items) - local_count,
                 },
-                "categories": categories,
-                "items": [article_json(item) for item in items],
+                "categories": writing_categories,
+                "items": [article_json(item) for item in writing_items],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    SCENES_JSON.write_text(
+        json.dumps(
+            {
+                "meta": {
+                    "title": "活动与现场",
+                    "description": f"李凯思考笔记的 {len(scene_items)} 条活动与现场记录。",
+                    "updated": TODAY,
+                    "count": len(scene_items),
+                },
+                "categories": scene_categories,
+                "items": [article_json(item) for item in scene_items],
             },
             ensure_ascii=False,
             indent=2,
@@ -2396,14 +2495,16 @@ def main() -> None:
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "index.html").write_text(hub_html(items, categories), encoding="utf-8")
-    local_items = [item for item in items if item["local"]]
+    (OUT_DIR / "index.html").write_text(hub_html(writing_items, writing_categories), encoding="utf-8")
+    SCENES_DIR.mkdir(parents=True, exist_ok=True)
+    (SCENES_DIR / "index.html").write_text(scene_hub_html(scene_items), encoding="utf-8")
+    local_items = [item for item in writing_items if item["local"]]
     for item in local_items:
         page_dir = OUT_DIR / item["slug"]
         page_dir.mkdir(parents=True, exist_ok=True)
-        (page_dir / "index.html").write_text(article_html(item, items, categories), encoding="utf-8")
+        (page_dir / "index.html").write_text(article_html(item, writing_items, writing_categories), encoding="utf-8")
 
-    sync_home_insights(items)
+    sync_home_insights(writing_items)
 
     sitemap_urls = [
         (f"{SITE_URL}/", "daily", "1.0"),
@@ -2413,6 +2514,7 @@ def main() -> None:
         (f"{SITE_URL}/research/external-operating-system/", "monthly", "0.8"),
         (f"{SITE_URL}/research/operating-pnl/", "monthly", "0.8"),
         (f"{SITE_URL}/articles/", "daily", "0.9"),
+        (f"{SITE_URL}/scenes/", "daily", "0.8"),
         (f"{SITE_URL}/podcast/", "weekly", "0.8"),
     ]
     sitemap_urls += [(f"{SITE_URL}{item['path']}", "monthly", "0.7") for item in local_items]
@@ -2432,7 +2534,7 @@ def main() -> None:
     sitemap_lines.append("</urlset>")
     (ROOT / "public" / "sitemap.xml").write_text("\n".join(sitemap_lines) + "\n", encoding="utf-8")
 
-    print(f"generated {len(items)} cards, {len(local_items)} local article pages")
+    print(f"generated {len(writing_items)} article cards + {len(scene_items)} scene records, {len(local_items)} local pages")
     print(f"local: {', '.join(item['slug'] for item in local_items)}")
 
 

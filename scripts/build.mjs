@@ -7,6 +7,7 @@ const source = path.join(projectRoot, "src");
 const publicDirectory = path.join(projectRoot, "public");
 const contentFile = path.join(projectRoot, "content", "site-data.json");
 const articlesFile = path.join(projectRoot, "content", "articles.json");
+const scenesFile = path.join(projectRoot, "content", "scenes.json");
 
 if (!fs.existsSync(contentFile)) {
   throw new Error("缺少 content/site-data.json，请先运行 npm run content:sync");
@@ -19,6 +20,9 @@ fs.cpSync(publicDirectory, dist, { recursive: true });
 fs.copyFileSync(contentFile, path.join(dist, "site-data.json"));
 if (fs.existsSync(articlesFile)) {
   fs.copyFileSync(articlesFile, path.join(dist, "articles.json"));
+}
+if (fs.existsSync(scenesFile)) {
+  fs.copyFileSync(scenesFile, path.join(dist, "scenes.json"));
 }
 fs.writeFileSync(path.join(dist, ".nojekyll"), "", "utf8");
 

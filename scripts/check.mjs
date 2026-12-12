@@ -22,6 +22,8 @@ const required = [
   "dist/articles/index.html",
   "dist/articles/articles.css",
   "dist/articles.json",
+  "dist/scenes.json",
+  "dist/scenes/index.html",
   "dist/research/external-operating-system/index.html",
   "dist/research/operating-pnl/index.html",
   "dist/robots.txt",
@@ -188,8 +190,12 @@ if (articlesData.meta?.count !== articleTotal || articleTotal < 55) {
   console.error(`文章库数量异常：应有 55 篇以上，实际 ${articleTotal} 篇`);
   process.exit(1);
 }
-if ((articlesData.categories || []).length !== 5) {
-  console.error("文章库应有 5 个栏目");
+if ((articlesData.categories || []).length !== 4) {
+  console.error("文章库应有 4 个栏目");
+  process.exit(1);
+}
+if (articleItems.some((item) => item.category === "活动与现场")) {
+  console.error("活动与现场应独立成页，不应混在文章库");
   process.exit(1);
 }
 for (const category of articlesData.categories || []) {
@@ -207,8 +213,7 @@ if (externalArticleCount < 1) {
   process.exit(1);
 }
 for (const item of articleItems) {
-  const summaryRequired = item.category !== "活动与现场";
-  if (!item.title || !item.date || !item.category || (summaryRequired && !item.summary) || !item.path) {
+  if (!item.title || !item.date || !item.category || !item.summary || !item.path) {
     console.error(`文章元数据不完整：${item.title || "(无标题)"}`);
     process.exit(1);
   }
@@ -220,12 +225,7 @@ for (const item of articleItems) {
     console.error(`文章配图文件不存在：${item.image}`);
     process.exit(1);
   }
-  if (!item.local && item.linkType === "image") {
-    if (!/^\/assets\/articles\/[a-z0-9-]+\.webp$/.test(item.path)) {
-      console.error(`图片消息应指向站内大图：${item.title}`);
-      process.exit(1);
-    }
-  } else if (item.local) {
+  if (item.local) {
     if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(item.slug)) {
       console.error(`站内文章路径不合法：${item.path}`);
       process.exit(1);
@@ -244,6 +244,52 @@ if (articleImageSet.size !== articleTotal) {
   console.error(`${articleTotal} 篇文章应各自使用不同配图`);
   process.exit(1);
 }
+
+// ─── 活动与现场 ───────────────────────────────────────
+const scenesData = JSON.parse(
+  fs.readFileSync(path.join(projectRoot, "dist", "scenes.json"), "utf8"),
+);
+const sceneItems = scenesData.items || [];
+const sceneTotal = sceneItems.length;
+if (scenesData.meta?.count !== sceneTotal || sceneTotal < 20) {
+  console.error(`活动与现场数量异常：期望 20 条以上，实际 ${sceneTotal} 条`);
+  process.exit(1);
+}
+if ((scenesData.categories || []).length !== 1 || scenesData.categories[0].count !== sceneTotal) {
+  console.error("活动与现场栏目配置不正确");
+  process.exit(1);
+}
+const missingSceneImages = sceneItems.filter(
+  (item) => !fs.existsSync(path.join(projectRoot, "dist", item.image.replace(/^\//, ""))),
+);
+if (missingSceneImages.length) {
+  console.error(`活动与现场有 ${missingSceneImages.length} 张配图缺失`);
+  process.exit(1);
+}
+for (const item of sceneItems) {
+  if (!item.title || !item.date || !item.image) {
+    console.error(`现场记录字段不完整：${item.title || "(无标题)"}`);
+    process.exit(1);
+  }
+  const okImage = item.linkType === "image" && /^\/assets\/articles\/[a-z0-9-]+\.webp$/.test(item.path);
+  const okLink = item.linkType !== "image" && /^https:\/\//.test(item.external || "");
+  if (!okImage && !okLink) {
+    console.error(`现场记录缺少有效去向：${item.title}`);
+    process.exit(1);
+  }
+}
+const sceneHub = fs.readFileSync(path.join(projectRoot, "dist", "scenes", "index.html"), "utf8");
+if ((sceneHub.match(/class="scene-card"/g) || []).length !== sceneTotal) {
+  console.error(`活动与现场页应有 ${sceneTotal} 条记录`);
+  process.exit(1);
+}
+for (const marker of ["活动与现场", "scene-timeline", "活动与现场", "文章库"]) {
+  if (!sceneHub.includes(marker)) {
+    console.error(`活动与现场页缺少：${marker}`);
+    process.exit(1);
+  }
+}
+
 const articleHub = fs.readFileSync(path.join(projectRoot, "dist", "articles", "index.html"), "utf8");
 if ((articleHub.match(/data-index="\d+"/g) || []).length !== articleTotal) {
   console.error(`文章库页面应有 ${articleTotal} 张文章卡`);
@@ -290,8 +336,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 8 + localArticleCount) {
-  console.error(`站点地图应有 ${7 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 9 + localArticleCount) {
+  console.error(`站点地图应有 ${9 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
