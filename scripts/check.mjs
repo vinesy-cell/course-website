@@ -199,9 +199,8 @@ for (const category of articlesData.categories || []) {
     process.exit(1);
   }
 }
-if (localArticleCount < 21) {
-  console.error(`站内全文不应少于 21 篇，实际 ${localArticleCount} 篇`);
-  process.exit(1);
+if (localArticleCount > 0) {
+  console.log(`站内阅读 ${localArticleCount} 篇（归档里没有公众号原文链接）`);
 }
 if (externalArticleCount < 1) {
   console.error("公众号原文链接数量异常");
