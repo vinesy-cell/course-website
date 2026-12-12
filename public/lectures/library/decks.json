@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-12",
-  "version": "20261212-opc16",
+  "version": "20261212-park13",
   "decks": [
     {
       "slug": "ai-real-work",
@@ -59,6 +59,21 @@
       "cover": "decks/ai-opc-zhejiang-2/cover.webp",
       "htmlPreview": "decks/ai-opc-zhejiang-2/html-preview/?v=20261212-opc16",
       "htmlPreviewLabel": "HTML 版（16 页）",
+      "htmlPreviewNote": "文字可改 · 电脑手机都能翻页",
+      "primary": "html"
+    },
+    {
+      "slug": "park-second-half-linping",
+      "version": "20261212-park13",
+      "title": "产业园区下半场 @ 临平区小创园区联盟",
+      "subtitle": "当企业成长逻辑改变，园区价值必须重新定义",
+      "category": "园区分享",
+      "date": "2026-06-23",
+      "description": "13 页园区运营课件：从空间供给到能力组织，企业外部操作系统与 AI 赋能路径。",
+      "slides": 13,
+      "cover": "decks/park-second-half-linping/cover.webp",
+      "htmlPreview": "decks/park-second-half-linping/html-preview/?v=20261212-park13",
+      "htmlPreviewLabel": "HTML 版（13 页）",
       "htmlPreviewNote": "文字可改 · 电脑手机都能翻页",
       "primary": "html"
     },
