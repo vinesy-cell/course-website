@@ -52,7 +52,7 @@ npm run robot          # 启动本地网站后台（4174）
 - 首页：`src/index.html` + `src/main.js` + `src/styles.css`
 - 文章库：`content/articles.json` + `src/articles/`；源稿更新后运行 `npm run articles:generate`
 - 关于页：`src/about/index.html` + `src/knowledge.css`
-- 播客页：`src/podcast/` + `src/knowledge.css`；节目托管在喜马拉雅，站内播放器直接拉取音频，单集列表更新时改 `src/podcast/index.html` 并同步 `scripts/generate-articles.py` 的 sitemap 列表。当前站内嵌入最近 10 期；更多节目走喜马拉雅专辑页。`podcast.js` 在音频地址失效时，会调用 `revision/play/tracks` 接口换源。
+- 播客页：`src/podcast/` + `src/knowledge.css`；节目托管在喜马拉雅，站内播放器直接拉取音频，单集列表更新时改 `src/podcast/index.html` 并同步 `scripts/generate-articles.py` 的 sitemap 列表。当前站内嵌入全部 62 期，按月份折叠归档；音频仍由喜马拉雅托管。`podcast.js` 在音频地址失效时，会调用 `revision/play/tracks` 接口换源。
 - 案例库：`src/cases/` + `src/cases/cases.css`
 - 研究页：`src/research/`
 - 工作台（内部保留，不对外链接）：`src/workbench/` + `src/workbench.css` + `src/workbench.js`
