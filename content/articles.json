@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "文章库",
-    "description": "李凯思考笔记的 80 篇公开文章，按四个长期栏目整理。",
+    "description": "李凯思考笔记的 88 篇公开文章，按四个长期栏目整理。",
     "updated": "2026-12-12",
-    "count": 80,
+    "count": 88,
     "localCount": 0,
-    "externalCount": 80
+    "externalCount": 88
   },
   "categories": [
     {
@@ -15,7 +15,7 @@
       "short": "园区从空间转向经营能力",
       "description": "空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。",
       "color": "#0b5cab",
-      "count": 30
+      "count": 34
     },
     {
       "name": "AI进产业",
@@ -24,7 +24,7 @@
       "short": "AI 进入业务现场之后",
       "description": "AI 进入企业真实业务现场后的分工、责任、工具治理与组织能力，不写工具清单，写落地判断。",
       "color": "#e85d00",
-      "count": 27
+      "count": 28
     },
     {
       "name": "城市产业笔记",
@@ -33,7 +33,7 @@
       "short": "城市如何形成长期产业能力",
       "description": "城市招商、产业培育、制度供给与出海。看一座城市怎样把一次试点变成下一轮产业能力。",
       "color": "#1f6fd0",
-      "count": 17
+      "count": 18
     },
     {
       "name": "OPC与学习转型",
@@ -42,7 +42,7 @@
       "short": "离开平台之后，能力如何被看见",
       "description": "一人公司、职业安全感，以及学习如何从“知道了”变成真正可用的能力。",
       "color": "#003f88",
-      "count": 6
+      "count": 8
     }
   ],
   "items": [
@@ -336,6 +336,23 @@
       "linkType": "wechat"
     },
     {
+      "title": "企业真正的困难，为什么总是在搬走以后才被园区知道？",
+      "cardTitle": "企业真正的困难，为什么总是在搬走以后才被园区知道？",
+      "subtitle": "",
+      "date": "2026-08-26",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "企业走访做得再勤，只要园区听到的始终是标准答案，招商和服务就很难看见企业下一步真正会发生什么。",
+      "path": "https://mp.weixin.qq.com/s/FwGkcm1ApVTiLrrXoE315A",
+      "external": "https://mp.weixin.qq.com/s/FwGkcm1ApVTiLrrXoE315A",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "park-2026-08-26-2",
+      "image": "/assets/articles/park-2026-08-26-2.webp",
+      "linkType": "wechat"
+    },
+    {
       "title": "AI 回答得很完整，员工为什么还是转头去问老同事？",
       "cardTitle": "AI 回答得很完整，员工为什么还是转头去问老同事？",
       "subtitle": "",
@@ -520,6 +537,23 @@
       "reading": null,
       "imageKey": "",
       "image": "/assets/articles/ai-2026-07-31.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "二十二年后，我带着两个孩子回到青春出发的地方",
+      "cardTitle": "二十二年后，我带着两个孩子回到青春出发的地方",
+      "subtitle": "",
+      "date": "2026-07-29",
+      "category": "OPC与学习转型",
+      "categoryId": "opc",
+      "summary": "二十二年前出发的地方，如今带着两个孩子重新走一遍；看到的不只是家乡的变化，也是时间在自己身上留下的痕迹。",
+      "path": "https://mp.weixin.qq.com/s/I12IXmABBiYiv0fSPn550g",
+      "external": "https://mp.weixin.qq.com/s/I12IXmABBiYiv0fSPn550g",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "opc-2026-07-29",
+      "image": "/assets/articles/opc-2026-07-29.webp",
       "linkType": "wechat"
     },
     {
@@ -778,6 +812,74 @@
       "linkType": "wechat"
     },
     {
+      "title": "未来园区招商，不只是把项目引进来，而是在选择和谁共同成长",
+      "cardTitle": "未来园区招商，不只是把项目引进来，而是在选择和谁共同成长",
+      "subtitle": "",
+      "date": "2026-06-24",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "企业规模与企业价值不再容易画等号以后，园区需要重新回答：什么是好项目，项目为什么适合这里，落地之后要和谁一起做事。",
+      "path": "https://mp.weixin.qq.com/s/pNxpqgWuy3yJmYb9BpBhzA",
+      "external": "https://mp.weixin.qq.com/s/pNxpqgWuy3yJmYb9BpBhzA",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "park-2026-06-24",
+      "image": "/assets/articles/park-2026-06-24.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "AI 进入业务后，真正稀缺的不是答案，而是证据链",
+      "cardTitle": "AI 进入业务后，真正稀缺的不是答案，而是证据链",
+      "subtitle": "",
+      "date": "2026-06-23",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "会生成，只能证明工具能用；能复核、能追溯、能对结果负责，才说明 AI 真正进入了业务。",
+      "path": "https://mp.weixin.qq.com/s/Y8euZimVehFgL7mw_20PBQ",
+      "external": "https://mp.weixin.qq.com/s/Y8euZimVehFgL7mw_20PBQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "ai-2026-06-23",
+      "image": "/assets/articles/ai-2026-06-23.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "十五五产业链招商：地方真正要升级的，不是工具箱，而是系统作战能力",
+      "cardTitle": "十五五产业链招商：地方真正要升级的，不是工具箱，而是系统作战能力",
+      "subtitle": "",
+      "date": "2026-06-19",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "从「招商引资」到「选商育商」，地方真正要补的不是更多手段，而是把手段组合成闭环的能力。",
+      "path": "https://mp.weixin.qq.com/s/-FUZtKCsppUF0W-zVRtO5Q",
+      "external": "https://mp.weixin.qq.com/s/-FUZtKCsppUF0W-zVRtO5Q",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "city-2026-06-19",
+      "image": "/assets/articles/city-2026-06-19.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "场景数据飞轮：园区最该运营的不是数据，而是真实反馈",
+      "cardTitle": "场景数据飞轮：园区最该运营的不是数据，而是真实反馈",
+      "subtitle": "",
+      "date": "2026-06-18",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "脱离场景的数据不会自动变成智能。园区下半场最重要的能力，是把场景变成可验证、可反馈、可复盘的任务系统。",
+      "path": "https://mp.weixin.qq.com/s/00MThS8_o3RtlMZvQP4MJw",
+      "external": "https://mp.weixin.qq.com/s/00MThS8_o3RtlMZvQP4MJw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "park-2026-06-18",
+      "image": "/assets/articles/park-2026-06-18.webp",
+      "linkType": "wechat"
+    },
+    {
       "title": "AI 招商智能体真正改变的，不是找企业，而是招商人员的工作边界",
       "cardTitle": "AI 招商智能体真正改变的，不是找企业，而是招商人员的工作边界",
       "subtitle": "",
@@ -979,6 +1081,23 @@
       "reading": null,
       "imageKey": "",
       "image": "/assets/articles/park-2026-05-20.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "【读者回声】从房东到赋能者，很多园区公司卡在了这一关",
+      "cardTitle": "【读者回声】从房东到赋能者，很多园区公司卡在了这一关",
+      "subtitle": "",
+      "date": "2026-05-20",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "从房东到赋能者，难的不是换一句口号，而是重做团队、服务和经营逻辑。",
+      "path": "https://mp.weixin.qq.com/s/-37N6--dnF2h06_1B2-oEg",
+      "external": "https://mp.weixin.qq.com/s/-37N6--dnF2h06_1B2-oEg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "park-2026-05-20-2",
+      "image": "/assets/articles/park-2026-05-20-2.webp",
       "linkType": "wechat"
     },
     {
@@ -1387,6 +1506,23 @@
       "reading": null,
       "imageKey": "",
       "image": "/assets/articles/park-2026-03-30-b.webp",
+      "linkType": "wechat"
+    },
+    {
+      "title": "张雪峰离世：一位殡葬博主的 9 条人生观察，值得每个人深思",
+      "cardTitle": "张雪峰离世：一位殡葬博主的 9 条人生观察，值得每个人深思",
+      "subtitle": "",
+      "date": "2026-03-25",
+      "category": "OPC与学习转型",
+      "categoryId": "opc",
+      "summary": "张雪峰老师离世的消息传来，舆论场再次被\"生命无常\"四个字占据。",
+      "path": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247483665&idx=1&sn=2132e509cee2803ddd2d2b26552d6d70&chksm=f4c97f1fc3bef60966a76c21e63212b6baed92aa74aa160b2a9588afc122a0cd0cedd037fae0",
+      "external": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247483665&idx=1&sn=2132e509cee2803ddd2d2b26552d6d70&chksm=f4c97f1fc3bef60966a76c21e63212b6baed92aa74aa160b2a9588afc122a0cd0cedd037fae0",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "opc-2026-03-25",
+      "image": "/assets/articles/opc-2026-03-25.webp",
       "linkType": "wechat"
     },
     {
