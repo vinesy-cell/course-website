@@ -28,6 +28,7 @@
   var currentId = current.id;
   var refreshing = false;
   var miniDismissed = false;
+  var playerVisible = true;
 
   function readTrack(el) {
     return {
@@ -103,7 +104,7 @@
   }
 
   function showMini() {
-    if (!mini || miniDismissed) return;
+    if (!mini || miniDismissed || playerVisible) return;
     setMiniVisible(true);
   }
 
@@ -222,6 +223,19 @@
       if (!isFinite(audio.duration) || !audio.duration) return;
       audio.currentTime = (Number(seekEl.value) / 1000) * audio.duration;
     });
+  }
+
+  if ("IntersectionObserver" in window && player && mini) {
+    var playerObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      playerVisible = Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.35);
+      if (playerVisible) {
+        setMiniVisible(false);
+      } else if (!miniDismissed && audio.getAttribute("src")) {
+        setMiniVisible(true);
+      }
+    }, { threshold: [0, 0.35, 0.6] });
+    playerObserver.observe(player);
   }
 
   audio.addEventListener("loadedmetadata", function () {
