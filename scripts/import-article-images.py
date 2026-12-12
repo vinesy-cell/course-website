@@ -33,7 +33,26 @@ TARGET = (1680, 720)
 QUALITY = 84
 
 # 已人工定稿、不希望被归档配图覆盖的封面（键为文章图片 slug）。
-KEEP = {"ai-2026-12-09"}
+KEEP = {
+    "ai-2026-12-09",
+    "ai-2026-06-15",
+    "ai-2026-06-29",
+    "ai-2026-07-06",
+    "ai-2026-08-28",
+    "ai-2026-09-06",
+    "ai-2026-09-13",
+    "city-2026-06-26",
+    "city-2026-07-03",
+    "city-2026-07-10",
+    "city-2026-08-03",
+    "opc-2026-08-02",
+    "opc-2026-10-04",
+    "opc-2026-10-10",
+    "park-2026-07-01",
+    "park-2026-07-08",
+    "park-2026-08-26",
+    "park-2026-10-07",
+}
 
 # Existing article artwork in the MaxNote archive. Keyed by (published date,
 # category id). The two 2026-03-30 park essays are handled by title below.

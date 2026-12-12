@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "文章库",
-    "description": "李凯思考笔记的 64 篇公开文章，按四个栏目整理。",
+    "description": "李凯思考笔记的 80 篇公开文章，按四个栏目整理。",
     "updated": "2026-12-12",
-    "count": 64,
+    "count": 80,
     "localCount": 0,
-    "externalCount": 64
+    "externalCount": 80
   },
   "categories": [
     {
@@ -15,7 +15,7 @@
       "short": "园区从空间转向经营能力",
       "description": "空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。",
       "color": "#0b5cab",
-      "count": 26
+      "count": 30
     },
     {
       "name": "AI进产业",
@@ -24,7 +24,7 @@
       "short": "AI 进入业务现场之后",
       "description": "AI 进入企业真实业务现场后的分工、责任、工具治理与组织能力，不写工具清单，写落地判断。",
       "color": "#e85d00",
-      "count": 21
+      "count": 27
     },
     {
       "name": "城市产业笔记",
@@ -33,7 +33,7 @@
       "short": "城市如何形成长期产业能力",
       "description": "城市招商、产业培育、制度供给与出海。看一座城市怎样把一次试点变成下一轮产业能力。",
       "color": "#1f6fd0",
-      "count": 14
+      "count": 17
     },
     {
       "name": "OPC与学习转型",
@@ -42,7 +42,7 @@
       "short": "离开平台之后，能力如何被看见",
       "description": "一人公司、职业安全感，以及学习如何从“知道了”变成真正可用的能力。",
       "color": "#003f88",
-      "count": 3
+      "count": 6
     }
   ],
   "items": [
@@ -182,6 +182,51 @@
       "image": "/assets/articles/city-2026-10-14.webp"
     },
     {
+      "title": "当智力成为基础设施，我们该担心什么？",
+      "cardTitle": "当智力成为基础设施，我们该担心什么？",
+      "subtitle": "",
+      "date": "2026-10-10",
+      "category": "OPC与学习转型",
+      "categoryId": "opc",
+      "summary": "AI 最容易被讲成技术话题，其实从头到尾都是人的话题：谁来判断、谁来负责、谁的学习能力被放大。",
+      "path": "https://mp.weixin.qq.com/s/Jx77_rWa8FK2CE1xKYRyaw",
+      "external": "https://mp.weixin.qq.com/s/Jx77_rWa8FK2CE1xKYRyaw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/opc-2026-10-10.webp"
+    },
+    {
+      "title": "空间都租出去了，园区为什么反而没有未来？",
+      "cardTitle": "空间都租出去了，园区为什么反而没有未来？",
+      "subtitle": "",
+      "date": "2026-10-07",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "满租解决的是今天的现金流，产业定位决定的是明天的选择权；当园区只追求前者，空间越满，未来越可能被租空。",
+      "path": "https://mp.weixin.qq.com/s/x7S-4STWzjjhVYyjHoDTEw",
+      "external": "https://mp.weixin.qq.com/s/x7S-4STWzjjhVYyjHoDTEw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/park-2026-10-07.webp"
+    },
+    {
+      "title": "同样都在学 AI，为什么有的团队已经用起来了？",
+      "cardTitle": "同样都在学 AI，为什么有的团队已经用起来了？",
+      "subtitle": "",
+      "date": "2026-10-04",
+      "category": "OPC与学习转型",
+      "categoryId": "opc",
+      "summary": "AI 时代的竞争力不只来自「知道要用」，还来自团队能否迅速找到工作切口、立即开始使用，并把反馈变成下一次行动。",
+      "path": "https://mp.weixin.qq.com/s/wmYwZN0ZZXYFs_UEQ3YwUg",
+      "external": "https://mp.weixin.qq.com/s/wmYwZN0ZZXYFs_UEQ3YwUg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/opc-2026-10-04.webp"
+    },
+    {
       "title": "三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事",
       "cardTitle": "三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事",
       "subtitle": "",
@@ -195,6 +240,66 @@
       "slug": "",
       "reading": null,
       "image": "/assets/articles/park-2026-09-27.webp"
+    },
+    {
+      "title": "30 天搭好，此后它每天自己出报",
+      "cardTitle": "30 天搭好，此后它每天自己出报",
+      "subtitle": "",
+      "date": "2026-09-13",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "给一家餐饮社群从零搭一条每日情报产线，30 天交付，此后每天 10:30 自己出报，已经有人靠它谈成了生意。",
+      "path": "https://mp.weixin.qq.com/s/AFKA8M8MrPP1D1fld_BtfQ",
+      "external": "https://mp.weixin.qq.com/s/AFKA8M8MrPP1D1fld_BtfQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-09-13.webp"
+    },
+    {
+      "title": "AI，正在进入真实的企业",
+      "cardTitle": "AI，正在进入真实的企业",
+      "subtitle": "",
+      "date": "2026-09-06",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "两天企业 AI 发展大会听下来，真正跑通的不是模型能力，而是把散落的信息、琐碎的岗位动作和团队判断，一件件接进业务流程。",
+      "path": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg",
+      "external": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-09-06.webp"
+    },
+    {
+      "title": "企业上了 AI，为什么最忙的反而是那些最会用 AI 的人？",
+      "cardTitle": "企业上了 AI，为什么最忙的反而是那些最会用 AI 的人？",
+      "subtitle": "",
+      "date": "2026-08-28",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "AI 的真实效率，要在扣除复核、返工、解释和责任确认带来的隐性工作后再计算。",
+      "path": "https://mp.weixin.qq.com/s/DtYms6EekpdHvueEuozEXg",
+      "external": "https://mp.weixin.qq.com/s/DtYms6EekpdHvueEuozEXg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-08-28.webp"
+    },
+    {
+      "title": "招商团队拼命把企业招进来，运营团队为什么接不住？",
+      "cardTitle": "招商团队拼命把企业招进来，运营团队为什么接不住？",
+      "subtitle": "",
+      "date": "2026-08-26",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "项目落地后的第一次组织交接，决定园区能否把招商承诺变成企业真正感受到的经营支持。",
+      "path": "https://mp.weixin.qq.com/s/xyYkfWihTg2IspwGRWvwxA",
+      "external": "https://mp.weixin.qq.com/s/xyYkfWihTg2IspwGRWvwxA",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/park-2026-08-26.webp"
     },
     {
       "title": "AI 回答得很完整，员工为什么还是转头去问老同事？",
@@ -317,8 +422,8 @@
       "image": "/assets/articles/park-2026-08-05.webp"
     },
     {
-      "title": "城市招商真正成功的标志，不是企业来了，而是下一次扩张还选这里",
-      "cardTitle": "城市招商真正成功的标志，不是企业来了，而是下一次扩张还选这里",
+      "title": "企业愿意把下一次扩张放在哪里，就是对城市最真实的投票",
+      "cardTitle": "企业愿意把下一次扩张放在哪里，就是对城市最真实的投票",
       "subtitle": "",
       "date": "2026-08-03",
       "category": "城市产业笔记",
@@ -330,6 +435,21 @@
       "slug": "",
       "reading": null,
       "image": "/assets/articles/city-2026-08-03.webp"
+    },
+    {
+      "title": "一个项目为什么能坚持二十二年：真正稀缺的不是热情，而是接力机制",
+      "cardTitle": "一个项目为什么能坚持二十二年：真正稀缺的不是热情，而是接力机制",
+      "subtitle": "",
+      "date": "2026-08-02",
+      "category": "OPC与学习转型",
+      "categoryId": "opc",
+      "summary": "能坚持二十二年的项目，靠的不是一届届人的热情，而是把使命、组织和接力规则做成可以交给下一届的机制。",
+      "path": "https://mp.weixin.qq.com/s/qbdPeuhJbRj3o_Ux6tEZVw",
+      "external": "https://mp.weixin.qq.com/s/qbdPeuhJbRj3o_Ux6tEZVw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/opc-2026-08-02.webp"
     },
     {
       "title": "企业用 AI，最缺的不是更多场景，而是一个对结果负责的人",
@@ -467,6 +587,126 @@
       "image": "/assets/articles/ai-2026-07-13.webp"
     },
     {
+      "title": "城市开放场景，不能只给机会，还要给企业一张能接住的任务书",
+      "cardTitle": "城市开放场景，不能只给机会，还要给企业一张能接住的任务书",
+      "subtitle": "",
+      "date": "2026-07-10",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "城市开放场景的关键，不是把机会摆出来，而是把公共问题翻译成企业看得懂、接得住、交得出的任务书。",
+      "path": "https://mp.weixin.qq.com/s/OcKeqee4l2pG_yMoWMI1yw",
+      "external": "https://mp.weixin.qq.com/s/OcKeqee4l2pG_yMoWMI1yw",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/city-2026-07-10.webp"
+    },
+    {
+      "title": "园区服务产品化，最难的不是多做服务，而是说清楚交付边界",
+      "cardTitle": "园区服务产品化，最难的不是多做服务，而是说清楚交付边界",
+      "subtitle": "",
+      "date": "2026-07-08",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "园区服务产品化的关键，不是把服务项目列得更多，而是把每一项服务的对象、范围、标准、责任和价格边界说清楚。",
+      "path": "https://mp.weixin.qq.com/s/MkWqxbs0trslLWGLRVH4Pg",
+      "external": "https://mp.weixin.qq.com/s/MkWqxbs0trslLWGLRVH4Pg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/park-2026-07-08.webp"
+    },
+    {
+      "title": "AI 服务真正要产品化的，不是提示词，而是可交付的任务",
+      "cardTitle": "AI 服务真正要产品化的，不是提示词，而是可交付的任务",
+      "subtitle": "",
+      "date": "2026-07-06",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "AI 服务真正要产品化的，不是把提示词打包卖给企业，而是把一项具体业务任务做成有输入、有边界、有结果、有复盘的可交付单元。",
+      "path": "https://mp.weixin.qq.com/s/Ua8QSEAg2oU_gyG_hw3DfA",
+      "external": "https://mp.weixin.qq.com/s/Ua8QSEAg2oU_gyG_hw3DfA",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-07-06.webp"
+    },
+    {
+      "title": "一个城市最贵的招商成本，不是没引进来的项目，而是来了又走了的企业",
+      "cardTitle": "一个城市最贵的招商成本，不是没引进来的项目，而是来了又走了的企业",
+      "subtitle": "",
+      "date": "2026-07-03",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "城市产业竞争的下半场，真正的胜负手不是谁抢到了更多项目，而是谁能让落地企业留下来、长起来、把根扎下去。",
+      "path": "https://mp.weixin.qq.com/s/HNPl104bxXh6uYeoj12phQ",
+      "external": "https://mp.weixin.qq.com/s/HNPl104bxXh6uYeoj12phQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/city-2026-07-03.webp"
+    },
+    {
+      "title": "两个园区资源差不多，为什么一个越做越顺，一个越来越累？",
+      "cardTitle": "两个园区资源差不多，为什么一个越做越顺，一个越来越累？",
+      "subtitle": "",
+      "date": "2026-07-01",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "园区下半场的分水岭，不是谁拥有的资源更多，而是谁的能力有复利——每一次服务都在让下一次服务变得更好。",
+      "path": "https://mp.weixin.qq.com/s/R0O1IlGmqivnRpxJ99I1Bg",
+      "external": "https://mp.weixin.qq.com/s/R0O1IlGmqivnRpxJ99I1Bg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/park-2026-07-01.webp"
+    },
+    {
+      "title": "企业上 AI，最先被照出来的不是技术问题，而是管理问题",
+      "cardTitle": "企业上 AI，最先被照出来的不是技术问题，而是管理问题",
+      "subtitle": "",
+      "date": "2026-06-29",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "AI 进入企业，真正让人不安的，不是技术不成熟，而是它把原本模糊的工作暴露成了必须说清楚的任务。",
+      "path": "https://mp.weixin.qq.com/s/CzU9JD3uHNbZDu9KKMN7uA",
+      "external": "https://mp.weixin.qq.com/s/CzU9JD3uHNbZDu9KKMN7uA",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-06-29.webp"
+    },
+    {
+      "title": "城市产业选择，最难的不是押对赛道，而是建立纠错机制",
+      "cardTitle": "城市产业选择，最难的不是押对赛道，而是建立纠错机制",
+      "subtitle": "",
+      "date": "2026-06-26",
+      "category": "城市产业笔记",
+      "categoryId": "city",
+      "summary": "产业选择真正成熟的标志，不是城市从不选错，而是能够分阶段投入、持续获得证据，并在假设不成立时及时调整和退出。",
+      "path": "https://mp.weixin.qq.com/s/BwkSCxYwmEleSUmoii5JXQ",
+      "external": "https://mp.weixin.qq.com/s/BwkSCxYwmEleSUmoii5JXQ",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/city-2026-06-26.webp"
+    },
+    {
+      "title": "AI 招商智能体真正改变的，不是找企业，而是招商人员的工作边界",
+      "cardTitle": "AI 招商智能体真正改变的，不是找企业，而是招商人员的工作边界",
+      "subtitle": "",
+      "date": "2026-06-15",
+      "category": "AI进产业",
+      "categoryId": "ai",
+      "summary": "AI 招商智能体真正改变的，不是招商部门找企业的速度，而是把线索发现、资料研判、资源匹配、项目跟进和最终责任重新分工。",
+      "path": "https://mp.weixin.qq.com/s/ILlOfzQyDC9gD6L1EGEfHA",
+      "external": "https://mp.weixin.qq.com/s/ILlOfzQyDC9gD6L1EGEfHA",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "image": "/assets/articles/ai-2026-06-15.webp"
+    },
+    {
       "title": "产业大脑招商：真正改变的不是找企业，而是城市的判断方式",
       "cardTitle": "产业大脑招商：真正改变的不是找企业，而是城市的判断方式",
       "subtitle": "",
@@ -515,7 +755,7 @@
       "title": "政府做第一客户，关键不是开放场景，而是写清任务书",
       "cardTitle": "政府做第一客户，关键不是开放场景，而是写清任务书",
       "subtitle": "",
-      "date": "2026-06-06",
+      "date": "2026-06-05",
       "category": "城市产业笔记",
       "categoryId": "city",
       "summary": "想象一个很常见的场景。 一场产业对接会上，大屏幕列出几十个应用方向： AI+政务、AI+交通、AI+园区、AI+医疗、低空巡检、智慧文旅、工业互联网、城市安全。 台下企业听得很认真。 但散会之后，它们往往还会继续问： 具体要解决什么问题？ 谁是真正的使用部门？ 哪些数据可以开放？ 试点做到什么程度…",
@@ -524,7 +764,7 @@
       "local": false,
       "slug": "",
       "reading": null,
-      "image": "/assets/articles/city-2026-06-06.webp"
+      "image": "/assets/articles/city-2026-06-05.webp"
     },
     {
       "title": "园区下半场，最该补的不是资源，而是外部能力接口",
