@@ -2169,7 +2169,7 @@ def card_html(item: dict, index: int) -> str:
 def hub_html(items: list[dict], categories: list[dict]) -> str:
     total = len(items)
     local_count = sum(1 for item in items if item["local"])
-    external_count = total - local_count
+    external_count = sum(1 for item in items if item.get("linkType") != "image")
     counts = {cat["id"]: sum(1 for item in items if item["categoryId"] == cat["id"]) for cat in categories}
     cat_cards = "".join(
         f'''<button class="articles-cat" type="button" data-filter="{cat["id"]}" style="--cat:{cat["color"]}">
