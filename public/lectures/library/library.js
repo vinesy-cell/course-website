@@ -52,6 +52,12 @@
     var client = parts.client
       ? '<p class="deck-client">@ ' + escapeHtml(parts.client) + "</p>"
       : "";
+    var status = deck.status
+      ? '<span class="deck-status">' + escapeHtml(deck.status) + "</span>"
+      : "";
+    var dateNote = deck.dateNote
+      ? '<p class="deck-note">' + escapeHtml(deck.dateNote) + "</p>"
+      : "";
     return [
       '<article class="deck-card" data-year="' + escapeHtml(deckYear(deck)) + '">',
       '  <a class="deck-card-main" href="' + mainHref + '" aria-label="打开课件：' + escapeHtml(deck.title) + '" title="' + escapeHtml(deck.title) + '">',
@@ -60,10 +66,11 @@
       deck.category ? '<span class="deck-category">' + escapeHtml(deck.category) + "</span>" : "",
       "    </div>",
       '    <div class="deck-body">',
-      '      <p class="deck-date">' + escapeHtml(formatDate(deck.date)) + "</p>",
+      '      <p class="deck-date">' + escapeHtml(formatDate(deck.date)) + status + "</p>",
       '      <h3 title="' + escapeHtml(deck.title) + '">' + escapeHtml(parts.topic) + "</h3>",
       client,
       subtitle,
+      dateNote,
       '      <div class="deck-meta">',
       "        <span>" + escapeHtml(pages) + " · HTML 版</span>",
       '        <span class="deck-open">打开课件',
