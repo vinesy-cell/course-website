@@ -5024,7 +5024,19 @@ a:hover .arrow,
 
 /* ─── 品牌片入口 ─────────────────────────────────── */
 .hero-actions .hero-film-link {
+  color: var(--blue-900);
+  background: #d9f8f0;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 214, 161, 0.1);
   text-decoration: none;
+}
+
+.hero-actions .hero-film-link:hover {
+  color: var(--blue-900);
+  background: #c3f2e4;
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 28px rgba(0, 214, 161, 0.16);
 }
 
 .hero-actions .hero-film-link .play-dot {
@@ -5032,17 +5044,17 @@ a:hover .arrow,
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 1px solid rgba(0, 214, 161, 0.4);
+  border: 1px solid rgba(0, 63, 136, 0.2);
   border-radius: 999px;
-  background: rgba(0, 214, 161, 0.14);
-  color: #bffced;
+  background: #00b98a;
+  color: #fff;
   font-size: 10px;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .hero-actions .hero-film-link:hover .play-dot {
-  border-color: rgba(0, 214, 161, 0.7);
-  background: rgba(0, 214, 161, 0.24);
+  border-color: rgba(0, 63, 136, 0.34);
+  background: #009b76;
   color: #fff;
 }
 
