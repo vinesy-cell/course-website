@@ -1,18 +1,21 @@
 /*
- * 课程课件库访问门禁。
+ * 课程课件库访问门禁（仅用于没有服务器权限的静态托管）。
  *
- * 说明：正式站点（lkaiopc.com）由 GitHub Pages 提供静态文件，无法像 ECS 那样
- * 使用 Nginx Basic Auth；这里只做浏览器端密码门禁，挡住正常入口，不替代服务器权限。
- * IP 站点 /lectures/library/ 仍由 Nginx Basic Auth 先保护，不会重复弹窗。
+ * 说明：正式站点 micangai.com 跑在 ECS 上，/lectures/library/ 由 Nginx Basic Auth
+ * 保护，已是唯一一道密码；此处再弹一次会让访客连输两遍，因此在正式域名上直接跳过。
+ * 只有 GitHub Pages 之类无法做服务器校验的环境，才用这层浏览器端门禁兜底。
  */
 (function () {
   "use strict";
 
   var host = window.location.hostname.toLowerCase();
+  var serverProtected = host === "micangai.com" ||
+    host === "www.micangai.com" ||
+    host === "8.136.37.33";
+  if (serverProtected) return;
+
   var gated = host === "lkaiopc.com" ||
     host === "www.lkaiopc.com" ||
-    host === "micangai.com" ||
-    host === "www.micangai.com" ||
     host.slice(-10) === ".github.io";
   if (!gated) return;
 
