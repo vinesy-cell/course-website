@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "version": "20261212-park13",
   "decks": [
     {
@@ -10,8 +10,8 @@
       "category": "企业交流",
       "date": "2026-12-15",
       "status": "待开讲",
-      "dateNote": "12 月 15 日（周二）或 16 日（周三）· 日期待定",
-      "description": "尚未开讲。计划与意煌控股交流：从 AI 能接的活，到四步落地与共创。",
+      "dateNote": "12 月 15 日（周二）10:00",
+      "description": "尚未开讲。12 月 15 日上午与意煌控股交流：从 AI 能接的活，到四步落地与共创。",
       "slides": 15,
       "cover": "decks/ai-real-work/cover.webp",
       "htmlPreview": "decks/ai-real-work/html-preview/?v=20261213-html20",
