@@ -579,7 +579,7 @@ function renderContact(data) {
   document.querySelector("[data-form-note]").textContent = contact.formNote;
 
   const wechatImg = document.querySelector("[data-wechat-img]");
-  if (wechatImg) wechatImg.src = `./${contact.qr.wechat}`;
+  if (wechatImg) wechatImg.src = contact.qr.wechat.startsWith("/") ? contact.qr.wechat : `./${contact.qr.wechat}`;
   const wechatPhone = document.querySelector("[data-wechat-phone]");
   if (wechatPhone) wechatPhone.textContent = contact.phone;
 }
