@@ -42,7 +42,7 @@ function injectIcpLicense() {
   const icp = String((siteData.footer && siteData.footer.icp) || "").trim();
   if (!icp) return;
 
-  const badge = `<a class="footer-icp" data-icp href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${icp}</a>`;
+  const badge = `<span class="footer-icp">ICP备案号：<a data-icp href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${icp}</a></span>`;
   const htmlFiles = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -57,7 +57,17 @@ function injectIcpLicense() {
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
     if (html.includes("data-icp") || !html.includes("</footer>")) continue;
-    const next = html.replace(/(\s*)<\/footer>/g, (match, space) => `${space}${badge}${space}</footer>`);
+    // 主站页脚：备案号并入 footer-meta 备注区，紧跟联系邮箱之后；其余页脚追加为末尾备注项。
+    let next = html;
+    if (html.includes('data-footer-email')) {
+      next = html.replace(
+        /(<a class="footer-email" data-footer-email href=""><\/a>)/,
+        `$1\n          ${badge}`
+      );
+    }
+    if (next === html) {
+      next = html.replace(/(\s*)<\/footer>/g, (match, space) => `${space}${badge}${space}</footer>`);
+    }
     if (next !== html) {
       fs.writeFileSync(file, next, "utf8");
       touched += 1;

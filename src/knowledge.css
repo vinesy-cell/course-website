@@ -1347,5 +1347,6 @@ a:hover {
 }
 
 /* 备案号：管局下发后由构建脚本注入，未下号时页面不出现该元素 */
-.footer-icp{color:inherit;text-decoration:none;opacity:.85;letter-spacing:inherit}
-.footer-icp:hover{opacity:1;text-decoration:underline}
+.footer-icp{color:inherit;opacity:.85;letter-spacing:inherit;white-space:nowrap}
+.footer-icp a{color:inherit;text-decoration:none}
+.footer-icp a:hover{opacity:1;text-decoration:underline}
