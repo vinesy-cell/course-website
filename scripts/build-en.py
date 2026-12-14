@@ -536,11 +536,76 @@ def build_articles() -> None:
     print("built src/en/articles/index.html")
 
 
+PODCAST_META = {
+    "title": "Podcast: Kai on Industry and Cities | Notes by Max LI",
+    "description": "Kai on Industry and Cities is the audio series of Notes by Max LI: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. 62 episodes, updated on Ximalaya, playable in-site.",
+    "og_title": "Podcast: Kai on Industry and Cities",
+    "og_description": "Industry, cities and AI — heard on the move. 62 episodes, playable in-site.",
+    "type": "website",
+}
+
+
+def build_podcast_player() -> None:
+    data = json.loads((MAPS / "podcast-player.json").read_text(encoding="utf-8"))
+    source = (SRC / "podcast/index.html").read_text(encoding="utf-8")
+    head, rest = source.split("</head>", 1)
+    body = ">" + rest.split(">", 1)[1]
+
+    for zh, en in data["titles"]:
+        body = body.replace(zh, en)
+    ui = data["ui"]
+    for zh in sorted(ui, key=len, reverse=True):
+        if zh in ("meta_title", "meta_description", "h1"):
+            continue
+        body = body.replace(zh, ui[zh])
+    for zh, en in data["months"].items():
+        body = body.replace(zh, en)
+    body = body.replace("</h1>>", "</h1>")
+    body = body.replace("</b> 期</span>", "</b></span>")
+
+    body = re.sub(r'h1>产业、城市和 AI，<br /><span>在路上听完。</span><\/h1', "h1>" + ui["h1"] + "</h1>", body)
+    body = re.sub(r"第 (\d+) 期", r"Episode \1", body)
+    body = re.sub(r"(\d+) 期", r"\1 episodes", body)
+    body = re.sub(r'aria-label="在喜马拉雅收听[^"<]*"', 'aria-label="Listen on Ximalaya"', body)
+
+    body = rewrite_links(body, "/podcast", "/podcast/")
+    body = re.sub(r'<header class="knowledge-header">[\s\S]*?</header>', header_html("podcast", "/podcast/"), body)
+    body = re.sub(r'<footer class="knowledge-footer">[\s\S]*?</footer>', FOOTER, body)
+    body = body.replace('<html lang="zh-CN">', '<html lang="en">')
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "PodcastSeries",
+        "name": "Kai on Industry and Cities",
+        "alternateName": "Notes by Max LI · Kai on Industry and Cities",
+        "description": "An audio series on industry, cities and AI, part of Notes by Max LI: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
+        "url": "https://lkaiopc.com/en/podcast/",
+        "inLanguage": "en",
+        "numberOfEpisodes": 62,
+        "author": {"@type": "Person", "@id": "https://lkaiopc.com/#li-kai", "name": "Max LI"},
+        "partOfSeries": {"@type": "CreativeWorkSeries", "name": "Notes by Max LI"},
+        "sameAs": ["https://www.ximalaya.com/album/119665578"],
+        "isPartOf": {"@id": "https://lkaiopc.com/#website"},
+    }
+    head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
+                  '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", head, count=1)
+    head = localise_head(head, PODCAST_META, "https://lkaiopc.com/en/podcast/", "/podcast/", None, "/podcast")
+    head = head.replace('<html lang="zh-CN">', '<html lang="en">')
+
+    out = EN / "podcast/index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(head + "</head>" + body, encoding="utf-8")
+    print("built src/en/podcast/index.html")
+
+
 if __name__ == "__main__":
     for key, cfg in PAGES.items():
+        if key == "podcast":
+            continue
         build_page(key, cfg)
     patch_zh_lang()
     build_faq()
     build_articles()
+    build_podcast_player()
     if "--scan" in sys.argv:
         sys.exit(1 if scan() else 0)

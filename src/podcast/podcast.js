@@ -1,6 +1,33 @@
 (function () {
   "use strict";
 
+  var EN_LABELS = {
+    play: "Play",
+    pause: "Pause",
+    ready: "READY · Tap play",
+    nosignal: "NO SIGNAL · No audio yet",
+    tuning: "TUNING · Connecting",
+    lost: "SIGNAL LOST · Listen on Ximalaya",
+    now: "NOW PLAYING · Playing",
+    paused: "PAUSED · Paused",
+    buffer: "TUNING · Buffering",
+    ended: "ENDED · Finished"
+  };
+  var ZH_LABELS = {
+    play: "播放",
+    pause: "暂停",
+    ready: "READY · 待播放",
+    nosignal: "NO SIGNAL · 暂无音频",
+    tuning: "TUNING · 正在连接",
+    lost: "SIGNAL LOST · 去喜马拉雅听",
+    now: "NOW PLAYING · 正在播放",
+    paused: "PAUSED · 已暂停",
+    buffer: "TUNING · 缓冲中",
+    ended: "ENDED · 播放完毕"
+  };
+  var isEN = document.documentElement.lang === "en";
+  function L(key) { return (isEN ? EN_LABELS : ZH_LABELS)[key]; }
+
   var audio = document.getElementById("pod-audio");
   var player = document.getElementById("pod-player");
   if (!audio || !player) return;
@@ -65,13 +92,13 @@
       }
     });
     if (toggleEl) {
-      toggleEl.setAttribute("aria-label", playing ? "暂停" : "播放");
+      toggleEl.setAttribute("aria-label", playing ? L("pause") : L("play"));
       toggleEl.classList.toggle("is-playing", playing);
     }
-    if (playLabelEl) playLabelEl.textContent = playing ? "暂停" : "播放";
+    if (playLabelEl) playLabelEl.textContent = playing ? L("pause") : L("play");
     if (miniToggle) {
       miniToggle.textContent = playing ? "Ⅱ" : "▶";
-      miniToggle.setAttribute("aria-label", playing ? "暂停" : "播放");
+      miniToggle.setAttribute("aria-label", playing ? L("pause") : L("play"));
     }
   }
 
@@ -88,7 +115,7 @@
 
   function updateTrack(track) {
     if (titleEl) titleEl.textContent = track.title;
-    if (epEl) epEl.textContent = "第 " + track.ep + " 期";
+    if (epEl) epEl.textContent = isEN ? "Episode " + track.ep : "第 " + track.ep + " 期";
     if (consoleEpEl) consoleEpEl.textContent = track.ep;
     if (sourceEl && track.url) sourceEl.href = track.url;
     if (durationEl) durationEl.textContent = formatTime(track.duration);
@@ -121,7 +148,7 @@
     var promise = audio.play();
     if (promise && promise.catch) {
       promise.catch(function () {
-        setStatus("READY · 点击播放");
+        setStatus(L("ready"));
         setPlaying(false);
       });
     }
@@ -129,7 +156,7 @@
 
   function loadTrack(track, autoplay) {
     if (!track || !track.src) {
-      setStatus("NO SIGNAL · 暂无音频");
+      setStatus(L("nosignal"));
       return;
     }
     current = track;
@@ -140,7 +167,7 @@
     audio.src = https(track.src);
     audio.load();
     updateTrack(track);
-    setStatus("TUNING · 正在连接");
+    setStatus(L("tuning"));
     setPlaying(false);
     setProgress(0);
     showMini();
@@ -159,12 +186,12 @@
 
   function refreshSource() {
     if (refreshing || !current.id) {
-      setStatus("SIGNAL LOST · 去喜马拉雅听");
+      setStatus(L("lost"));
       setPlaying(false);
       return;
     }
     refreshing = true;
-    setStatus("TUNING · 重新连接");
+    setStatus(L("tuning"));
     var api = "https://www.ximalaya.com/revision/play/tracks?trackIds=" + encodeURIComponent(current.id);
     fetch(api, { credentials: "omit", mode: "cors" })
       .then(function (response) { return response.json(); })
@@ -177,7 +204,7 @@
         playAudio();
       })
       .catch(function () {
-        setStatus("SIGNAL LOST · 去喜马拉雅听");
+        setStatus(L("lost"));
         setPlaying(false);
       });
   }
@@ -252,26 +279,26 @@
   });
 
   audio.addEventListener("play", function () {
-    setStatus("NOW PLAYING · 正在播放");
+    setStatus(L("now"));
     setPlaying(true);
     showMini();
   });
 
   audio.addEventListener("pause", function () {
-    if (!audio.ended) setStatus("PAUSED · 已暂停");
+    if (!audio.ended) setStatus(L("paused"));
     setPlaying(false);
   });
 
   audio.addEventListener("waiting", function () {
-    setStatus("TUNING · 缓冲中");
+    setStatus(L("buffer"));
   });
 
   audio.addEventListener("playing", function () {
-    setStatus("NOW PLAYING · 正在播放");
+    setStatus(L("now"));
   });
 
   audio.addEventListener("ended", function () {
-    setStatus("ENDED · 播放完毕");
+    setStatus(L("ended"));
     setPlaying(false);
     setProgress(0);
     if (currentEl) currentEl.textContent = "00:00";

@@ -1,0 +1,309 @@
+{
+ "ui": {
+  "meta_title": "Podcast: Kai on Industry and Cities | Notes by Max LI",
+  "meta_description": "Kai on Industry and Cities is the audio series of Notes by Max LI: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. 62 episodes, updated on Ximalaya, playable in-site.",
+  "h1": "Industry, cities and AI —<br /><span>heard on the move.</span>",
+  "这档节目隶属「李凯思考笔记」。产业园区的上半场靠土地、招商和政策红利，下半场要靠运营、内容和真实的产业能力；AI 又在同一个时间点改写业务现场。这里不聊空泛趋势，只讲一线看到的事。": "This series belongs to Notes by Max LI. The first half of industrial parks ran on land, promotion and policy incentives; the second half runs on operations, content and real industrial capability. AI is rewriting the business floor at the same moment. No abstract trends here — only what the front line looks like.",
+  "直接听最新一期": "Play the latest episode",
+  "去喜马拉雅看全部": "All episodes on Ximalaya",
+  "62 期节目": "62 episodes",
+  "4 个频道": "4 channels",
+  "个频道": " channels",
+  "更新至": "Latest",
+  "正在播出": "Now on air",
+  "产业园区下半场": "The Second Half of Parks",
+  "AI 进产业": "AI Enters Industry",
+  "城市产业笔记": "City Industry Notes",
+  "OPC 与学习转型": "OPC and Learning",
+  "凯总聊产城": "Kai on Industry & Cities",
+  "站内点播 · 音频由喜马拉雅托管": "In-site playback · audio hosted by Ximalaya",
+  "READY · 待播放": "READY · Tap play",
+  "点开任意一期，声音就在这里开始。想评论、订阅或看节目原文，再回喜马拉雅。": "Open any episode and the audio starts right here. To comment, subscribe or read the show notes, head back to Ximalaya.",
+  "播放进度": "Playback progress",
+  "播放": "Play",
+  "−15 秒": "−15 sec",
+  "+15 秒": "+15 sec",
+  "喜马拉雅 ↗": "Ximalaya ↗",
+  "FEATURED · 第 062 期": "FEATURED · Episode 062",
+  "2026 年 8 月 · 08:20": "August 2026 · 08:20",
+  "AI知识库：从资料仓库到工作系统": "AI knowledge bases: from document store to working system",
+  "第 062 期。这期聊的是 AI 知识库怎么从「资料仓库」变成真正能用的「工作系统」：不是把文件都塞进去，而是让知识在具体任务里被找到、被调用、被更新。": "Episode 062. This one is about how an AI knowledge base moves from a document store to a working system people actually use: not stuffing every file in, but making knowledge findable, callable and updated inside real tasks.",
+  "站内播放本期": "Play this episode",
+  "在喜马拉雅看原文": "Show notes on Ximalaya",
+  "全部 62 期": "All 62 episodes",
+  "按月份归档，点开就听": "Filed by month. Tap an episode to listen.",
+  "四个频道": "Four channels",
+  "长期更新的四条内容线": "Four lines that keep publishing",
+  "从土地、招商、政策红利，转向运营、内容与真实的产业能力。": "From land, promotion and policy incentives to operations, content and real industrial capability.",
+  "AI 走进真实业务现场之后，任务、责任和交付怎么变。": "How tasks, accountability and delivery change once AI reaches the actual work.",
+  "城市怎么补链、怎么留住企业，规则和信任比口号更重要。": "How a city fills its industry chain and keeps companies: rules and trust matter more than slogans.",
+  "一个人、一个小团队，怎么把学习和工作重新组织起来。": "How one person, or a very small team, reorganises learning and work.",
+  "现在可以直接听": "Listen right here",
+  "点开节目单里的任意一期，音频会在上面的播放器里开始，不用先跳去喜马拉雅。音频仍由喜马拉雅托管，更新、评论和订阅还是回平台完成；如果站内网络不顺畅，用每期右侧的 ↗ 或在播放器里打开喜马拉雅兜底。": "Tap any episode in the list and the audio starts in the player above, without leaving the page. Audio is still hosted by Ximalaya; updates, comments and subscriptions still happen there. If the connection is poor, use the ↗ beside each episode or open Ximalaya from the player.",
+  "节目里的方法，想用在自己公司": "Want these methods in your own company?",
+  "站内播放需要开启 JavaScript；也可以直接到喜马拉雅收听。": "In-site playback needs JavaScript. You can also listen directly on Ximalaya.",
+  "回到播放器": "Back to the player",
+  "暂停": "Pause",
+  "收起播放器": "Close the player",
+  "NOW PLAYING · 第": "NOW PLAYING · EP.",
+  "期节目": "episodes",
+  "在喜马拉雅打开": "Open on Ximalaya · "
+ },
+ "months": {
+  "2026 年 8 月": "August 2026",
+  "2026 年 7 月": "July 2026",
+  "2026 年 6 月": "June 2026",
+  "2026 年 5 月": "May 2026",
+  "2026 年 4 月": "April 2026"
+ },
+ "titles": [
+  [
+   "AI知识库：从资料仓库到工作系统",
+   "AI knowledge bases: from document store to working system"
+  ],
+  [
+   "园区如何将个案经验沉淀成规则",
+   "How a park turns individual cases into rules"
+  ],
+  [
+   "公共平台：建成易使用难",
+   "Public platforms: easy to build, hard to use"
+  ],
+  [
+   "AI进产业：先分流问题再决定AI用法",
+   "AI in industry: sort the problem before choosing the tool"
+  ],
+  [
+   "园区服务：从平均用力到需求分流",
+   "Park services: from spreading effort evenly to triaging demand"
+  ],
+  [
+   "城市补产业链：别把缺口都变成招商任务",
+   "Filling a city's industry chain: not every gap is a promotion target"
+  ],
+  [
+   "AI助力客户经营：让下一步不中断",
+   "AI in customer management: keep the next step from breaking"
+  ],
+  [
+   "园区服务：管住问题何时升级",
+   "Park services: control when a problem should escalate"
+  ],
+  [
+   "城市招商：从“企业来了”到“继续留下”",
+   "City promotion: from 'the company came' to 'the company stays'"
+  ],
+  [
+   "AI场景需有“责任卡”和运营节奏",
+   "AI scenarios need an accountability card and an operating rhythm"
+  ],
+  [
+   "园区服务要持续理解企业下一步",
+   "Park services must keep understanding a company's next step"
+  ],
+  [
+   "城市产业竞争：规则与信任更重要",
+   "City industry competition: rules and trust matter more"
+  ],
+  [
+   "城市产业竞争：从试点到能力沉淀",
+   "City industry competition: from pilots to accumulated capability"
+  ],
+  [
+   "园区服务下半场的关键是闭环",
+   "The key to the second half of park services is closure"
+  ],
+  [
+   "AI推动组织构建复盘机制",
+   "AI pushes the organisation to build a review mechanism"
+  ],
+  [
+   "产业基金：不能替代产业运营",
+   "Industry funds cannot replace industry operations"
+  ],
+  [
+   "园区服务：外包与保留的平衡",
+   "Park services: the balance between outsourcing and keeping"
+  ],
+  [
+   "AI深入业务需明确责任",
+   "AI going deeper into the business needs clear responsibility"
+  ],
+  [
+   "城市开放场景需重视任务书",
+   "Open city scenarios need a task sheet, not just an invitation"
+  ],
+  [
+   "园区服务产品化的关键",
+   "What matters in productising park services"
+  ],
+  [
+   "AI服务：从“会用”到“交付”",
+   "AI services: from 'knowing how' to 'delivering'"
+  ],
+  [
+   "城市招商：从抢项目到种土壤",
+   "City promotion: from grabbing projects to tending soil"
+  ],
+  [
+   "园区下半场：资源与能力的分水岭",
+   "The second half of parks: the divide between resources and capability"
+  ],
+  [
+   "企业上AI最先照出管理问题",
+   "When a company adopts AI, management problems surface first"
+  ],
+  [
+   "城市产业选择：建立纠错机制",
+   "City industry choices: build a correction mechanism"
+  ],
+  [
+   "未来园区招商的新判断",
+   "A new test for future park promotion"
+  ],
+  [
+   "AI进入业务后稀缺的是证据链",
+   "Once AI enters the business, what is scarce is the evidence chain"
+  ],
+  [
+   "十五五产业链招商：从工具到系统作战能力",
+   "15th Five-Year Plan industry-chain promotion: from tools to system-level capability"
+  ],
+  [
+   "场景数据飞轮：园区运营的关键",
+   "The scenario data flywheel: the key to park operations"
+  ],
+  [
+   "AI招商智能体：重新定义招商工作",
+   "AI promotion agents: redefining the promotion job"
+  ],
+  [
+   "产业大脑：从找企业到配资源",
+   "Industry brain: from finding companies to matching resources"
+  ],
+  [
+   "产业园区下半场：价值来源的切换",
+   "The second half of industrial parks: where value comes from shifts"
+  ],
+  [
+   "AI时代组织力成为稀缺资源",
+   "In the AI era, organisational capability becomes the scarce resource"
+  ],
+  [
+   "政府做第一客户：关键在任务书而非场景",
+   "Government as first customer: the task sheet matters more than the scenario"
+  ],
+  [
+   "园区下半场：补外部能力接口",
+   "The second half of parks: build the external capability interface"
+  ],
+  [
+   "AI时代创业更需判断力",
+   "In the AI era, founders need judgment more than speed"
+  ],
+  [
+   "城市招商：从口号到产业组织能力",
+   "City promotion: from slogans to industry-organising capability"
+  ],
+  [
+   "园区招商需从介绍自己到理解企业",
+   "Park promotion: from introducing yourself to understanding the company"
+  ],
+  [
+   "企业上AI先动哪一刀",
+   "Where should a company start with AI?"
+  ],
+  [
+   "未来园区最应补的操作系统能力",
+   "The operating-system capability future parks most need"
+  ],
+  [
+   "城市抢AI：重在制度供给",
+   "Cities competing for AI: institutional supply matters most"
+  ],
+  [
+   "园区用AI：从重复判断入手",
+   "AI in parks: start from repetitive judgment"
+  ],
+  [
+   "园区服务：从动作到产品的升级",
+   "Park services: from actions to products"
+  ],
+  [
+   "园区招商需从卖资源到帮企业算经营账",
+   "Park promotion: from selling resources to helping companies read their numbers"
+  ],
+  [
+   "AI：从语言智能迈向空间智能",
+   "AI: from language intelligence to spatial intelligence"
+  ],
+  [
+   "智能经济：从模型到物理系统",
+   "The intelligent economy: from models to physical systems"
+  ],
+  [
+   "未来产业：别误读成招商清单",
+   "Future industries: don't misread them as a promotion list"
+  ],
+  [
+   "学先进地区：别只学项目",
+   "Learning from advanced regions: don't just copy projects"
+  ],
+  [
+   "特色园区需算清运营损益表",
+   "Theme parks need a clear operating P&L"
+  ],
+  [
+   "产业集群：不能复制只能种出来",
+   "Industrial clusters can only be grown, not copied"
+  ],
+  [
+   "政府从补贴者到第一客户",
+   "Government: from subsidiser to first customer"
+  ],
+  [
+   "AI+时代产业链招商的新变化",
+   "Industry-chain promotion in the AI+ era: what changed"
+  ],
+  [
+   "“一人公司”：城市产业组织新方式",
+   "'One-person company': a new way cities organise industry"
+  ],
+  [
+   "“十五五”城市更新：从空间到价值",
+   "Urban renewal in the 15th Five-Year Plan: from space to value"
+  ],
+  [
+   "制造业：AI从工具到增长引擎",
+   "Manufacturing: AI from tool to growth engine"
+  ],
+  [
+   "产业园区：从估值逻辑到能力重构",
+   "Industrial parks: from valuation logic to capability rebuilding"
+  ],
+  [
+   "企业如何从产业+AI走向+AI+产业",
+   "How companies move from industry+AI to AI+industry"
+  ],
+  [
+   "企业从产业+AI到AI+产业的路径",
+   "The path from industry+AI to AI+industry"
+  ],
+  [
+   "AI+赋能项目为何跑不出来",
+   "Why AI enablement projects fail to run"
+  ],
+  [
+   "园区经济：从旧范式到新范式的重构",
+   "The park economy: rebuilding from the old paradigm to a new one"
+  ],
+  [
+   "医疗+AI：重构医院运营逻辑",
+   "Healthcare + AI: rebuilding hospital operations"
+  ],
+  [
+   "产业+AI与AI+产业的区分与价值",
+   "Industry+AI versus AI+industry: the difference and the value"
+  ]
+ ]
+}
