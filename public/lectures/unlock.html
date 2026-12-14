@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>课程课件库 · 输入密码 · MICANG AI</title>
+<link rel="icon" href="../assets/brand/micang-mark.png" type="image/png">
+<style>
+  :root {
+    --ink: #07121f;
+    --ink-2: #10304f;
+    --line: rgba(255, 255, 255, .14);
+    --orange: #e86a17;
+    --text: #eaf3fb;
+    --muted: #a9bdd0;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(ellipse at 50% 22%, var(--ink-2) 0%, #07121f 62%, #040a11 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: min(430px, 100%);
+    padding: 34px 32px 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(7, 20, 34, .92);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .48);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; text-decoration: none; color: #fff; }
+  .brand img { width: 30px; height: auto; }
+  .brand span { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand strong { font-size: 14px; letter-spacing: .07em; font-weight: 650; }
+  .brand small { font-size: 9.5px; letter-spacing: .18em; color: #8fb6e4; }
+  .kicker { margin: 0 0 14px; color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+  h1 { margin: 0; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 32px; font-weight: 700; letter-spacing: .04em; }
+  .sub { margin: 10px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  form { display: grid; gap: 12px; }
+  label { color: #c6d7e6; font-size: 12px; }
+  input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+  input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232, 106, 23, .14); }
+  button {
+    margin-top: 2px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .58; cursor: wait; }
+  .error { min-height: 19px; margin: 0; color: #ff9b8c; font-size: 12px; }
+  .foot { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .1); color: #71879b; font-size: 11px; line-height: 1.6; }
+  .foot a { color: #8fb6e4; text-decoration: none; }
+  .foot a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<main class="card">
+  <a class="brand" href="/" aria-label="MICANG AI 首页">
+    <img src="../assets/brand/micang-mark.png" alt="" width="180" height="170">
+    <span><strong>MICANG AI</strong><small>李凯思考笔记</small></span>
+  </a>
+  <p class="kicker">MICANG AI / COURSE DECK LIBRARY</p>
+  <h1>课程课件库</h1>
+  <p class="sub">内部资料，输入访问密码。</p>
+  <form autocomplete="off">
+    <label for="pw">访问密码</label>
+    <input id="pw" type="password" required autofocus autocomplete="current-password">
+    <p class="error" role="alert"></p>
+    <button type="submit">进入课件库</button>
+  </form>
+  <p class="foot">密码由 MICANG AI 统一维护，30 天内同一浏览器不用再输。<br>忘记密码，微信找李凯 · <a href="/">回官网</a></p>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var COOKIE = "mc_lib";
+  var TOKEN = "9f4c2b71e8a35d06c7b18f2d4e63a095";
+  var SALT = "L0WQFsR1xYyc2BJ6xA+SKQ==";
+  var EXPECTED = "lop/qsbSwLa7moZQbS6WEEUQRiV6SPDnUnPD1jdJs8o=";
+  var ITERATIONS = 150000;
+  var MAX_AGE = 60 * 60 * 24 * 30;
+
+  var form = document.querySelector("form");
+  var input = document.getElementById("pw");
+  var error = document.querySelector(".error");
+  var button = document.querySelector("button");
+
+  function toBytes(value) {
+    var raw = atob(value);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function safeNext() {
+    var next = new URLSearchParams(location.search).get("next") || "";
+    return next.indexOf("/lectures/library/") === 0 ? next : "/lectures/library/";
+  }
+
+  async function verify(password) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error("当前浏览器不支持安全校验，请用 https 打开。");
+    }
+    var key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    var bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: toBytes(SALT), iterations: ITERATIONS, hash: "SHA-256" },
+      key,
+      256
+    );
+    var actual = new Uint8Array(bits);
+    var expected = toBytes(EXPECTED);
+    var diff = 0;
+    for (var i = 0; i < expected.length; i += 1) diff |= actual[i] ^ expected[i];
+    return diff === 0;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    error.textContent = "";
+    button.disabled = true;
+    try {
+      if (!(await verify(input.value))) throw new Error("密码不对，再试一次。");
+      document.cookie = COOKIE + "=" + TOKEN + "; path=/; max-age=" + MAX_AGE + "; SameSite=Lax";
+      location.replace(safeNext());
+    } catch (err) {
+      error.textContent = err && err.message ? err.message : "校验失败，请重试。";
+      input.select();
+    } finally {
+      button.disabled = false;
+    }
+  });
+}());
+</script>
+</body>
+</html>

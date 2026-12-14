@@ -156,3 +156,13 @@ rsync -avz --delete -e "ssh -i ~/.ssh/id_ed25519_course" dist/ root@8.136.37.33:
 ## 回滚
 
 出问题就把 DNS 改回暂停或指回 `vinesy-cell.github.io`，服务器上的东西不动。备案号一旦下来，网站必须能访问，否则会被取消备案，所以回滚窗口只有几分钟。
+
+## 课件库密码门禁（2026-12-14 改版）
+
+`/lectures/library/` 不再用 Nginx Basic Auth（浏览器原生弹窗要填用户名），改成一次性密码页 + cookie：
+
+- 未持 `mc_lib` cookie 访问 `/lectures/library/**`，Nginx 直接 302 到 `/lectures/unlock.html?next=原路径`
+- 密码页 `public/lectures/unlock.html` 用 PBKDF2 校验（密码 `micang2026`），通过后写 `mc_lib` cookie（30 天），再跳回原路径
+- cookie 值必须与 `/etc/nginx/conf.d/micangai.conf` 里 `if ($cookie_mc_lib != "...")` 的字符串一致，改一边就要改另一边
+- 这层是「挡住正常入口」，不替代服务器权限：cookie 值写在页面脚本里，懂行的人能伪造。真要放敏感材料，另起 Basic Auth 或加签名的后端鉴权
+- 改完记得同步 `sync.sh` 的健康检查（现在期望 `302`，不是 `401`）
