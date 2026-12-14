@@ -1,4 +1,4 @@
-name: Deploy personal site
+name: Deploy lkaiopc.com redirect
 
 on:
   push:
@@ -20,22 +20,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Build static site
-        run: |
-          npm run build
-          npm run check
+      # 2026-12-14: micangai.com 备案通过并上线 ECS。
+      # lkaiopc.com 仅保留跳转（redirect-site/），正式站点源码仍在 main，
+      # 部署走 docs/deploy-ecs.md 的 rsync 流程，不再经 GitHub Pages 发布。
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./redirect-site
   deploy:
     environment:
       name: github-pages
