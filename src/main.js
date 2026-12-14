@@ -127,7 +127,7 @@ function renderHero(data) {
   document.querySelector("[data-hero-actions]").innerHTML = `
     <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}"${primaryWechat}>${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
     <a class="button button--ghost" href="${escapeHtml(hero.secondaryCta.href)}">${escapeHtml(hero.secondaryCta.label)}</a>
-    <a class="hero-film-link" href="./film/"><span class="play-dot" aria-hidden="true">▶</span>看 15 秒品牌片</a>
+    <a class="button button--ghost hero-film-link" href="./film/"><span class="play-dot" aria-hidden="true">▶</span>看 15 秒品牌片</a>
   `;
 
   const callNote = document.querySelector("[data-hero-call-note]");
