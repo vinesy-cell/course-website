@@ -1,0 +1,518 @@
+/* MICANG AI · 15 秒品牌片
+   独立播放页，沿用主站设计令牌，只负责这一页的排版。 */
+
+.film-page {
+  margin: 0;
+  color: #eef5ff;
+  background: #001a3a;
+}
+
+.film-page *,
+.film-page *::before,
+.film-page *::after {
+  box-sizing: border-box;
+}
+
+.film-wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.film-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 21, 48, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.film-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.film-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.film-logo img {
+  width: 34px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.film-logo span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+}
+
+.film-logo strong {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.09em;
+}
+
+.film-logo small {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.film-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.film-nav a {
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.film-nav a:hover {
+  color: #fff;
+}
+
+.film-nav .film-back {
+  padding: 8px 13px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+}
+
+.film-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 84px 0 60px;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(0, 90, 170, 0.28), transparent 34%),
+    linear-gradient(180deg, #002a56 0%, #001a3a 74%);
+}
+
+.film-grid-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(143, 182, 228, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 182, 228, 0.18) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, #000, transparent 78%);
+}
+
+.film-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.film-eyebrow,
+.film-kicker {
+  margin: 0;
+  color: var(--orange-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.film-hero h1 {
+  margin: 18px 0 20px;
+  max-width: 760px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7.4vw, 96px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.film-hero h1 em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.film-lead {
+  margin: 0 0 42px;
+  max-width: 600px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.film-player {
+  margin: 0 0 30px;
+}
+
+.film-frame {
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 36px 90px rgba(0, 10, 26, 0.52);
+}
+
+.film-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: cover;
+}
+
+.film-player-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 12px 2px 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.film-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.film-actions .button {
+  min-height: 50px;
+}
+
+.film-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 5px;
+}
+
+.film-text-link:hover {
+  color: var(--orange-300);
+  border-color: var(--orange);
+}
+
+.film-disclaimer {
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.44);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.film-section {
+  padding: 84px 0;
+}
+
+.film-method {
+  background: #f7fafe;
+  color: #081c2f;
+}
+
+.film-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.film-section-head h2,
+.film-context h2,
+.film-cta h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.film-method .film-kicker {
+  color: var(--blue-700);
+}
+
+.film-method h2 {
+  color: var(--blue-900);
+}
+
+.film-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: rgba(0, 63, 136, 0.12);
+  border: 1px solid rgba(0, 63, 136, 0.12);
+}
+
+.film-point {
+  position: relative;
+  padding: 34px 30px 32px;
+  background: #fff;
+}
+
+.film-point::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 42px;
+  height: 3px;
+  background: var(--orange);
+}
+
+.film-point-no {
+  color: var(--orange-600);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.film-point h3 {
+  margin: 18px 0 12px;
+  color: var(--blue-900);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.film-point p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.film-context {
+  background: #002a56;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.film-context-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.film-context h2 {
+  margin-top: 16px;
+  color: #fff;
+}
+
+.film-context-copy p {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.film-context-copy .film-text-link {
+  margin-top: 6px;
+}
+
+.film-cta {
+  padding: 78px 0;
+  background: var(--orange);
+  color: #fff;
+}
+
+.film-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.film-cta .film-kicker {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.film-cta h2 {
+  margin-top: 14px;
+  color: #fff;
+}
+
+.film-cta .button {
+  flex: none;
+  color: var(--blue-900);
+  background: #fff;
+}
+
+.film-cta .button:hover {
+  background: var(--blue-100);
+}
+
+.film-footer {
+  padding: 34px 0;
+  background: #00142e;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.film-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.film-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.film-footer-brand img {
+  width: 28px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.film-footer-brand div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.3;
+}
+
+.film-footer-brand strong {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.film-footer-brand span,
+.film-footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.film-footer p a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .film-wrap {
+    width: min(calc(100% - 32px), 720px);
+  }
+
+  .film-nav {
+    gap: 14px;
+  }
+
+  .film-nav a:not(.film-back) {
+    display: none;
+  }
+
+  .film-hero {
+    padding-top: 58px;
+  }
+
+  .film-hero h1 {
+    font-size: clamp(44px, 11vw, 72px);
+  }
+
+  .film-lead {
+    font-size: 15px;
+  }
+
+  .film-section {
+    padding: 60px 0;
+  }
+
+  .film-points,
+  .film-context-grid {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .film-context-grid {
+    gap: 32px;
+  }
+
+  .film-cta-inner,
+  .film-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .film-cta {
+    padding: 58px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .film-top-inner {
+    min-height: 64px;
+  }
+
+  .film-logo small {
+    display: none;
+  }
+
+  .film-hero {
+    padding: 46px 0 40px;
+  }
+
+  .film-hero h1 {
+    margin-top: 14px;
+  }
+
+  .film-player-meta {
+    gap: 6px 14px;
+  }
+
+  .film-actions {
+    gap: 18px;
+  }
+
+  .film-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .film-section-head {
+    display: block;
+  }
+
+  .film-section-head h2 {
+    margin-top: 12px;
+  }
+
+  .film-point {
+    padding: 28px 22px;
+  }
+
+  .film-point::before {
+    left: 22px;
+  }
+
+  .film-footer p {
+    line-height: 1.7;
+  }
+}

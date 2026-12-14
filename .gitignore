@@ -21,3 +21,7 @@ _raw/
 *.sketch
 *.mov
 *.mp4
+
+# 品牌片网页版：允许进入仓库，源素材仍不进仓库
+!public/assets/film/
+!public/assets/film/*.mp4
