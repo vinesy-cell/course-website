@@ -81,7 +81,7 @@
     var active = isFullscreen();
     app.classList.toggle("is-fullscreen", active);
     if (fullBtn) fullBtn.textContent = active ? "退出全屏" : "全屏";
-    if (active) revealExit();
+    if (active) { revealExit(); focusDeck(); }
     else exitBtn.classList.remove("is-visible");
     applyScale();
     show(index);
@@ -122,12 +122,23 @@
     else requestFullscreen();
   }
 
+  function isTyping(target) {
+    if (!target) return false;
+    var tag = (target.tagName || "").toLowerCase();
+    return tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
+  }
+
+  function focusDeck() {
+    try { app.focus({ preventScroll: true }); } catch (e) { app.focus(); }
+  }
+
   function onKey(event) {
+    if (isTyping(event.target)) return;
     var key = event.key;
-    if (key === "ArrowRight" || key === "PageDown" || key === " " || key === "Enter") {
+    if (key === "ArrowRight" || key === "ArrowDown" || key === "PageDown" || key === " " || key === "Enter" || key === "n" || key === "N") {
       event.preventDefault();
       go(1);
-    } else if (key === "ArrowLeft" || key === "PageUp" || key === "Backspace") {
+    } else if (key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp" || key === "Backspace" || key === "p" || key === "P") {
       event.preventDefault();
       go(-1);
     } else if (key === "Home") {
