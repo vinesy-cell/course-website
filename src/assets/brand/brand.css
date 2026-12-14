@@ -1,0 +1,85 @@
+/* MICANG AI 全站统一品牌标识
+   首页、知识页、课件库、工作台共用同一套结构与尺寸：
+   同一个标、同一个字标、同样的大小，点击都回首页。 */
+
+.mc-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.mc-brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: 30px;
+  height: auto;
+}
+
+.mc-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+}
+
+.mc-brand-copy strong,
+.mc-brand-copy small,
+.mc-brand-context {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.mc-brand-copy strong {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+}
+
+.mc-brand-copy small {
+  color: #8fb6e4;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+/* 页面标识（课件库 / 工作台），与品牌名之间用一个小圆点分隔 */
+.mc-brand-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.mc-brand-context::before {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e86a17;
+  content: "";
+}
+
+@media (max-width: 560px) {
+  .mc-brand {
+    gap: 9px;
+  }
+
+  .mc-brand img {
+    width: 26px;
+  }
+
+  .mc-brand-copy strong {
+    font-size: 13px;
+  }
+
+  .mc-brand-copy small {
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+}
