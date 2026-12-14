@@ -668,7 +668,7 @@ h2 {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: var(--slide-bg) !important;
+  background-color: #000 !important;
   background-image: none !important;
   transition: none;
 }
@@ -725,7 +725,7 @@ h2 {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: var(--slide-bg) !important;
+  background-color: #000 !important;
   background-image: none !important;
 }
 .deck-app.is-export .slide.is-active {

@@ -57,10 +57,10 @@
     var color = slideColor(slides[index]);
     app.style.setProperty("--slide-bg", color);
     if (app.classList.contains("is-fullscreen")) {
-      stage.style.backgroundColor = color;
+      stage.style.backgroundColor = "#000";
       stage.style.backgroundImage = "none";
-      document.documentElement.style.backgroundColor = color;
-      document.body.style.backgroundColor = color;
+      document.documentElement.style.backgroundColor = "#000";
+      document.body.style.backgroundColor = "#000";
     } else {
       stage.style.backgroundColor = "";
       stage.style.backgroundImage = "";
