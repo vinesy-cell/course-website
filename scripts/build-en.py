@@ -343,6 +343,16 @@ def patch_zh_lang() -> None:
         print(f"lang switch added: {rel}")
 
 
+
+def strip_comments() -> None:
+    """English pages carry no leftover Chinese HTML comments."""
+    for path in EN.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        cleaned = re.sub(r"<!--[\s\S]*?-->", "", text)
+        if cleaned != text:
+            path.write_text(cleaned, encoding="utf-8")
+
+
 def scan() -> None:
     bad = 0
     for path in sorted(EN.rglob("*.html")):
@@ -607,5 +617,6 @@ if __name__ == "__main__":
     build_faq()
     build_articles()
     build_podcast_player()
+    strip_comments()
     if "--scan" in sys.argv:
         sys.exit(1 if scan() else 0)
