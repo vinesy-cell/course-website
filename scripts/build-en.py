@@ -89,7 +89,7 @@ PAGES = {
             "title": "Podcast: Kai on Industry and Cities | Max LI",
             "description": "An audio series on the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. 62 episodes, published in Chinese on Ximalaya.",
             "og_title": "Podcast: Kai on Industry and Cities",
-            "og_description": "Industry, cities and AI — the audio companion to Notes by Max LI.",
+            "og_description": "Industry, cities and AI — the audio companion to Max LI's Notebook.",
             "type": "website",
         },
     },
@@ -103,14 +103,14 @@ def header_html(current: str, zh: str) -> str:
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     nav = "".join(links)
     return f'''<header class="knowledge-header">
-<a class="knowledge-brand" href="/en/"><span><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>MICANG AI · Notes by Max LI</a>
+<a class="knowledge-brand" href="/en/"><span><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>MICANG AI · Max LI's Notebook</a>
 <nav aria-label="Knowledge pages">{nav}</nav>
 <a class="lang-switch" href="{zh}" hreflang="zh-CN" lang="zh-CN">中文</a>
 </header>'''
 
 
 FOOTER = '''<footer class="knowledge-footer">
-<span>© 2026 MICANG AI · Notes by Max LI</span>
+<span>© 2026 MICANG AI · Max LI's Notebook</span>
 <span>Hangzhou Xiahe Micang Cultural &amp; Creative Co., Ltd.</span>
 </footer>'''
 
@@ -373,8 +373,8 @@ def scan() -> None:
 
 
 ARTICLES_META = {
-    "title": "Article library: 85 published essays | Notes by Max LI",
-    "description": "Eighty-five published essays from Notes by Max LI, organised into four long-running columns: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
+    "title": "Article library: 85 published essays | Max LI's Notebook",
+    "description": "Eighty-five published essays from Max LI's Notebook, organised into four long-running columns: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
     "og_title": "Article library: 85 published essays",
     "og_description": "Four long-running columns, newest first. Every card opens the original essay on WeChat.",
     "type": "website",
@@ -507,10 +507,10 @@ def build_articles() -> None:
     body = f'''<body>
 {header_html("articles", "/articles/")}
 <main class="articles-main">
-<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">Notes by Max LI &#183; Article library</p><h1>Write the problem deep,<br /><span>keep the judgment.</span></h1><p class="articles-deck">Long essays already published in &#8220;Notes by Max LI&#8221;, kept in four long-running columns instead of chasing volume. Every card opens the original on WeChat &#8212; this page is an index, not a reprint.</p><div class="articles-stats"><div><strong>85</strong><span>published essays</span></div><div><strong>04</strong><span>long-running columns</span></div><div><strong>85</strong><span>WeChat originals</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>threads,<br />still writing.</span></div></div></section>
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">Max LI's Notebook &#183; Article library</p><h1>Write the problem deep,<br /><span>keep the judgment.</span></h1><p class="articles-deck">Long essays already published in &#8220;Max LI's Notebook&#8221;, kept in four long-running columns instead of chasing volume. Every card opens the original on WeChat &#8212; this page is an index, not a reprint.</p><div class="articles-stats"><div><strong>85</strong><span>published essays</span></div><div><strong>04</strong><span>long-running columns</span></div><div><strong>85</strong><span>WeChat originals</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>threads,<br />still writing.</span></div></div></section>
 <section class="articles-categories" aria-label="Article columns">{cat_buttons}</section>
 <section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="Filter by column">{filters}</div><label class="articles-search"><span class="sr-only">Search articles</span><input id="article-search" type="search" placeholder="Search titles, summaries or columns" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">Showing 85 articles</p><p>Newest first &#183; every card opens the original on WeChat</p></div><div class="articles-grid">{"".join(cards)}</div><p class="articles-empty" hidden>No matching articles. Try another keyword.</p></section>
-<section class="articles-note"><p><strong>Reading note</strong>Every essay first appeared on the WeChat account &#8220;Notes by Max LI&#8221;. This site only indexes them; the published version is authoritative.</p><a href="/en/#contact">Bring a real question and talk <span aria-hidden="true">\u2192</span></a></section>
+<section class="articles-note"><p><strong>Reading note</strong>Every essay first appeared on the WeChat account &#8220;Max LI's Notebook&#8221;. This site only indexes them; the published version is authoritative.</p><a href="/en/#contact">Bring a real question and talk <span aria-hidden="true">\u2192</span></a></section>
 </main>
 {FOOTER}
 {ART_JS}
@@ -547,8 +547,8 @@ def build_articles() -> None:
 
 
 PODCAST_META = {
-    "title": "Podcast: Kai on Industry and Cities | Notes by Max LI",
-    "description": "Kai on Industry and Cities is the audio series of Notes by Max LI: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. 62 episodes, updated on Ximalaya, playable in-site.",
+    "title": "Podcast: Kai on Industry and Cities | Max LI's Notebook",
+    "description": "Kai on Industry and Cities is the audio series of Max LI's Notebook: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. 62 episodes, updated on Ximalaya, playable in-site.",
     "og_title": "Podcast: Kai on Industry and Cities",
     "og_description": "Industry, cities and AI — heard on the move. 62 episodes, playable in-site.",
     "type": "website",
@@ -587,13 +587,13 @@ def build_podcast_player() -> None:
         "@context": "https://schema.org",
         "@type": "PodcastSeries",
         "name": "Kai on Industry and Cities",
-        "alternateName": "Notes by Max LI · Kai on Industry and Cities",
-        "description": "An audio series on industry, cities and AI, part of Notes by Max LI: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
+        "alternateName": "Max LI's Notebook · Kai on Industry and Cities",
+        "description": "An audio series on industry, cities and AI, part of Max LI's Notebook: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
         "url": "https://lkaiopc.com/en/podcast/",
         "inLanguage": "en",
         "numberOfEpisodes": 62,
         "author": {"@type": "Person", "@id": "https://lkaiopc.com/#li-kai", "name": "Max LI"},
-        "partOfSeries": {"@type": "CreativeWorkSeries", "name": "Notes by Max LI"},
+        "partOfSeries": {"@type": "CreativeWorkSeries", "name": "Max LI's Notebook"},
         "sameAs": ["https://www.ximalaya.com/album/119665578"],
         "isPartOf": {"@id": "https://lkaiopc.com/#website"},
     }

@@ -55,7 +55,7 @@ const UI = {
     locationLabel: "Based in",
     availabilityLabel: "Availability",
     wechatQrAlt: "WeChat QR code for Max LI",
-    accountQrAlt: "QR code for Notes by Max LI",
+    accountQrAlt: "QR code for Max LI's Notebook",
     accountFollow: "Follow “{T}”",
     footerPhone: "Phone · {T}",
     footerBiz: "Business · {T}",

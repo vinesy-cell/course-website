@@ -4,7 +4,7 @@
     "brand": "MICANG AI",
     "company": "Hangzhou Xiahe Micang Cultural & Creative Co., Ltd.",
     "title": "Max LI | Putting AI into the real work · MICANG AI",
-    "description": "Max LI is an AI enterprise-application practitioner from the Zhejiang University community, founder of MICANG AI and the writer behind Notes by Max LI. Zhejiang University MBA, former vice president of Xinxiang Group, with 20 years in industrial real estate, park operations and organisational management. His work focuses on where AI actually lands: investment promotion, park operations, enterprise services and how teams work.",
+    "description": "Max LI is an AI enterprise-application practitioner from the Zhejiang University community, founder of MICANG AI and the writer behind Max LI's Notebook, a publication of thinking notes on industry, cities and AI. Zhejiang University MBA, former vice president of Xinxiang Group, with 20 years in industrial real estate, park operations and organisational management. His work focuses on where AI actually lands: investment promotion, park operations, enterprise services and how teams work.",
     "syncedAt": "2026-12-05T00:00:00.000Z",
     "publicPrices": true
   },
@@ -56,7 +56,7 @@
   ],
   "hero": {
     "title": "Put AI into the real work, turn experience into systems that run",
-    "eyebrow": "MICANG AI · NOTES BY MAX LI",
+    "eyebrow": "MICANG AI · MAX LI'S NOTEBOOK",
     "titleLines": [
       "Hello, I'm",
       "Max LI."
@@ -307,7 +307,7 @@
       }
     ],
     "note": {
-      "text": "Knowledge products and writing are not a delivery step. The manuscript, the handbook and Notes by Max LI keep publishing what the field teaches; if you want context first, start with the research and the articles.",
+      "text": "Knowledge products and writing are not a delivery step. The manuscript, the handbook and Max LI's Notebook keep publishing what the field teaches; if you want context first, start with the research and the articles.",
       "links": [
         {
           "label": "Read the research",
@@ -730,7 +730,7 @@
     "paragraphs": [
       "Max LI is an AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA with first-class scholarship; his research topic was competitive strategy for industrial park development and operations.",
       "Former vice president of Xinxiang Group, with long experience in industrial real estate, park operations and organisational management. From project appraisal and investment promotion to government-enterprise coordination and organisation, he has made judgments and pushed work along the full chain.",
-      "Today he focuses on where AI lands in investment promotion, park operations, enterprise services and how teams work — acting as a translator between government, parks and companies: turning policy, enterprise needs, park resources and organisational action into one workable chain. Notes by Max LI is MICANG AI's content brand, recording what industry, AI and enterprise floors actually look like."
+      "Today he focuses on where AI lands in investment promotion, park operations, enterprise services and how teams work — acting as a translator between government, parks and companies: turning policy, enterprise needs, park resources and organisational action into one workable chain. Max LI's Notebook is MICANG AI's content brand, recording what industry, AI and enterprise floors actually look like."
     ],
     "timeline": [
       {
@@ -782,7 +782,7 @@
       "SenseTime-certified AI+ Data Analyst",
       "Expert lecturer, Qiuzhi Qixin AI Research Institute"
     ],
-    "role": "Founder, MICANG AI / Author, Notes by Max LI"
+    "role": "Founder, MICANG AI / Author, Max LI's Notebook"
   },
   "insights": {
     "index": "10",
@@ -848,7 +848,7 @@
     "channels": [
       {
         "name": "WeChat newsletter",
-        "value": "Notes by Max LI"
+        "value": "Max LI's Notebook"
       },
       {
         "name": "Video channel",
@@ -875,7 +875,7 @@
     "email": "likai@micangai.com",
     "emailBiz": "info@micangai.com",
     "wechat": "Scan to add Max LI on WeChat",
-    "account": "Notes by Max LI",
+    "account": "Max LI's Notebook",
     "location": "Hangzhou · remote or on site",
     "availability": "Booking now",
     "qr": {
@@ -894,7 +894,7 @@
   "footer": {
     "tagline": "Turning complex experience into systems that run.",
     "company": "Hangzhou Xiahe Micang Cultural & Creative Co., Ltd.",
-    "copyright": "© 2026 MICANG AI · Notes by Max LI",
+    "copyright": "© 2026 MICANG AI · Max LI's Notebook",
     "icp": "",
     "links": [
       {
