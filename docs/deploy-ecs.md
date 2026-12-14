@@ -166,3 +166,11 @@ rsync -avz --delete -e "ssh -i ~/.ssh/id_ed25519_course" dist/ root@8.136.37.33:
 - cookie 值必须与 `/etc/nginx/conf.d/micangai.conf` 里 `if ($cookie_mc_lib != "...")` 的字符串一致，改一边就要改另一边
 - 这层是「挡住正常入口」，不替代服务器权限：cookie 值写在页面脚本里，懂行的人能伪造。真要放敏感材料，另起 Basic Auth 或加签名的后端鉴权
 - 改完记得同步 `sync.sh` 的健康检查（现在期望 `302`，不是 `401`）
+
+## 品牌片视频编码基准（2026-12-14）
+
+- 服务器出口实测约 3.8–3.9 Mbps（3 Mbps 档），视频码率必须留余量，取 ≤2.0 Mbps。
+- 现用两版：`micang-ai-15s-1080p30.mp4`（1920×1080@30，1877 kbps，3.5 MB）、`micang-ai-15s-720p30.mp4`（1280×720@30，941 kbps，1.9 MB），均 H.264 High + AAC 96k + `+faststart`。
+- 页面 `src/film/index.html` 按 `data-hd`/`data-sd` 输出 src，≤640px 屏自动切 720p。
+- nginx 对 mp4/webm/m4v/vtt 单独设 `expires 30d`，回访不再重复下载。
+- 以后换片：先 `ffprobe` 看码率，超过 2.2 Mbps 就用上面的 ffmpeg 参数重编，别直接上传原片。
