@@ -18,6 +18,12 @@ ensureDirectory(dist);
 fs.cpSync(source, dist, { recursive: true });
 fs.cpSync(publicDirectory, dist, { recursive: true });
 fs.copyFileSync(contentFile, path.join(dist, "site-data.json"));
+const enDataFile = path.join(projectRoot, "content", "site-data.en.json");
+if (fs.existsSync(enDataFile)) {
+  ensureDirectory(path.join(dist, "en"));
+  fs.copyFileSync(enDataFile, path.join(dist, "en", "site-data.json"));
+}
+
 if (fs.existsSync(articlesFile)) {
   fs.copyFileSync(articlesFile, path.join(dist, "articles.json"));
 }

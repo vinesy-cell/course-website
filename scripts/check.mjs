@@ -336,8 +336,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 9 + localArticleCount) {
-  console.error(`站点地图应有 ${9 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 17 + localArticleCount) {
+  console.error(`站点地图应有 ${17 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
@@ -405,4 +405,67 @@ console.log("网站检查通过");
 console.log(`主标题：${data.hero.title}`);
 console.log(`课程方向：${data.courses.items.length}`);
 console.log(`合作方式：${data.services.items.length}`);
+
+const enRequired = [
+  "dist/en/index.html",
+  "dist/en/site-data.json",
+  "dist/en/about/index.html",
+  "dist/en/cases/index.html",
+  "dist/en/faq/index.html",
+  "dist/en/articles/index.html",
+  "dist/en/podcast/index.html",
+  "dist/en/research/external-operating-system/index.html",
+  "dist/en/research/operating-pnl/index.html",
+];
+const enMissing = enRequired.filter((file) => !fs.existsSync(path.join(projectRoot, file)));
+if (enMissing.length) {
+  console.error("缺少英文站文件：");
+  enMissing.forEach((file) => console.error(`- ${file}`));
+  process.exit(1);
+}
+
+const enData = JSON.parse(
+  fs.readFileSync(path.join(projectRoot, "dist", "en", "site-data.json"), "utf8"),
+);
+const enSerialized = JSON.stringify(enData);
+for (const key of ["hero", "services", "cases", "courses", "research", "about", "insights", "contact", "footer", "catalog", "faq"]) {
+  if (!enData[key]) {
+    console.error(`英文站点数据缺少 ${key}`);
+    process.exit(1);
+  }
+}
+if (/一-鿿/.test(enSerialized)) {
+  console.error("英文站点数据中仍有中文字符");
+  process.exit(1);
+}
+
+const enPages = enRequired.filter((file) => file.endsWith("index.html")).map((file) => fs.readFileSync(path.join(projectRoot, file), "utf8"));
+const enChinese = enPages.filter((html) => {
+  const body = html
+    .replace(/<a class="lang-switch"[\s\S]*?<\/a>/g, "")
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
+  return /\u4e00-\u9fff/.test(body);
+});
+if (enChinese.length) {
+  console.error(`英文页仍有中文碎片：${enChinese.length} 页`);
+  process.exit(1);
+}
+if (enPages.some((html) => !html.includes('<html lang="en">') || !html.includes('hreflang="zh-CN"') || !html.includes('hreflang="en"'))) {
+  console.error("英文页语言标记或 hreflang 不正确");
+  process.exit(1);
+}
+const enArticleCount = (fs.readFileSync(path.join(projectRoot, "dist/en/articles/index.html"), "utf8").match(/class="article-card /g) || []).length;
+if (enArticleCount !== articleTotal) {
+  console.error(`英文文章库数量应与中文一致：${enArticleCount} / ${articleTotal}`);
+  process.exit(1);
+}
+
+const enSitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "utf8");
+const enSitemapCount = (enSitemap.match(/https:\/\/lkaiopc\.com\/en\//g) || []).length;
+if (enSitemapCount < 8) {
+  console.error(`sitemap 缺少英文页：${enSitemapCount} 条`);
+  process.exit(1);
+}
+
 console.log(`首页深度文章：${data.insights.items.length}`);

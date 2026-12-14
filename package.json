@@ -22,6 +22,8 @@
     "watch": "node scripts/watch.mjs",
     "publish": "node scripts/publish.mjs",
     "setup:github": "node scripts/setup-github.mjs",
-    "articles:weekly": "bash scripts/weekly-articles.sh"
+    "articles:weekly": "bash scripts/weekly-articles.sh",
+    "en:build": "python3 scripts/build-en.py",
+    "en:scan": "python3 scripts/build-en.py --scan"
   }
 }

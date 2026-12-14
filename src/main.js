@@ -1,5 +1,75 @@
 import { updateIssueCounters } from "./issue-counter.js";
 
+const LANG = document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "zh";
+const UI = {
+  zh: {
+    dataError: "无法读取网站内容数据",
+    mobileNav: "移动端导航",
+    wechatCta: "加微信咨询",
+    growingNote: "名单持续更新中。",
+    growingNoteStrong: "<strong>名单持续更新中。</strong>",
+    serviceAria: "查看与{T}相关的服务",
+    resultLabel: "结果",
+    caseWord: "案例",
+    caseAria: "阅读案例：{T}",
+    outputLabel: "交付",
+    serviceCta: "聊聊这个方向",
+    valueLabel: "阶段价值",
+    audienceLabel: "适合",
+    thesisKicker: "CORE THESIS · 持续研究",
+    readMore: "阅读全文",
+    phoneLabel: "电话",
+    emailLabel: "邮箱",
+    locationLabel: "所在与方式",
+    availabilityLabel: "档期",
+    wechatQrAlt: "添加李凯微信二维码",
+    accountQrAlt: "李凯思考笔记公众号二维码",
+    accountFollow: "关注「{T}」",
+    footerPhone: "电话 · {T}",
+    footerBiz: "商务合作 · {T}",
+    formMissing: "请至少填写姓名、联系方式和想解决的问题。",
+    formSavedCopied: "信息已保存在本机，邮箱 {E} 已复制。发邮件时把问题附上即可。",
+    formSaved: "信息已保存在本机。你可以直接发送邮件到 {E}，或拨打电话联系。",
+    defaultTitle: "把 AI 放进真实业务现场",
+    loadFailTitle: "网站内容加载失败",
+    loadFailAction: "请刷新页面，或直接联系",
+  },
+  en: {
+    dataError: "Could not load the site content.",
+    mobileNav: "Mobile navigation",
+    wechatCta: "Message on WeChat",
+    growingNote: "The list keeps growing.",
+    growingNoteStrong: "<strong>The list keeps growing.</strong>",
+    serviceAria: "See services related to {T}",
+    resultLabel: "Result",
+    caseWord: "Case",
+    caseAria: "Read the case: {T}",
+    outputLabel: "Deliverable",
+    serviceCta: "Discuss this line",
+    valueLabel: "Value at this stage",
+    audienceLabel: "For",
+    thesisKicker: "CORE THESIS · ONGOING RESEARCH",
+    readMore: "Read the essay",
+    phoneLabel: "Phone",
+    emailLabel: "Email",
+    locationLabel: "Based in",
+    availabilityLabel: "Availability",
+    wechatQrAlt: "WeChat QR code for Max LI",
+    accountQrAlt: "QR code for Notes by Max LI",
+    accountFollow: "Follow “{T}”",
+    footerPhone: "Phone · {T}",
+    footerBiz: "Business · {T}",
+    formMissing: "Please fill in at least your name, contact and the problem.",
+    formSavedCopied: "Saved locally. Email {E} copied — attach your problem when you write.",
+    formSaved: "Saved locally. You can email {E} or call directly.",
+    defaultTitle: "Putting AI into the real work",
+    loadFailTitle: "The site content failed to load",
+    loadFailAction: "Please refresh, or contact",
+  },
+}[LANG];
+const t = (key, vars = {}) =>
+  Object.entries(vars).reduce((out, [k, v]) => out.replaceAll(`{${k}}`, String(v)), UI[key] ?? key);
+
 const escapeHtml = (value = "") =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -14,7 +84,7 @@ const toneClass = (tone = "blue") => `tone-${["green", "orange", "blue"].include
 
 async function loadData() {
   const response = await fetch("./site-data.json", { cache: "no-store" });
-  if (!response.ok) throw new Error("无法读取网站内容数据");
+  if (!response.ok) throw new Error(t("dataError"));
   return response.json();
 }
 
@@ -29,9 +99,9 @@ function renderNavigation(data) {
 
   nav.innerHTML = links;
   mobile.innerHTML = `
-    <nav aria-label="移动端导航">${links}</nav>
+    <nav aria-label="${t("mobileNav")}">${links}</nav>
     <div class="mobile-nav-actions">
-      <a class="button button--orange" href="#contact" data-wechat-open>加微信咨询 ${iconArrow}</a>
+      <a class="button button--orange" href="#contact" data-wechat-open>${t("wechatCta")} ${iconArrow}</a>
     </div>
   `;
 }
@@ -53,7 +123,7 @@ function renderHero(data) {
   document.querySelector("[data-hero-lead]").textContent = hero.lead;
   document.querySelector("[data-hero-description]").textContent = hero.description;
 
-  const primaryWechat = /微信/.test(hero.primaryCta.label) ? " data-wechat-open" : "";
+  const primaryWechat = /微信|wechat/i.test(hero.primaryCta.label) ? " data-wechat-open" : "";
   document.querySelector("[data-hero-actions]").innerHTML = `
     <a class="button button--orange" href="${escapeHtml(hero.primaryCta.href)}"${primaryWechat}>${escapeHtml(hero.primaryCta.label)} ${iconArrow}</a>
     <a class="button button--ghost" href="${escapeHtml(hero.secondaryCta.href)}">${escapeHtml(hero.secondaryCta.label)}</a>
@@ -100,7 +170,7 @@ function renderProblems(data) {
     )
     .join("");
   const conclusion = document.querySelector("[data-problems-conclusion]");
-  conclusion.innerHTML = escapeHtml(problems.conclusion).replace("工具层", "<strong>工具层</strong>");
+  conclusion.innerHTML = escapeHtml(problems.conclusion);
 }
 
 function renderStats(data) {
@@ -126,8 +196,8 @@ function renderStats(data) {
     .map((item) => escapeHtml(item.name))
     .join(" · ");
   const note = escapeHtml(units.note).replace(
-    "名单持续更新中。",
-    "<strong>名单持续更新中。</strong>",
+    t("growingNote"),
+    t("growingNoteStrong"),
   );
 
   unitsTarget.innerHTML = `
@@ -190,7 +260,7 @@ function renderWork(data) {
           <p class="work-step-desc">${escapeHtml(item.description)}</p>
           <div class="work-step-foot">
             <span>${escapeHtml(item.meta)}</span>
-            <a href="#services" aria-label="查看与${escapeHtml(item.title)}相关的服务">${iconArrow}</a>
+            <a href="#services" aria-label="${t("serviceAria", { T: escapeHtml(item.title) })}">${iconArrow}</a>
           </div>
         </article>
       `,
@@ -222,10 +292,10 @@ function renderCases(data) {
           <p class="case-client">${escapeHtml(item.client)}</p>
           <h3>${item.titleLines ? item.titleLines.map((line) => escapeHtml(line)).join("<br />") : escapeHtml(item.title)}</h3>
           <p class="case-summary">${escapeHtml(item.summary)}</p>
-          <p class="case-result"><span>结果</span><strong${item.issue ? " data-issue-counter" : ""}>${escapeHtml(item.result)}</strong></p>
+          <p class="case-result"><span>${t("resultLabel")}</span><strong${item.issue ? " data-issue-counter" : ""}>${escapeHtml(item.result)}</strong></p>
           <div class="case-card-foot">
-            <span>案例</span>
-            <a href="${escapeHtml(item.href)}" aria-label="阅读案例：${escapeHtml(item.title)}">${iconArrow}</a>
+            <span>${t("caseWord")}</span>
+            <a href="${escapeHtml(item.href)}" aria-label="${t("caseAria", { T: escapeHtml(item.title) })}">${iconArrow}</a>
           </div>
         </article>
       `,
@@ -250,7 +320,7 @@ function renderMethod(data) {
           <h3>${escapeHtml(step.title)}</h3>
           <p class="method-format">${escapeHtml(step.format)}</p>
           <p class="method-desc">${escapeHtml(step.description)}</p>
-          <p class="method-output"><span>交付</span>${escapeHtml(step.output)}</p>
+          <p class="method-output"><span>${t("outputLabel")}</span>${escapeHtml(step.output)}</p>
         </article>
       `,
     )
@@ -277,7 +347,7 @@ function renderServices(data) {
           <p class="service-price">
             <strong>${escapeHtml(item.price)}</strong>${item.priceUnit ? `<span>${escapeHtml(item.priceUnit)}</span>` : ""}
           </p>
-          <a class="service-link" href="#contact">${escapeHtml(item.ctaLabel || "聊聊这个方向")} ${iconArrow}</a>
+          <a class="service-link" href="#contact">${escapeHtml(item.ctaLabel || t("serviceCta"))} ${iconArrow}</a>
         </article>
       `,
     )
@@ -306,7 +376,7 @@ function renderServices(data) {
               </div>
             </div>
             <p class="svm-text">${escapeHtml(card.text)}</p>
-            <p class="svm-value"><span>阶段价值</span>${escapeHtml(card.value)}</p>
+            <p class="svm-value"><span>${t("valueLabel")}</span>${escapeHtml(card.value)}</p>
           </article>
         `).join("")}
       </div>
@@ -351,7 +421,7 @@ function renderCourses(data) {
           </div>
           <h3>${escapeHtml(course.title)}</h3>
           <p class="course-desc">${escapeHtml(course.description)}</p>
-          <p class="course-audience"><span>适合</span>${escapeHtml(course.audience)}</p>
+          <p class="course-audience"><span>${t("audienceLabel")}</span>${escapeHtml(course.audience)}</p>
           <ul class="course-outcomes">
             ${course.outcomes.map((outcome) => `<li>${escapeHtml(outcome)}</li>`).join("")}
           </ul>
@@ -387,7 +457,7 @@ function renderResearch(data) {
   const theme = data.research.theme;
   document.querySelector("[data-research-theme]").innerHTML = `
     <div>
-      <p class="theme-kicker">CORE THESIS · 持续研究</p>
+      <p class="theme-kicker">${t("thesisKicker")}</p>
       <h3>${escapeHtml(theme.title)}</h3>
       <p>${escapeHtml(theme.description)}</p>
     </div>
@@ -429,7 +499,7 @@ function renderInsights(data) {
           </div>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.excerpt || "")}</p>
-          <span class="insight-read">${escapeHtml(item.urlLabel || "阅读全文")} ${iconArrow}</span>
+          <span class="insight-read">${escapeHtml(item.urlLabel || t("readMore"))} ${iconArrow}</span>
           </div>
         </a>
       `;
@@ -482,27 +552,27 @@ function renderContact(data) {
 
   document.querySelector("[data-contact-methods]").innerHTML = `
     <a class="contact-method" href="tel:${escapeHtml(contact.phone)}">
-      <span>电话</span><strong>${escapeHtml(contact.phone)}</strong>
+      <span>${t("phoneLabel")}</span><strong>${escapeHtml(contact.phone)}</strong>
     </a>
     <a class="contact-method" href="mailto:${escapeHtml(contact.email)}">
-      <span>邮箱</span><strong>${escapeHtml(contact.email)}</strong>
+      <span>${t("emailLabel")}</span><strong>${escapeHtml(contact.email)}</strong>
     </a>
     <div class="contact-method">
-      <span>所在与方式</span><strong>${escapeHtml(contact.location)}</strong>
+      <span>${t("locationLabel")}</span><strong>${escapeHtml(contact.location)}</strong>
     </div>
     <div class="contact-method">
-      <span>档期</span><strong class="availability"><i></i>${escapeHtml(contact.availability)}</strong>
+      <span>${t("availabilityLabel")}</span><strong class="availability"><i></i>${escapeHtml(contact.availability)}</strong>
     </div>
   `;
 
   document.querySelector("[data-contact-qr]").innerHTML = `
     <figure>
-      <img src="./${escapeHtml(contact.qr.wechat)}" alt="添加李凯微信二维码" loading="lazy" />
+      <img src="${escapeHtml(contact.qr.wechat)}" alt="${t("wechatQrAlt")}" loading="lazy" />
       <figcaption>${escapeHtml(contact.wechat)}</figcaption>
     </figure>
     <figure>
-      <img src="./${escapeHtml(contact.qr.account)}" alt="李凯思考笔记公众号二维码" loading="lazy" />
-      <figcaption>关注「${escapeHtml(contact.account)}」</figcaption>
+      <img src="${escapeHtml(contact.qr.account)}" alt="${t("accountQrAlt")}" loading="lazy" />
+      <figcaption>${t("accountFollow", { T: escapeHtml(contact.account) })}</figcaption>
     </figure>
   `;
 
@@ -555,13 +625,13 @@ function renderFooter(data) {
   const footerPhone = document.querySelector("[data-footer-phone]");
   if (footerPhone && data.contact.phone) {
     footerPhone.href = `tel:${data.contact.phone}`;
-    footerPhone.textContent = `电话 · ${data.contact.phone}`;
+    footerPhone.textContent = t("footerPhone", { T: data.contact.phone });
   }
 
   const footerEmail = document.querySelector("[data-footer-email]");
   if (footerEmail && data.contact.emailBiz) {
     footerEmail.href = `mailto:${data.contact.emailBiz}`;
-    footerEmail.textContent = `商务合作 · ${data.contact.emailBiz}`;
+    footerEmail.textContent = t("footerBiz", { T: data.contact.emailBiz });
   }
 }
 
@@ -641,7 +711,7 @@ function setupInteractions() {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
       if (!data.name?.trim() || !data.contact?.trim() || !data.problem?.trim()) {
-        status.textContent = "请至少填写姓名、联系方式和想解决的问题。";
+        status.textContent = t("formMissing");
         status.className = "form-status is-error";
         return;
       }
@@ -662,8 +732,8 @@ function setupInteractions() {
         }
       }
       status.textContent = copied
-        ? `信息已保存在本机，邮箱 ${email} 已复制。发邮件时把问题附上即可。`
-        : `信息已保存在本机。你可以直接发送邮件到 ${email}，或拨打电话联系。`;
+        ? t("formSavedCopied", { E: email })
+        : t("formSaved", { E: email });
       status.className = "form-status is-success";
     });
   }
@@ -676,7 +746,7 @@ function setupInteractions() {
 
 async function main() {
   const data = await loadData();
-  document.title = data.meta.title || `${data.meta.siteName}｜把 AI 放进真实业务现场`;
+  document.title = data.meta.title || `${data.meta.siteName} | ${t("defaultTitle")}`;
   renderNavigation(data);
   renderHero(data);
   renderProblems(data);
@@ -698,5 +768,5 @@ async function main() {
 
 main().catch((error) => {
   console.error(error);
-  document.body.innerHTML = `<main class="load-error"><h1>网站内容加载失败</h1><p>${escapeHtml(error.message)}</p><p>请刷新页面重试，或直接联系 13605809100。</p></main>`;
+  document.body.innerHTML = `<main class="load-error"><h1>${t("loadFailTitle")}</h1><p>${escapeHtml(error.message)}</p><p>${t("loadFailAction")} 13605809100。</p></main>`;
 });

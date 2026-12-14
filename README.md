@@ -39,6 +39,8 @@ npm run articles:weekly    # 每周四自动同步：生成、构建、检查、
 npm run build          # 构建 dist
 npm run check          # 校验关键文案、服务、课程、研究框架、文章库与禁用口径
 npm run dev            # 本地预览（127.0.0.1:4173）
+npm run en:build       # 从中文页生成英文站 src/en/**（映射在 content/en/）
+npm run en:scan        # 扫描英文页里的中文残留
 npm run publish        # content:sync -> build -> check -> commit -> push
 npm run robot          # 启动本地网站后台（4174）
 ```
@@ -138,3 +140,13 @@ python3 scripts/build_html_deck.py \
 - 案例库统一按 8 个案例整理，用“原来卡在哪—改了什么—结果”呈现；不展开客户名称、内部数据和未授权细节。
 - 研究框架标注成熟度，不包装成已规模验证的平台。
 - 未核实数字不上网站。
+
+## 英文站
+
+英文站不另写一套页面，而是用 `scripts/build-en.py` 以中文页为模板生成到 `src/en/**`，再随 `npm run build` 复制到 `dist/en/`。
+
+- 页面级翻译在 `content/en/*.json`：整段中文文本 → 英文，按最长匹配替换；标记、id、data 属性与 CSS 类保持与中文页一致。
+- 文章库的 85 篇标题与摘要在 `content/en/articles.json`，按 `content/articles.json` 的 items 顺序一一对应；卡片仍指向微信公众号原文。
+- 首页数据是 `content/site-data.en.json`，构建时复制为 `dist/en/site-data.json`，供 `main.js` 的 `fetch("./site-data.json")` 读取。
+- 页头语言开关：中文页 `EN` → 对应 `/en/...`，英文页 `中文` → 对应中文页；`localise_head()` 同时写 canonical 与 zh-CN / en / x-default 三行 hreflang。
+- 改完中文源页后，先 `npm run en:build`，再 `npm run build && npm run check`；`check.mjs` 会校验英文页齐全、无中文碎片、文章数与中文一致、sitemap 含 `/en/` 条目。

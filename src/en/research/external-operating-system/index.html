@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enterprise External Operating System | Research note · MICANG AI</title>
+  <meta name="description" content="A five-layer framework for industrial parks: space, data, services, tasks and governance, organised into an external capability system that enterprises can call on repeatedly. Maturity L2, tested in real services.">
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://lkaiopc.com/en/research/external-operating-system/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://lkaiopc.com/research/external-operating-system/" />
+    <link rel="alternate" hreflang="en" href="https://lkaiopc.com/en/research/external-operating-system/" />
+    <link rel="alternate" hreflang="x-default" href="https://lkaiopc.com/research/external-operating-system/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="MICANG AI" />
+  <meta property="og:title" content="Enterprise External Operating System" />
+  <meta property="og:description" content="Parks do not lack resources. They lack an interface enterprises can actually call." />
+  <meta property="og:url" content="https://lkaiopc.com/en/research/external-operating-system/" />
+  <meta property="og:image" content="https://lkaiopc.com/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lkaiopc.com/assets/og-cover.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "企业外部操作系统：园区如何把资源变成企业能调用的接口",
+    "description": "园区不缺资源，缺的是企业能直接调用的接口。企业外部操作系统的五层结构、一个 30 天试点和边界说明。",
+    "url": "https://lkaiopc.com/en/research/research/external-operating-system/",
+    "author": {"@type": "Person", "@id": "https://lkaiopc.com/#li-kai", "name": "Max LI"},
+    "publisher": {"@type": "Organization", "name": "MICANG AI"},
+    "isPartOf": {"@id": "https://lkaiopc.com/#website"},
+    "inLanguage": "zh-CN"
+  }
+  </script>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#002a56" />
+  <link rel="stylesheet" href="/knowledge.css" />
+</head>>
+  <header class="knowledge-header">
+<a class="knowledge-brand" href="/en/"><span><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>MICANG AI · Notes by Max LI</a>
+<nav aria-label="Knowledge pages"><a href="/en/">Home</a><a href="/en/about/">About</a><a href="/en/cases/">Cases</a><a href="/en/faq/">Q&A</a><a href="/en/articles/">Articles</a><a href="/en/podcast/">Podcast</a></nav>
+<a class="lang-switch" href="/research/external-operating-system/" hreflang="zh-CN" lang="zh-CN">中文</a>
+</header>
+
+  <main class="knowledge-layout">
+    <article class="knowledge-article research-article">
+      <section class="research-hero">
+        <p class="research-kicker">RESEARCH NOTE · 01 / EXTERNAL CAPABILITY OF PARKS</p>
+        <h1>Enterprise External Operating System</h1>
+        <p class="research-deck">Parks do not lack resources. They lack an interface an enterprise can actually call. Organise space, data, services, tasks and governance, and companies no longer have to rely on an acquaintance, a group chat and improvised coordination every time.</p>
+        <div class="research-meta">
+          <div><span>Maturity</span><strong>L2 research framework</strong></div>
+          <div><span>Applies to</span><strong>Industrial parks / enterprise services</strong></div>
+          <div><span>Validation</span><strong>Single-scenario closed-loop pilot</strong></div>
+          <div><span>Updated</span><strong>2026-12</strong></div>
+        </div>
+      </section>
+
+      <div class="research-callout">
+        <strong>The conclusion first</strong>
+        <p>What a park actually needs is not another 'enterprise service platform' but an external operating system companies can call on again and again: an entry point, a task, an owner, a delivery standard, and a way to exit. It answers 'who do I ask, what happens next, how long until a result' before anyone talks about a big platform.</p>
+      </div>
+
+      <p>I have seen many parks that hold plenty of resources while their companies still find things hard. The problem is rarely the resources themselves. It is that the resources have never been organised into an interface a company can call.</p>
+
+      <h2 id="scenes">What a company hits first after moving in is rarely policy</h2>
+      <div class="research-scenes">
+        <div class="research-scene">
+          <span>SCENARIO 01 · FINDING SPACE</span>
+          <strong>“Is there a room where we can start testing right away?”</strong>
+          <p>The company asks investment promotion; promotion asks operations; operations asks the property team. Information goes around three people, and the company still does not know who to call next.</p>
+        </div>
+        <div class="research-scene">
+          <span>SCENARIO 02 · FILING FOR POLICY</span>
+          <strong>“When does this application close?”</strong>
+          <p>The policy document was forwarded around a group chat, but nobody translated it into a document checklist, a timeline and an owner that the company can act on.</p>
+        </div>
+        <div class="research-scene">
+          <span>SCENARIO 03 · HOSTING A CLIENT</span>
+          <strong>“A client visits next week — can you arrange a tour route?”</strong>
+          <p>The park has a showroom, companies and cases, but no reusable hosting route. Every visit means new phone calls and assembling people from scratch.</p>
+        </div>
+      </div>
+      <p>These breaks look like service problems. Underneath, they are one problem:<strong>The resources exist. The interface does not.</strong>Companies fall back on acquaintances, group chats and improvised coordination; the park falls back on individual experience to put out fires.</p>
+
+      <h2 id="five-layers">Five layers: from 'we have resources' to 'they can be called'</h2>
+      <p>I break this into five layers, ordered from the bottom up. It is not a platform stacked upward; it is derived backward from what a company actually has to do.</p>
+      <div class="research-stack">
+        <div class="research-layer">
+          <span class="layer-no">05</span>
+          <div class="layer-name">Governance</div>
+          <div class="layer-body"><strong>What the company sees:</strong>Who owns it, how fast a reply comes, who to call when it fails.<br /><strong>What the park must answer:</strong>Where authority stops, what must be reviewed by a person, how a failed service exits.</div>
+        </div>
+        <div class="research-layer">
+          <span class="layer-no">04</span>
+          <div class="layer-name">Tasks</div>
+          <div class="layer-body"><strong>What the company sees:</strong>One request is caught, not forwarded.<br /><strong>What the park must answer:</strong>How a request becomes a task, how the task is assigned, how its status stays visible.</div>
+        </div>
+        <div class="research-layer">
+          <span class="layer-no">03</span>
+          <div class="layer-name">Services</div>
+          <div class="layer-body"><strong>What the company sees:</strong>An entry point, a checklist, a delivery standard.<br /><strong>What the park must answer:</strong>Which services to run in-house, which to source outside, which to charge for, which exist only as a safety net.</div>
+        </div>
+        <div class="research-layer">
+          <span class="layer-no">02</span>
+          <div class="layer-name">Data</div>
+          <div class="layer-body"><strong>What the company sees:</strong>The park remembers the company's stage and needs.<br /><strong>What the park must answer:</strong>Where company profiles, policy, service records and space status come from, and who maintains them.</div>
+        </div>
+        <div class="research-layer">
+          <span class="layer-no">01</span>
+          <div class="layer-name">Space</div>
+          <div class="layer-body"><strong>What the company sees:</strong>Whether office, production, testing and display can be combined.<br /><strong>What the park must answer:</strong>Space is not a lease. It is carrying capacity for different stages of a company's life.</div>
+        </div>
+      </div>
+      <p>Many parks start with a 'brain' and a 'cockpit' while the company side does not even have a clear place to report a problem. With the order reversed, every system adds weight and fewer people use it.</p>
+
+      <h2>The same request: an ordinary park versus an external operating system</h2>
+      <div class="research-table-wrap">
+        <table class="research-compare">
+          <thead><tr><th>Company task</th><th>What an ordinary park usually does</th><th>The interface the external operating system provides</th></tr></thead>
+          <tbody>
+            <tr><td>Find a test space</td><td>Ask around on their behalf, then see</td><td>Space register + conditions + contact + reply deadline</td></tr>
+            <tr><td>Policy filing</td><td>Forward the document; the company works it out</td><td>Policy matching + document checklist + deadline alert + pre-reviewer</td></tr>
+            <tr><td>Find customers or suppliers</td><td>Start a group chat, make an introduction</td><td>Company profile + need tags + matching rules + follow-up record</td></tr>
+            <tr><td>Service review</td><td>Event photos, visitor counts</td><td>Service cost + company outcome + renewal / expansion / referral + next action</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pilot">A 30-day pilot that does not start with a platform</h2>
+      <p>If you want to validate now, do not start by approving a platform. Pick one high-frequency, low-risk service a company can feel, and run it for 30 days.</p>
+      <div class="research-timeline">
+        <div class="research-step"><span>WEEK 0</span><strong>Choose one entry point</strong><p>Choose one — policy filing, or finding space. Do not do five at once.</p></div>
+        <div class="research-step"><span>WEEK 1</span><strong>Map the breaks</strong><p>Walk the real process with five companies. Record where they got stuck, who they asked and how long they waited.</p></div>
+        <div class="research-step"><span>WEEK 2</span><strong>Build the minimum interface</strong><p>One form, one owner, one reply deadline, one document checklist. Run it.</p></div>
+        <div class="research-step"><span>WEEK 3–4</span><strong>Run five companies through it</strong><p>Record completion rate, waiting time and rework, then decide whether it needs productising.</p></div>
+      </div>
+      <p>The output of this pilot is not a system. It is one service path that can be reused. Once the path works, decide which steps deserve a tool and which only need a person.</p>
+
+      <h2>Field experience from Xinxiang Group</h2>
+      <p>As vice president of Xinxiang Group, I took part in the investment, promotion and operation of theme industrial parks. That experience left one very concrete reminder:<strong>Parks easily count 'many events, many visitors, many signings' as a business result. What companies actually remember is whether one specific request was caught.</strong></p>
+      <p>Xinxiang Group has said it aims to be 'an assistant to government, a helper to enterprises, a driver of industry'. On a wall, that is a slogan. At the operating level, it asks whether the park can catch one specific request for a company, and whether one service can become a reusable path.</p>
+      <blockquote class="research-quote">“An assistant to government, a helper to enterprises, a driver of industry.”<cite>— Guandian, A conversation with Max LI on Xinxiang Group's industrial vision in the Bay Area, January 2025</cite></blockquote>
+      <p>This is why I will not call a research framework a 'mature platform'. A framework can be published and judgments can be argued, but whether it works is settled by company tasks and delivery records.</p>
+
+      <h2 id="limits">What this framework can and cannot do today</h2>
+      <p><strong>What it can do:</strong>Break a park's services from 'it depends on a person' into a path with an entry point, a task and an owner; diagnose one real service; design a 30-day closed loop; decide which steps deserve AI and which only need a process change.</p>
+      <p><strong>What it cannot do:</strong>Replace a park's investment-promotion judgment; guarantee that a company stays; solve every service with one system; dress an unvalidated framework up as a finished product.</p>
+      <div class="research-note"><strong>Research status:</strong>L2. A framework, a method and partial practice exist; that does not mean a general platform exists. The next step is to test the five-layer structure against real service records from more parks, across industries and governance models.</div>
+
+      <h2>Public sources</h2>
+      <ul class="research-source-list">
+        <li><a href="https://www.guandian.cn/m/show/462942" target="_blank" rel="noopener">Guandian: A conversation with Max LI on Xinxiang Group's industrial vision in the Bay Area</a>, 13 January 2025. Used to verify the Xinxiang Group role and park views.</li>
+        <li><a href="https://mp.weixin.qq.com/s/aFWVv1gErH3um4A0qbn7jA" target="_blank" rel="noopener">“What may be worth most in the park of the future is not space, but an enterprise's external operating system”</a>, Notes by Max LI, 20 May 2026.</li>
+        <li><a href="https://mp.weixin.qq.com/s/AuwDRNVFwd8AUfGCqyGZsA" target="_blank" rel="noopener">“In the second half of parks, what is missing is not resources but an external capability interface”</a>, original on WeChat.</li>
+      </ul>
+      <p>If you run park services, investment promotion or an enterprise service product, bring one real service and lay the breaks out. Decide whether it is worth doing, then decide on a briefing, a diagnostic or a closed-loop pilot.</p>
+    </article>
+
+    <aside class="knowledge-aside">
+      <p class="aside-label">RESEARCH INDEX</p>
+      <h2 class="aside-title">Jump to</h2>
+      <ul class="aside-list">
+        <li><a href="#scenes">Three service breaks</a></li>
+        <li><a href="#five-layers">Five layers</a></li>
+        <li><a href="#pilot">30-day pilot</a></li>
+        <li><a href="#limits">Boundaries</a></li>
+      </ul>
+      <div class="aside-card">
+        <p class="aside-card-label">RELATED</p>
+        <a href="/en/research/operating-pnl">Park Operating P&L <span aria-hidden="true">→</span></a>
+        <a href="/en/cases">8 case studies <span aria-hidden="true">→</span></a>
+        <a href="/en/faq">100 questions <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="aside-note">These notes are not a standard answer. Every park has a different location, industry and governance structure; start from one real service.</p>
+    </aside>
+  </main>
+
+  <footer class="knowledge-footer">
+<span>© 2026 MICANG AI · Notes by Max LI</span>
+<span>Hangzhou Xiahe Micang Cultural &amp; Creative Co., Ltd.</span>
+</footer>
+</body>
+</html>

@@ -166,6 +166,29 @@ a:hover {
   transform: scaleX(1);
 }
 
+.lang-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.lang-switch:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
 /* ─── 布局 ─────────────────────────────────────────── */
 .knowledge-layout {
   display: grid;

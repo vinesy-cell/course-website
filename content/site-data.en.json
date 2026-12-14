@@ -1,0 +1,1018 @@
+{
+  "meta": {
+    "siteName": "MICANG AI",
+    "brand": "MICANG AI",
+    "company": "Hangzhou Xiahe Micang Cultural & Creative Co., Ltd.",
+    "title": "Max LI | Putting AI into the real work · MICANG AI",
+    "description": "Max LI is an AI enterprise-application practitioner from the Zhejiang University community, founder of MICANG AI and the writer behind Notes by Max LI. Zhejiang University MBA, former vice president of Xinxiang Group, with 20 years in industrial real estate, park operations and organisational management. His work focuses on where AI actually lands: investment promotion, park operations, enterprise services and how teams work.",
+    "syncedAt": "2026-12-05T00:00:00.000Z",
+    "publicPrices": true
+  },
+  "navigation": [
+    {
+      "label": "Where you're stuck",
+      "href": "#problems"
+    },
+    {
+      "label": "Method",
+      "href": "#method"
+    },
+    {
+      "label": "Cases",
+      "href": "#cases"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Courses",
+      "href": "#courses"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Lectures",
+      "href": "/lectures/"
+    },
+    {
+      "label": "Q&A",
+      "href": "./faq/"
+    },
+    {
+      "label": "Articles",
+      "href": "./articles/"
+    },
+    {
+      "label": "Podcast",
+      "href": "./podcast/"
+    }
+  ],
+  "hero": {
+    "title": "Put AI into the real work, turn experience into systems that run",
+    "eyebrow": "MICANG AI · NOTES BY MAX LI",
+    "titleLines": [
+      "Hello, I'm",
+      "Max LI."
+    ],
+    "lead": "An AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA, former vice president of Xinxiang Group, 20 years in industrial real estate, park operations and organisational management.",
+    "description": "What I do is specific: help companies, industrial parks and government platforms choose an AI scenario that is actually worth doing. Not sure where to start? Book a limited 30-minute call and we name the problem. If the team needs a shared language, run a briefing. If you need results, prove one scenario in a 30-day closed-loop pilot, then turn the method into processes and templates the team keeps using. Decide first; buy systems later.",
+    "primaryCta": {
+      "label": "Message me on WeChat",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "See the 8 case studies",
+      "href": "#cases"
+    },
+    "callNote": "Call 136 0580 9100 · same number on WeChat",
+    "portrait": "assets/hero-portrait.webp",
+    "portraitCaption": {
+      "name": "Max LI",
+      "role": "AI enterprise-application practitioner",
+      "company": "Founder, Hangzhou Xiahe Micang Cultural & Creative Co., Ltd."
+    },
+    "badges": [
+      "Zhejiang University MBA",
+      "Former vice president, Xinxiang Group",
+      "500+ enterprise and industry clients",
+      "Hangzhou · remote or on-site",
+      "20 years in parks and industry"
+    ],
+    "stats": [
+      {
+        "value": "20",
+        "unit": "years",
+        "label": "Industrial real estate, park operations and organisational management"
+      },
+      {
+        "value": "500",
+        "unit": "+",
+        "label": "Enterprise and industry clients served"
+      },
+      {
+        "value": "20",
+        "unit": "+",
+        "label": "Industry and government projects joined or led"
+      },
+      {
+        "value": "10",
+        "unit": "×¥1bn",
+        "label": "Theme industrial park projects invested in or operated"
+      }
+    ],
+    "positioning": "Put AI into the real work, turn experience into systems that run.",
+    "quicknav": [
+      {
+        "label": "Where it breaks",
+        "href": "#problems"
+      },
+      {
+        "label": "Method",
+        "href": "#method"
+      },
+      {
+        "label": "Cases",
+        "href": "#cases"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "label": "Courses",
+        "href": "#courses"
+      },
+      {
+        "label": "Research",
+        "href": "#research"
+      },
+      {
+        "label": "Q&A",
+        "href": "./faq/"
+      },
+      {
+        "label": "Articles",
+        "href": "#insights"
+      }
+    ],
+    "positioningLines": [
+      "Put AI into the real work,",
+      "turn experience into systems that run."
+    ]
+  },
+  "trust": {
+    "label": "Selected certifications and training",
+    "items": [
+      {
+        "name": "iFlytek",
+        "logo": "assets/logos/iflytek.com.png",
+        "alt": "iFlytek"
+      },
+      {
+        "name": "Alibaba",
+        "logo": "assets/logos/alibaba.com.png",
+        "alt": "Alibaba"
+      },
+      {
+        "name": "Ant Group",
+        "logo": "assets/logos/antgroup.com.svg",
+        "alt": "Ant Group"
+      },
+      {
+        "name": "SenseTime",
+        "logo": "assets/logos/sensetime.com.png",
+        "alt": "SenseTime"
+      }
+    ]
+  },
+  "problems": {
+    "index": "01",
+    "label": "Where it breaks",
+    "title": "The money is spent, the course is done, the business looks the same.",
+    "intro": "If two or more of these sound familiar, the problem is rarely the tool. AI simply has not entered the workflow.",
+    "items": [
+      {
+        "no": "01",
+        "title": "The training was lively. Back at the desk, it is the old way again.",
+        "description": "People understood the concepts and saved a pile of tools. But for a specific role, a specific spreadsheet, a specific review, they still work the way they always did."
+      },
+      {
+        "no": "02",
+        "title": "Everyone agrees AI matters. Nobody knows where to start.",
+        "description": "Every department has a few ideas. Put them together and you get a very long wish list with no criteria and no order of priority."
+      },
+      {
+        "no": "03",
+        "title": "Material is scattered. Experience stays with individuals.",
+        "description": "Cases, templates, scripts and customer questions live on personal laptops and in chat history. When the person leaves, the method leaves too."
+      },
+      {
+        "no": "04",
+        "title": "Plenty of tools bought. Very few inside a workflow.",
+        "description": "Accounts opened, trials run, but nobody can say which tool should stay and which scenario should continue. The result is a shelf of idle subscriptions."
+      },
+      {
+        "no": "05",
+        "title": "The demo works. It never leaves the demo stage.",
+        "description": "It looks good on screen. Put it into a real process and you hit data, permissions, accountability and acceptance criteria."
+      }
+    ],
+    "conclusion": "One root cause: AI stays at the tool layer and never becomes a process or an asset."
+  },
+  "stats": {
+    "index": "03",
+    "label": "The numbers",
+    "title": "These numbers come from real projects and real rooms.",
+    "intro": "The first four reflect twenty years of project appraisal, investment promotion, government-enterprise work and organisational management. The last two come from sessions delivered one room at a time, online and offline.",
+    "items": [
+      {
+        "value": "20",
+        "unit": "years",
+        "label": "Industrial real estate, park operations and organisational management"
+      },
+      {
+        "value": "500",
+        "unit": "+",
+        "label": "Enterprise and industry clients served"
+      },
+      {
+        "value": "20",
+        "unit": "+",
+        "label": "Industry and government projects joined or led"
+      },
+      {
+        "value": "10",
+        "unit": "×¥1bn",
+        "label": "Theme industrial park projects invested in or operated"
+      },
+      {
+        "value": "50",
+        "unit": "+",
+        "label": "Public sessions and in-house training programmes"
+      },
+      {
+        "value": "3,000",
+        "unit": "+",
+        "label": "Listeners and participants, online and offline"
+      }
+    ],
+    "units": {
+      "label": "Selected organisations served",
+      "note": "A partial list of organisations that have invited me to teach, train or advise. It keeps growing.",
+      "items": [
+        "Zhejiang University",
+        "Zhejiang University Doctoral Students Association",
+        "Zhejiang University Student AI Association",
+        "Zhejiang University City College",
+        "Linping District Small-Creative Park Alliance, Hangzhou",
+        "Linping District Construction Industry Association",
+        "Qiuzhi Qixin AI Research Institute",
+        "Hangzhou Digital Port",
+        "Haining Yuan'anli Fashion Industrial Park",
+        "Alibaba Center · West Lake",
+        "Qiushi OPC Space",
+        "AI OPC Programme",
+        "City Hackathon",
+        "Zhonglin Construction",
+        "Zhejiang Entrepreneurs Federation, China Chamber of Commerce in Vietnam",
+        "Yisu",
+        "Liu Bang Opens a Shop · Hangzhou Chapter"
+      ]
+    }
+  },
+  "work": {
+    "index": "07",
+    "label": "How we work together",
+    "title": "Your business problem: what happens next",
+    "intro": "This path is for clients considering working with me: first decide whether the problem is worth doing, then choose a briefing, a diagnostic, or a pilot.",
+    "items": [
+      {
+        "no": "01",
+        "tag": "Not sure it is worth doing",
+        "title": "Start with 30 minutes",
+        "description": "Bring the one business problem that hurts most. We decide whether it is an AI problem at all, whether the process should change first, and what a first step would roughly cost.",
+        "meta": "30 minutes / no fee"
+      },
+      {
+        "no": "02",
+        "tag": "The team has no shared language",
+        "title": "Run a briefing",
+        "description": "A keynote or in-house session built on your own business scenarios, so managers, business leads and front line end up in the same conversation. Half-day or full-day when roles need separate tracks.",
+        "meta": "3 hours / half-day / full-day"
+      },
+      {
+        "no": "03",
+        "tag": "The problem is clear, the entry point is not",
+        "title": "Find the scenario, run a pilot",
+        "description": "A diagnostic or workshop that puts tasks, process, accountability and evidence on the table and ranks them. If it is worth doing, prove one minimum scenario in 30 days.",
+        "meta": "90–180 minutes / 30-day pilot"
+      },
+      {
+        "no": "04",
+        "tag": "The pilot worked, now make it stick",
+        "title": "Leave the method inside the team",
+        "description": "30–90 days of embedded advisory: turn what worked into department processes, SOPs, templates and a review rhythm, instead of leaving it in the consultant's notebook.",
+        "meta": "30–90 days / scoped to the scenario"
+      }
+    ],
+    "note": {
+      "text": "Knowledge products and writing are not a delivery step. The manuscript, the handbook and Notes by Max LI keep publishing what the field teaches; if you want context first, start with the research and the articles.",
+      "links": [
+        {
+          "label": "Read the research",
+          "href": "#research"
+        },
+        {
+          "label": "Read recent essays",
+          "href": "./articles/"
+        }
+      ]
+    },
+    "titleLines": [
+      "Your business problem:",
+      "what happens next"
+    ]
+  },
+  "method": {
+    "index": "02",
+    "label": "Method",
+    "title": "Awareness first, then scenario, then proof",
+    "intro": "A forward-deployed-engineer approach: go to the floor, understand the process and the real constraint, design the smallest workable solution, run a pilot, iterate on results.",
+    "steps": [
+      {
+        "no": "01",
+        "title": "Open the frame",
+        "format": "Keynote / course",
+        "description": "Managers and teams see clearly which tasks AI can change, and which judgments it cannot replace.",
+        "output": "A shared problem map"
+      },
+      {
+        "no": "02",
+        "title": "Map the scenarios",
+        "format": "Diagnostic / closed-door review / workshop",
+        "description": "Break business pain into tasks, process, accountability and evidence, then rank them.",
+        "output": "Scenario list and priority order"
+      },
+      {
+        "no": "03",
+        "title": "Prove a small loop",
+        "format": "Minimum demo / workflow sample",
+        "description": "Pick one high-value, low-dependency scenario and produce a reviewable result within 30 days.",
+        "output": "A verifiable business result"
+      },
+      {
+        "no": "04",
+        "title": "Embed the work",
+        "format": "30–90 days embedded advisory",
+        "description": "Turn what worked into processes, templates and team routines, so the capability stays in-house.",
+        "output": "Organisational capability and SOPs"
+      }
+    ],
+    "quote": "Light systems, light consulting, heavy on results. I do not sell a large platform first, and I do not promise that one training session solves everything."
+  },
+  "services": {
+    "index": "06",
+    "label": "Services",
+    "title": "Four service lines, four kinds of stuck",
+    "intro": "If you are not sure where to start, take a 30-minute call at no charge. If the team needs a shared language, book a briefing. If the problem is already clear, go straight to a diagnostic, a workshop or embedded advisory.",
+    "items": [
+      {
+        "trigger": "If · the team still cannot see what AI changes",
+        "no": "01",
+        "level": "When a shared language is needed",
+        "featured": true,
+        "title": "Keynote and in-house training",
+        "format": "3-hour standard / half-day / full-day",
+        "audience": "Government agencies, universities, state-owned enterprises, industrial parks, company teams",
+        "description": "A 3-hour briefing built on your own business scenarios: what AI can change, and where to change first. Half-day or full-day when work needs to be split by role.",
+        "price": "10,000",
+        "priceUnit": "RMB / session and up",
+        "ctaLabel": "Book this session",
+        "detail": "The session dissects one real business scenario. It usually leaves behind a role-level list of AI use cases and a set of prompts and workflow templates the team can try itself. Scope and depth are adjusted to industry, roles and existing material."
+      },
+      {
+        "trigger": "If · the problem is clear, the starting point is not",
+        "no": "02",
+        "level": "Book directly",
+        "title": "AI scenario diagnostic and closed-door review",
+        "format": "90–180 minutes",
+        "audience": "Teams with a real business problem and no clear place to start",
+        "description": "No need to sit through a course first. Bring the specific problem, get it stated precisely, then decide whether it is worth doing. Best with management and business leads in the room.",
+        "price": "20,000",
+        "priceUnit": "RMB / session and up",
+        "ctaLabel": "Book a diagnostic",
+        "detail": "The review usually works through three major business constraints and produces a shortlist of AI scenarios to validate first, plus a diagnostic memo. The number of constraints, priorities and next steps depend on interviews and available material."
+      },
+      {
+        "trigger": "If · you want a pilot before committing to a system",
+        "no": "03",
+        "level": "Prove it first",
+        "title": "Action workshop and closed-loop pilot",
+        "format": "Half-day / one day + 30-day validation",
+        "audience": "Teams that want an action plan built around a specific piece of business",
+        "description": "Not another slide deck. Around one concrete scenario, put tasks, data, owners and acceptance criteria on the table, run a small closed loop, then decide whether a system is needed.",
+        "price": "50,000",
+        "priceUnit": "RMB and up",
+        "ctaLabel": "Discuss a workshop",
+        "detail": "A workshop typically produces a task map, a 90-day priority action list and a minimum demo design for one scenario, with an agreed workflow sample and acceptance criteria. How far it goes depends on data, systems and team commitment."
+      },
+      {
+        "trigger": "If · training or a workshop is done and now it must land",
+        "no": "04",
+        "level": "Custom",
+        "title": "30–90 days embedded advisory",
+        "format": "Scoped to the scenario",
+        "audience": "Companies and parks that need proven methods to become team routines",
+        "description": "For teams that have already run training or a workshop and now need the work to land. I follow the business weekly or monthly and build the process with the team, rather than delivering another report.",
+        "price": "Custom quote",
+        "priceUnit": "",
+        "ctaLabel": "Discuss advisory",
+        "detail": "Embedded advisory usually includes weekly or monthly scenario reviews, department AI workflows and SOPs, team training with work review, and a stage-end application report with next steps. Duration, cadence and depth are scoped to the scenario."
+      }
+    ],
+    "addons": [
+      {
+        "title": "CEO AI coaching and content support",
+        "desc": "Build a personal AI workbench, content assets and an inbound path around real business."
+      },
+      {
+        "title": "Industry research and content services",
+        "desc": "Industry research, knowledge structuring, content planning and digital tooling."
+      }
+    ],
+    "callout": {
+      "title": "Not sure this fits?",
+      "text": "Take a 30-minute call at no charge. Name the one problem that is stuck, then decide whether it needs a briefing, a diagnostic, a workshop, or nothing at all.",
+      "cta": {
+        "label": "Start with 30 minutes",
+        "href": "#contact"
+      }
+    },
+    "valueMap": {
+      "kicker": "DELIVERY MAP · 6+1",
+      "title": "The full training pipeline and where the value sits",
+      "intro": "Six standard steps keep training connected to delivery. An optional seventh adds about one month of light advisory and an internal AI application contest.",
+      "link": "./assets/training/training-value-map.png",
+      "linkLabel": "Open the full-size map",
+      "cards": [
+        {
+          "no": "01",
+          "title": "Before · built to fit",
+          "range": "Steps 1–3 · required",
+          "text": "All-staff survey + interviews with core owners → tailored programme and assessment outline → pre-reading and installers sent ahead.",
+          "value": "No off-the-shelf content; environment problems are removed before the class."
+        },
+        {
+          "no": "02",
+          "title": "During · taught to the room",
+          "range": "Step 4 · core delivery",
+          "text": "The 1:1:2 ratio: 25% boundaries and theory, 25% pain-point demos, 50% hands-on work on a real process.",
+          "value": "Practice over talk; the workflow runs in the room."
+        },
+        {
+          "no": "03",
+          "title": "After · converted into assets",
+          "range": "Steps 5–6 · required",
+          "text": "Participants write their own prompts and skills, then deposit and retrieve them in a Feishu or DingTalk knowledge base.",
+          "value": "Teach the fishing, keep the asset in the organisation."
+        },
+        {
+          "no": "07",
+          "title": "Optional · AI contest or light advisory",
+          "range": "Step 7 · about one month",
+          "text": "Continued office hours; staff surface their own workbenches and skills, then the company consolidates what works.",
+          "value": "From 'staff can use tools' to 'the team ships something that runs'."
+        }
+      ],
+      "note": "The standard programme closes the loop at step 6. Add step 7 only when deeper deployment is needed."
+    }
+  },
+  "cases": {
+    "index": "04",
+    "label": "Case studies",
+    "title": "Eight cases, eight real starting points.",
+    "intro": "Eight cases across a restaurant community, an education product, traditional manufacturing, park operations, state-owned training, a listed company, enterprise services and a university club. The point is not which tools were used, but how the problem was redefined and how the process was reconnected.",
+    "library": {
+      "label": "See all 8 case studies",
+      "href": "./cases/"
+    },
+    "items": [
+      {
+        "no": "CASE 01",
+        "tag": "Restaurant community",
+        "title": "A restaurant community: turning a daily briefing into operating infrastructure",
+        "client": "A Hangzhou restaurant community of about 200 founders and small owners.",
+        "summary": "Research, collection, drafting, checking and publishing stitched into a daily routine: the daily brief drives activity, the weekly report carries depth.",
+        "result": "Trial run reached issue 0098",
+        "issue": true,
+        "href": "./cases/#restaurant-intel",
+        "featured": true,
+        "titleLines": [
+          "A restaurant community:",
+          "a daily brief as infrastructure"
+        ]
+      },
+      {
+        "no": "CASE 02",
+        "tag": "Education product",
+        "title": "Word Agents: an 8-week reading programme inside a mini app",
+        "client": "A reading-aloud product for primary school children, 56 daily sessions across 8 weeks.",
+        "summary": "Speech recognition, character-level feedback, comprehension questions and weekly reports form one learning loop. Validate first, iterate second.",
+        "result": "v1.0.0 in beta, 8-week loop",
+        "href": "./cases/#word-agent",
+        "featured": true,
+        "titleLines": [
+          "Word Agents:",
+          "8 weeks of training in a mini app"
+        ]
+      },
+      {
+        "no": "CASE 03",
+        "tag": "Traditional manufacturing",
+        "title": "A southern Zhejiang building-materials plant: WeChat orders become automatic dispatch notes",
+        "client": "A mid-sized building-materials manufacturer in southern Zhejiang, mainly pipes, panels and hardware for construction.",
+        "summary": "Phone and WeChat orders, hand-copied sheets and Excel reconciliation replaced by customer self-service ordering, automatic review and printed dispatch notes.",
+        "result": "Order processing efficiency up 90%+",
+        "href": "./cases/#building-materials",
+        "featured": true,
+        "titleLines": [
+          "A building-materials plant:",
+          "WeChat orders into dispatch notes"
+        ]
+      },
+      {
+        "no": "CASE 04",
+        "tag": "Park operations",
+        "title": "A start-up support space: three parties, one system",
+        "client": "A start-up support space connecting founders, the space operator and government administration.",
+        "summary": "Founder app, operator back office and government oversight connected: find a space, match policy, apply, handle paperwork, review subsidies and rate the space in one chain.",
+        "result": "Founders, space and government on one system",
+        "href": "./cases/#startup-space",
+        "featured": false,
+        "titleLines": [
+          "A start-up space:",
+          "three parties in one system"
+        ]
+      },
+      {
+        "no": "CASE 05",
+        "tag": "State-owned training",
+        "title": "A state-owned training business: five people running the whole chain",
+        "client": "A training division under a state-owned group, about five people, running internal and external programmes.",
+        "summary": "Course initiation, faculty, rooms, vehicles, participants, surveys and performance accounting in one system, with automatic trace and AI-generated handbooks and reports.",
+        "result": "Whole chain online, less duplicate counting",
+        "href": "./cases/#state-owned-training",
+        "featured": false,
+        "titleLines": [
+          "A state-owned training unit:",
+          "five people, the whole chain"
+        ]
+      },
+      {
+        "no": "CASE 06",
+        "tag": "Listed company",
+        "title": "A nickel industry listed company: tender notices become a daily opportunity radar",
+        "client": "A listed nickel company covering resource development, smelting and battery-grade materials.",
+        "summary": "Tender notices pulled from multiple platforms, filtered by rules, scored by AI against internal knowledge, pushed to the right salesperson each day.",
+        "result": "From manual search to a daily ranked push",
+        "href": "./cases/#nickel-tender",
+        "featured": false
+      },
+      {
+        "no": "CASE 07",
+        "tag": "Enterprise services",
+        "title": "Headquarters fit-out: a 2–3 day report cut to minutes",
+        "client": "A headquarters interior fit-out provider serving technology companies such as DeepSeek and Manycore Tech.",
+        "summary": "Questionnaires parsed into key dimensions, radar charts, ROI estimates and PDF reports, so every salesperson pitches from the same document.",
+        "result": "Reports from 2–3 days to minutes",
+        "href": "./cases/#office-insight",
+        "featured": false
+      },
+      {
+        "no": "CASE 08",
+        "tag": "University club",
+        "title": "ZJU MBA club: one person running the content chain of an event",
+        "client": "The Zhejiang University MBA Cross-Industry Innovation Club, run part-time by students.",
+        "summary": "Speaker highlights, posters, promotion copy, event write-up and highlights in one workbench, so material no longer disappears into group chats.",
+        "result": "Five content types, one person, closed loop",
+        "href": "./cases/#zju-mba",
+        "featured": false
+      }
+    ]
+  },
+  "courses": {
+    "index": "08",
+    "label": "Courses",
+    "title": "From shared understanding to work that lands",
+    "intro": "Six directions, combined by audience, industry and delivery length. Each starts from a real business task rather than a tool list, and leaves templates, checklists or a minimum demo behind.",
+    "items": [
+      {
+        "no": "01",
+        "category": "Business operations",
+        "title": "AI for business operating efficiency",
+        "description": "For founders, managers and business teams: operating analysis, organisational coordination and process redesign, with AI applied to high-frequency tasks and value proven by a minimum demo.",
+        "audience": "Founders / managers / operations and marketing teams",
+        "outcomes": [
+          "Role-level AI use-case list",
+          "Department AI workflow samples",
+          "An action plan for AI adoption"
+        ]
+      },
+      {
+        "no": "02",
+        "category": "Industrial parks",
+        "title": "How AI reshapes park operations",
+        "description": "For park platform companies, investment-promotion teams and development-zone platforms: why parks must move from supplying space to organising industry, and how AI senses demand and assigns tasks.",
+        "audience": "Park platform companies / promotion and operations teams / industry service providers",
+        "outcomes": [
+          "The five-layer Enterprise External Operating System map",
+          "Priority AI scenarios in promotion and enterprise services",
+          "A 90-day park action path"
+        ]
+      },
+      {
+        "no": "03",
+        "category": "Office productivity",
+        "title": "AI for office productivity",
+        "description": "Word, Excel, PowerPoint, official writing and meeting minutes: learn to hold a useful conversation with AI and define tasks, then turn personal tools into team workflows.",
+        "audience": "Government agencies / public institutions / corporate functions",
+        "outcomes": [
+          "Official document and briefing templates",
+          "A minutes-to-deck workflow",
+          "A personal AI-assisted workflow"
+        ]
+      },
+      {
+        "no": "04",
+        "category": "Technical depth",
+        "title": "Building and applying AI agents",
+        "description": "For teams with some AI background: from task decomposition and tool calling to human review, build one agent that actually runs.",
+        "audience": "Digital transformation leads / technical and business teams",
+        "outcomes": [
+          "At least one working agent design",
+          "A list of automatable business processes",
+          "A roadmap for building digital employees"
+        ]
+      },
+      {
+        "no": "05",
+        "category": "Context and trends",
+        "title": "New productive forces and AI-enabled innovation",
+        "description": "For government officials, park managers and executives: translate new-productive-force policy into industry and organisational action — what to do first, who drives it, how it is accepted.",
+        "audience": "Government agencies / development-zone and park management / executives",
+        "outcomes": [
+          "A framework linking new productive forces and AI",
+          "Priority AI scenarios for your organisation",
+          "Directions for industry innovation and organisational change"
+        ]
+      },
+      {
+        "no": "06",
+        "category": "Government–enterprise",
+        "title": "AI for government–enterprise collaboration and industry services",
+        "description": "Policy, enterprise needs and park services on one task table: AI for demand aggregation, task assignment and progress tracking.",
+        "audience": "Local government and development-zone platforms / industry service providers / associations and chambers",
+        "outcomes": [
+          "A list of AI scenarios in government–enterprise work",
+          "A framework for digitalising industry services",
+          "A toolkit for promotion and enterprise service efficiency"
+        ]
+      }
+    ],
+    "note": "The full course catalogue, syllabi and custom combinations are available on request."
+  },
+  "research": {
+    "index": "09",
+    "label": "Research",
+    "title": "Turning problems into frameworks we can discuss",
+    "intro": "These frameworks are being tested in real projects; they are not finished platforms. They are used to diagnose problems, frame project discussions and decide which layer AI should plug into.",
+    "items": [
+      {
+        "no": "R1",
+        "title": "Enterprise External Operating System",
+        "maturity": "L2 research framework",
+        "status": "Being tested in real projects",
+        "description": "How a park organises space, data, services, tasks and governance into an external capability system that enterprises can call on repeatedly. The point is not another piece of software, but the organisational capacity between 'we have resources' and 'enterprises can use them'.",
+        "href": "./research/external-operating-system/",
+        "linkLabel": "Read the framework",
+        "tags": [
+          "Space",
+          "Data",
+          "Services",
+          "Tasks",
+          "Governance"
+        ]
+      },
+      {
+        "no": "R2",
+        "title": "Park Operating P&L",
+        "maturity": "L2 operating diagnostic",
+        "status": "Diagnostic structure in place",
+        "description": "Check park revenue and cost, operating actions and enterprise results against each other. The name 'P&L' is borrowed deliberately: it forces investment, actions, capability retention and enterprise outcomes onto one operating statement.",
+        "href": "./research/operating-pnl/",
+        "linkLabel": "Read the framework",
+        "tags": [
+          "Revenue and cost",
+          "Operating actions",
+          "Enterprise results",
+          "Capability retained"
+        ]
+      }
+    ],
+    "theme": {
+      "title": "The second half of industrial parks",
+      "description": "Parks moving from land, buildings and policy incentives to service platforms that understand industry, organise resources and raise efficiency. This is the core research question, and the base layer of my courses and advisory work.",
+      "tags": [
+        "Second half of industrial parks",
+        "Enterprise External Operating System",
+        "Intelligent translator",
+        "FDE-style deployment"
+      ]
+    },
+    "boundary": "The maturity, applicable conditions and evidence limits of each framework are stated on its page. Concepts are not dressed up as methodologies already validated across many projects."
+  },
+  "about": {
+    "index": "05",
+    "label": "About",
+    "title": "My work is translation between business language and AI capability",
+    "quote": "AI's value is not in a tool list. It is in whether a specific task has been reorganised. My job is to translate a business problem into a task AI can take on, then turn the result into a process the team can repeat.",
+    "paragraphs": [
+      "Max LI is an AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA with first-class scholarship; his research topic was competitive strategy for industrial park development and operations.",
+      "Former vice president of Xinxiang Group, with long experience in industrial real estate, park operations and organisational management. From project appraisal and investment promotion to government-enterprise coordination and organisation, he has made judgments and pushed work along the full chain.",
+      "Today he focuses on where AI lands in investment promotion, park operations, enterprise services and how teams work — acting as a translator between government, parks and companies: turning policy, enterprise needs, park resources and organisational action into one workable chain. Notes by Max LI is MICANG AI's content brand, recording what industry, AI and enterprise floors actually look like."
+    ],
+    "timeline": [
+      {
+        "no": "01",
+        "title": "Industry floor",
+        "description": "20 years in industrial real estate, park operations and organisational management, from project appraisal and promotion to government-enterprise work."
+      },
+      {
+        "no": "02",
+        "title": "Organisation",
+        "description": "Former vice president of Xinxiang Group, handling multiple stakeholders, regional operations and team organisation."
+      },
+      {
+        "no": "03",
+        "title": "AI application",
+        "description": "Putting AI back into real tasks in promotion, park operations, enterprise services and team coordination."
+      },
+      {
+        "no": "04",
+        "title": "Research and writing",
+        "description": "Ongoing research on the second half of industrial parks and the Enterprise External Operating System, with judgments recorded in the newsletter."
+      }
+    ],
+    "capabilities": [
+      {
+        "title": "Read the structure",
+        "description": "Behind an industrial park sit government goals, industry logic, enterprise needs, financing, construction, promotion, operations and team management. First establish which layer the problem is on."
+      },
+      {
+        "title": "Translate the language",
+        "description": "Government speaks of policy and public goals; parks of operations and promotion; companies of orders, cash flow and growth; capital of risk and return; teams of tasks and accountability. Turn all of it into one action table."
+      },
+      {
+        "title": "Organise the result",
+        "description": "Analysis is not the end. Define what happens next, who owns it, how it is verified and when it is reviewed — and use AI along that chain, not merely to generate another document."
+      }
+    ],
+    "credentials": [
+      "Zhejiang University MBA, first-class scholarship",
+      "Former vice president, Xinxiang Group",
+      "Appointed expert, Linping District Small-Creative Park Alliance, Hangzhou",
+      "Guest lecturer on AI, Zhejiang University Doctoral Students Association",
+      "Guest lecturer on AI, School of Foreign Languages, Zhejiang University City College",
+      "Executive chair, Zhejiang University MBA Association",
+      "Vice chair, Zhejiang University Smart Construction Future Club",
+      "iFlytek-certified Prompt Engineer",
+      "Alibaba-certified AI Agent Engineer",
+      "Ant Group-certified Agent Engineer",
+      "SenseTime-certified AI+ Data Analyst",
+      "Expert lecturer, Qiuzhi Qixin AI Research Institute"
+    ],
+    "role": "Founder, MICANG AI / Author, Notes by Max LI"
+  },
+  "insights": {
+    "index": "10",
+    "label": "Recent writing",
+    "title": "Thinking in public",
+    "intro": "Four long-running threads: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning. Field notes record how the judgments grow.",
+    "items": [
+      {
+        "title": "AI as a course: the earlier a company fills the gap, the cheaper it is",
+        "href": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
+        "category": "AI in industry",
+        "date": "2026-12-09",
+        "excerpt": "AI tools get cheaper every quarter, yet most companies still cannot use them. What blocks them is not the tool but that nobody translates AI into their business. Teach the key roles first, use a pilot checklist to screen purchases, then decide what to buy. The cheaper the tools, the more valuable the people who can use them.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/ai-2026-12-09.webp"
+      },
+      {
+        "title": "How cities attract investment changed in the first year of the 15th Five-Year Plan",
+        "href": "https://mp.weixin.qq.com/s/SZ2skLmXO8kMVGOpp92fbw",
+        "category": "City industry notes",
+        "date": "2026-12-02",
+        "excerpt": "Courting a corporate headquarters once earned a city a tenth of its income tax; courting an independent legal entity earned all of it. That arithmetic is changing: revenue, payroll and assets now decide the share, and none of the three can be moved overnight.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/city-2026-12-02.webp"
+      },
+      {
+        "title": "Can what Chinese companies already do well become the next wave of AI exports?",
+        "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
+        "category": "AI in industry",
+        "date": "2026-11-25",
+        "excerpt": "Models are easy to obtain. Exporting applications tests how replicable the industry experience is, what local delivery costs, and who owns the customer relationship.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/ai-2026-11-25.webp"
+      },
+      {
+        "title": "Why must the capability stay inside the company, even after FDE work is done?",
+        "href": "https://mp.weixin.qq.com/s/CIUTYLf5W_6SBghgjifGjQ",
+        "category": "AI in industry",
+        "date": "2026-11-18",
+        "excerpt": "An external forward-deployed engineer can provide support for a long time, but the company needs people who can state the business problem, organise experiments and judge results, so the capability stays in-house rather than with the consultant.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/ai-2026-11-18.webp"
+      },
+      {
+        "title": "AI tools keep going live. Who decides which ones should be retired?",
+        "href": "https://mp.weixin.qq.com/s/LUtJYLMS3pYBzDvVtxOmIw",
+        "category": "AI in industry",
+        "date": "2026-11-11",
+        "excerpt": "Moving a tool from trial to daily use cannot rest on 'we built it' or 'someone opened it'. A company must confirm that it removes existing work, who maintains it long term, and how the business is handed over when it stops.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/ai-2026-11-11.webp"
+      },
+      {
+        "title": "What do Chinese companies really have to rebuild when they go to Vietnam?",
+        "href": "https://mp.weixin.qq.com/s/xlq9XpPON_7klivNyzBs3Q",
+        "category": "City industry notes",
+        "date": "2026-11-04",
+        "excerpt": "Going abroad is not moving equipment, plants and costs overseas. It is rebuilding three layers of coordination — rules, relationships and organisation — on the ground. Chambers and parks are necessary infrastructure, but not sufficient.",
+        "urlLabel": "Original essay (Chinese)",
+        "image": "/assets/articles/city-2026-11-04.webp"
+      }
+    ],
+    "channels": [
+      {
+        "name": "WeChat newsletter",
+        "value": "Notes by Max LI"
+      },
+      {
+        "name": "Video channel",
+        "value": "Kai on Industry and Cities"
+      },
+      {
+        "name": "Xiaoyuzhou / Ximalaya",
+        "value": "Kai on Industry and Cities"
+      }
+    ],
+    "note": "Six latest essays from 85 published. The full catalogue is organised into five sections; 0 are readable on this site.",
+    "total": 85
+  },
+  "contact": {
+    "index": "12",
+    "label": "How to start",
+    "title": "Talk for 30 minutes before deciding on a course.",
+    "text": "You do not need a complete brief or a finished plan. Take a 30-minute call at no charge and bring the business problem that hurts most. We first decide whether it is an awareness, process, data or organisational problem. If the team needs a shared language, book the 3-hour briefing.",
+    "call": {
+      "label": "Start with 30 minutes",
+      "note": "No fee, no preparation needed; same number on WeChat."
+    },
+    "phone": "13605809100",
+    "email": "likai@micangai.com",
+    "emailBiz": "info@micangai.com",
+    "wechat": "Scan to add Max LI on WeChat",
+    "account": "Notes by Max LI",
+    "location": "Hangzhou · remote or on site",
+    "availability": "Booking now",
+    "qr": {
+      "wechat": "assets/微信二维码_李凯_QR.png",
+      "account": "assets/公众号二维码_李凯思考笔记_IMG_9524.JPG"
+    },
+    "formNote": "This static page does not send the form anywhere. On submit it is saved locally; you can also call or email directly.",
+    "privacy": "Your details are used for this conversation only.",
+    "agenda": [
+      "Where you are stuck: where the money comes from, which step is blocked, who needs relief first.",
+      "Whether this step suits AI at all. For some problems the answer is 'fix the process first, skip AI'.",
+      "If it is worth doing: what the first step is and roughly what it costs, enough to take back for internal approval.",
+      "If it does not fit, I say so. I do not take work I should not take."
+    ]
+  },
+  "footer": {
+    "tagline": "Turning complex experience into systems that run.",
+    "company": "Hangzhou Xiahe Micang Cultural & Creative Co., Ltd.",
+    "copyright": "© 2026 MICANG AI · Notes by Max LI",
+    "icp": "",
+    "links": [
+      {
+        "label": "About Max LI",
+        "href": "./about/"
+      },
+      {
+        "label": "Articles",
+        "href": "./articles/"
+      },
+      {
+        "label": "Podcast",
+        "href": "./podcast/"
+      },
+      {
+        "label": "Q&A",
+        "href": "./faq/"
+      },
+      {
+        "label": "Case studies",
+        "href": "./cases/"
+      },
+      {
+        "label": "Enterprise External Operating System",
+        "href": "./research/external-operating-system/"
+      },
+      {
+        "label": "Park Operating P&L",
+        "href": "./research/operating-pnl/"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "name": "Context and trends",
+      "courses": [
+        "AI trends and large-model applications",
+        "New productive forces and AI-enabled innovation"
+      ]
+    },
+    {
+      "name": "Office productivity",
+      "courses": [
+        "AI for office and organisational efficiency",
+        "AI for faster office work",
+        "AI for official writing and briefing documents"
+      ]
+    },
+    {
+      "name": "Business operations",
+      "courses": [
+        "AI-driven operating efficiency",
+        "AI adoption: from a real problem to a minimum demo",
+        "AI for operations upgrades",
+        "AI for restaurant operations"
+      ]
+    },
+    {
+      "name": "Industrial parks",
+      "courses": [
+        "AI for the second half of industrial parks",
+        "The second half of parks: Enterprise External Operating System",
+        "How AI reshapes park operations",
+        "AI for park operations and investment promotion",
+        "AI investment-promotion minimum-demo workshop",
+        "How park companies move from landlord to industry organiser",
+        "From anchor-tenant promotion to task-based promotion",
+        "Rebuilding park platform capability in the compliance era"
+      ]
+    },
+    {
+      "name": "Government–enterprise",
+      "courses": [
+        "AI for government–enterprise collaboration and industry services",
+        "AI-era governance efficiency and organisational coordination"
+      ]
+    },
+    {
+      "name": "Technical depth",
+      "courses": [
+        "Building and applying AI agents"
+      ]
+    }
+  ],
+  "faq": {
+    "index": "11",
+    "label": "Common concerns",
+    "title": "Before you decide, let's settle these.",
+    "introHtml": "These come up most often; <a class=\"text-link\" href=\"./faq/\">the full set of 100 questions</a> <span class=\"intro-tail\">is ordered by decision sequence if you want to go deeper.</span>",
+    "items": [
+      {
+        "q": "Will this be another training session that people forget?",
+        "a": "The briefing builds a shared language and a first scenario list. What lasts is the task list, workflow templates and review routine that follow. If we only run one session, I will not claim it solves deployment."
+      },
+      {
+        "q": "How is this different from ordinary AI training?",
+        "a": "Many programmes start from tools and concepts, and leave you to find a scenario afterwards. This starts from one real business problem: decide whether it is worth doing, then choose a briefing, a diagnostic, a workshop or embedded advisory. Every delivery leaves something the team can keep using — a checklist, a template or a minimum demo."
+      },
+      {
+        "q": "Should I book the briefing or the diagnostic?",
+        "a": "If unsure, take the 30-minute call at no charge. If the team lacks a shared language, book the 3-hour briefing. If the business problem is already specific, book a 90–180 minute diagnostic. There is no required order; choose whichever saves the most communication cost."
+      },
+      {
+        "q": "We are a state-owned enterprise or a park. What about data security and compliance?",
+        "a": "We classify data and define scenario boundaries first, then decide which steps can use public models and which must be local or de-identified. Data that cannot be touched never enters a demo, and the boundary is written down before the project starts."
+      },
+      {
+        "q": "Nobody inside understands AI. Can this still move?",
+        "a": "The team does not need to become AI experts first. Pick one high-frequency, low-dependency scenario, let the business owner and the front line run the process together, then hand it to internal people."
+      },
+      {
+        "q": "How soon will we see results?",
+        "a": "Awareness sessions produce alignment on the day. Closed-loop pilots are usually designed around 30 days. Changes in organisational process depend on scenario complexity and generally need 30–90 days of advisory."
+      },
+      {
+        "q": "What kind of project will you not take?",
+        "a": "A briefing can stand alone, but it only builds alignment and does not promise deployment. I do not take projects that want a speaker and explicitly refuse any follow-up diagnosis. I do not take projects that want an unvalidated framework packaged as a finished platform."
+      }
+    ]
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "kicker": "FAQ · ENTERPRISE AI, ANSWERED",
+  "title": "100 questions,<br /><span>answered directly.</span>",
+  "deck": "These come from real conversations in training rooms, diagnostics, closed-loop pilots and park projects. They are grouped in the order a decision is usually made, with no detours. Where an answer is a judgment rather than a commitment, it says so.",
+  "stats": [
+    [
+      "100",
+      "questions"
+    ],
+    [
+      "10",
+      "decision groups"
+    ],
+    [
+      "4",
+      "ways to work together"
+    ]
+  ],
+  "search_label": "Search",
+  "search_placeholder": "Try: training, price, acceptance, park…",
+  "result": "100 questions",
+  "expand": "Expand all",
+  "collapse": "Collapse",
+  "empty": "No match. Try another word, or bring the question to me directly.",
+  "groups": [
+    {
+      "id": "decide",
+      "title": "Decide first: what to book",
+      "intro": "Work out whether what is missing is a shared language, a judgment, or an action. Different services produce different deliverables and boundaries.",
+      "items": [
+        [
+          "Should I book training first, or a diagnostic?",
+          "If neither is clear, take a 30-minute call first, at no charge. If the team has no shared language for what AI can do and where to start, book the 3-hour briefing. If the business problem is already specific and only the breakdown is unclear, go straight to a diagnostic."
+        ],
+        [
+          "What can a 3-hour briefing actually settle?",
+          "It moves a team from 'AI is hot' to 'which of our tasks is worth changing'. Using the company's own scenarios, it makes clear what can and cannot change, and leaves a first scenario list. It does not replace a diagnostic and does not promise deployment."
+        ],
+        [
+          "When do we need a half-day or full-day session?",
+          "When roles differ so much that three hours cannot cover them, or when people need to practise by role and produce templates on site. Above 40 participants or across several departments, sessions usually need to be split."
+        ],
+        [
+          "What is the difference between a diagnostic and training?",
+          "Training builds a shared language and awareness. A diagnostic settles whether this problem is worth doing and which part comes first. A diagnostic does not require prior training, though training usually lowers the communication cost."
+        ],
+        [
+          "Is a workshop more practical than training?",
+          "Not necessarily. A workshop breaks one specific problem into tasks, process, accountability and a validation plan. It suits a team that already has people and a scenario. If there is no agreement on the problem yet, training comes first."
+        ],
+        [
+          "Which teams suit a closed-loop pilot?",
+          "Teams that have already chosen one high-value, low-dependency scenario and are willing to put a business owner and front-line people on it for 30 days. Teams that only want to hear a proposal and will not touch the process are not a fit."
+        ],
+        [
+          "What stage suits 30–90 days of embedded advisory?",
+          "Teams that have finished training or a pilot and now need to turn the method into department processes, templates and a review routine. Without a clear scenario, do not start a long engagement."
+        ],
+        [
+          "Can we book a single talk with no follow-up?",
+          "Yes. A briefing can stand alone, but it only builds alignment and a scenario list; it does not promise deployment. Whether to add a diagnostic, workshop or advisory can be decided after the session."
+        ],
+        [
+          "How are you different from an ordinary AI training company?",
+          "I do not start from a tool list, and I do not dress a research framework up as a finished platform. We look at the business problem first, then decide between a briefing, a diagnostic, a workshop or advisory. Every delivery tries to leave something the team can keep using."
+        ],
+        [
+          "What kind of work is not a fit?",
+          "Projects that want a speaker on stage and explicitly refuse any follow-up; projects that expect one training session to settle an entire AI transformation; projects that want an unvalidated research judgment written up as a completed case. I do not take those three."
+        ]
+      ]
+    },
+    {
+      "id": "price",
+      "title": "Price and budget",
+      "intro": "Price is not a number on its own. It is a combination of scope, headcount, duration and where responsibility stops.",
+      "items": [
+        [
+          "Why does the 3-hour briefing start at RMB 10,000?",
+          "Three hours are not sold by the hour. You are buying pre-session interviews, content built around your scenarios, live delivery and a set of templates you take away. RMB 10,000 is the starting price for a standard session; half-day, full-day, headcount and deliverables are quoted separately."
+        ],
+        [
+          "What does a quote usually include?",
+          "Usually pre-session communication, customised content, live delivery, basic templates and one follow-up Q&A. The exact list goes into a written proposal; 'support whenever needed' is not used as a vague promise."
+        ],
+        [
+          "How are half-day and full-day sessions priced?",
+          "By the number of half-days, participants, whether role-specific tracks are needed, and the complexity of deliverables. A half-day is usually a deeper version of the 3-hour standard; a full-day adds hands-on practice and department-level task breakdown."
+        ],
+        [
+          "Why does a diagnostic start at RMB 20,000?",
+          "A diagnostic sells judgment, not contact hours. In 90–180 minutes we break the problem into tasks, process, accountability and evidence, then output priority scenarios and next steps. RMB 20,000 is the starting point; complex organisations are quoted separately."
+        ],
+        [
+          "Why does a workshop start at RMB 50,000?",
+          "A workshop takes a team through building a task map, a 90-day action table and a minimum demo design on site. The workload is larger than teaching, hence the starting price. It is not 'a day of talking'; it moves one scenario forward."
+        ],
+        [
+          "Why is embedded advisory a custom quote?",
+          "Advisory goes into the business, joins weekly or monthly reviews, changes processes and carries the team. Duration and scope vary widely, so a single unit price does not work. Diagnose first, then quote, rather than promising an impossible scope at a low price."
+        ],
+        [
+          "With a limited budget, where should we spend first?",
+          "If the team lacks a shared language, spend on the briefing. If a specific problem already exists, spend on the diagnostic. Do not start with a long advisory engagement: if the scenario is wrong, a longer engagement wastes more."
+        ],
+        [
+          "Can we try a half-day first?",
+          "Yes. A half-day in-house session is often used as the first engagement: a smaller commitment to test fit and live quality, before deciding on a full day, a diagnostic or advisory."
+        ],
+        [
+          "How are travel and venue handled?",
+          "Travel is billed at actual cost; the client provides the venue and equipment. Online delivery reduces travel, but hands-on practice and troubleshooting suffer; it suits awareness sessions or distributed teams."
+        ],
+        [
+          "When should we not spend money yet?",
+          "If the goal is only a report to hand in, no business owner will take part, or the real process and data boundaries will not be shared, do not spend yet. Settle the problem internally first, then bring in someone external."
+        ]
+      ]
+    },
+    {
+      "id": "prepare",
+      "title": "Before we start",
+      "intro": "You do not need a polished deck. Bring one real problem and one person who can decide — that matters more than anything else.",
+      "items": [
+        [
+          "What should we prepare for the first call?",
+          "Bring the business problem that hurts most right now: which role it hits, how often it occurs, how it is handled today. Do not prepare a company introduction first."
+        ],
+        [
+          "Should we send company materials in advance?",
+          "No need for a large pack. Company business, organisation and current AI use are useful, but it matters more that the business owner attends and can answer questions on the spot."
+        ],
+        [
+          "Is more participants better?",
+          "No. A briefing works with 20–40 people; a diagnostic is more effective with 3–8 key people. Too many people turns it into a lecture and the problem never gets examined properly."
+        ],
+        [
+          "Who should attend a briefing?",
+          "The boss or divisional lead, business department heads, front-line key staff, and IT/compliance as needed. HR alone, or the boss alone, usually misses the real constraints."
+        ],
+        [
+          "Who should attend a diagnostic?",
+          "The business owner of the problem, front-line people who execute it, and someone who can commit resources. A diagnostic is not a reporting meeting; it needs people who can confirm process and accountability on the spot."
+        ],
+        [
+          "Do we need real data?",
+          "Bring de-identified real tasks, forms, processes and samples where possible. Without real material, only generic exercises are possible and the judgment gets shallow."
+        ],
+        [
+          "What if our data cannot leave the company?",
+          "Do not take data that cannot leave the intranet. Bring de-identified samples, field descriptions and process screenshots. For sensitive steps, use a local or isolated environment."
+        ],
+        [
+          "What approvals do state-owned or government projects need?",
+          "Confirm procurement, confidentiality, data and security approvals in advance, and establish which models and tools may not enter the site. Compliance has to be settled up front, not added before delivery."
+        ],
+        [
+          "What are the venue and equipment requirements?",
+          "Projection, stable network, one laptop or tablet per person, power and grouped tables. Hands-on sessions also need tool accounts opened in advance, so nobody gets stuck at sign-up."
+        ],
+        [
+          "How long from signing to delivery?",
+          "A standard briefing usually needs 1–2 weeks for communication and scheduling; a diagnostic about a week; workshops and advisory depend on scenario, approvals and resource coordination. For urgent work, run a diagnostic first and work backwards."
+        ]
+      ]
+    },
+    {
+      "id": "training",
+      "title": "How training is delivered",
+      "intro": "No fixed syllabus. Every company's foundation, roles and compliance requirements differ. The four points below are commitments, not a standard script.",
+      "items": [
+        [
+          "Is the training a fixed syllabus?",
+          "No. Content is adjusted after pre-session interviews to fit the business, roles, baseline and compliance requirements. The delivery boundary is written down in advance so the scope does not expand on the day."
+        ],
+        [
+          "What happens before the session?",
+          "One interview to understand the business, roles, existing tools and real tasks; sometimes one or two de-identified cases are collected. The aim is to discuss the company's own work on the day, not deliver a generic deck."
+        ],
+        [
+          "How is the content customised?",
+          "Around the task the company most wants to change: office productivity, sales and service, knowledge bases, content, park promotion and operations. Depth follows the team's baseline; it does not chase every new tool."
+        ],
+        [
+          "Which cases are used on site?",
+          "The company's own scenarios are broken down first. External cases are used only for comparison, never as a promise that someone else's result will be yours."
+        ],
+        [
+          "Will you teach tool operation?",
+          "Yes, but tool operation is not the main line. Tools take one segment; the focus is which tasks suit AI, where the boundaries are, how to accept the output, and how to keep using it afterwards."
+        ],
+        [
+          "Can a zero-baseline team follow?",
+          "Yes. A zero-baseline team starts from 'which tasks can be handed to AI', without needing model theory first. Simple tasks are practised on site, but the session does not turn into technical training."
+        ],
+        [
+          "Should managers and front-line staff be taught separately?",
+          "Ideally for part of the time: managers look at judgment, resources and boundaries; front-line staff look at tasks, templates and exceptions. Mixed together, neither group gets what it needs."
+        ],
+        [
+          "What do participants take away?",
+          "At minimum a role-level scenario list, a set of prompt and workflow templates, and a follow-up action note. Exact deliverables are agreed before the session, not promised on the day."
+        ],
+        [
+          "Is there follow-up support after training?",
+          "A standard session includes one follow-up Q&A. For continuing work, add a diagnostic, workshop or advisory. Q&A is not advisory; it does not promise on-call availability."
+        ],
+        [
+          "Can one training session guarantee deployment?",
+          "No. One session can build a shared language, identify scenarios and leave templates, but it cannot guarantee that organisational process changes. Deployment needs tasks, owners and reviews afterwards."
+        ]
+      ]
+    },
+    {
+      "id": "diagnose",
+      "title": "Diagnostics and workshops",
+      "intro": "A diagnostic makes the problem clear. A workshop makes the first step real. Neither is selling a thick report.",
+      "items": [
+        [
+          "What does a diagnostic produce?",
+          "Typically the three main blockers, a shortlist of scenarios to validate first, the dependencies and risks of each, and a next-step recommendation. Not a thick report — a judgment sheet you can take into a meeting."
+        ],
+        [
+          "Why is a diagnostic only 90–180 minutes?",
+          "A diagnostic sells judgment, not duration. 90–180 minutes is enough to break one problem into tasks, process, accountability and evidence. More complex problems are referred to a workshop or a closed-loop pilot."
+        ],
+        [
+          "What should we prepare before a diagnostic?",
+          "One specific problem, the current process, related forms or screenshots, the roles involved and existing resources. Material need not be polished, but it must be real."
+        ],
+        [
+          "Will a diagnostic turn into a sales pitch?",
+          "A diagnostic gives a next-step recommendation, but whether to buy and whether to run a project is the company's decision. It is not designed as a hook where 'nothing works unless you buy the follow-on'."
+        ],
+        [
+          "How is a workshop different from ordinary training?",
+          "Training is mainly about transfer and shared understanding. A workshop centres on one real task: breaking the process, assigning accountability, producing samples and leaving an action table that can be executed."
+        ],
+        [
+          "What can one day of workshop produce?",
+          "Usually a task map, priorities, a 90-day action table, a minimum demo design and acceptance criteria. Not a finished system, but a clear first step."
+        ],
+        [
+          "How many people should join a workshop?",
+          "6–12 key people works best. Cross-department groups should stay small enough to sit at one table. Too many becomes a reporting session; too few misses key constraints."
+        ],
+        [
+          "Are workshops suitable across departments?",
+          "Yes, provided each department arrives with a real task rather than just to listen. Cross-department workshops need one shared goal first, or they turn into separate complaints."
+        ],
+        [
+          "Must we run a pilot after a workshop?",
+          "No. The company can continue on its own or add a pilot. Without an internal owner and resources, it is better not to push wide adoption yet."
+        ],
+        [
+          "Can diagnostics and workshops run online?",
+          "Yes, but diagnostics lose some effect. Online suits information alignment and distributed teams. Where site process, data and multi-party coordination matter, in person is better."
+        ]
+      ]
+    },
+    {
+      "id": "pilot",
+      "title": "Closed-loop pilots and advisory",
+      "intro": "Pick one scenario, produce evidence, then decide whether to scale. A small loop is not a miniature platform.",
+      "items": [
+        [
+          "What is a closed-loop pilot?",
+          "Choose one high-value, low-dependency scenario and use a minimum demo, a workflow sample or a person-plus-AI process to produce a reviewable result within 30 days. It does not start with a big platform."
+        ],
+        [
+          "What can 30 days validate?",
+          "Three things: whether the task is genuinely high-frequency, whether AI helps reliably, and whether the business is willing to change how it works. Thirty days will not transform an organisation, but it is enough to decide whether to continue."
+        ],
+        [
+          "Does a pilot have to build a system?",
+          "No. A minimum loop can run on existing tools plus human review first, then decide whether to build. Buying a platform before finding the scenario usually reverses the order."
+        ],
+        [
+          "What if the pilot fails?",
+          "Review where it failed: wrong scenario, unavailable data, owner not in place, or unrealistic expectations. A failed pilot carries more information than a successful demo, but endless trial and error is not the answer."
+        ],
+        [
+          "How is embedded advisory different from outsourcing?",
+          "Advisory does not run the business for the company. It sets goals, breaks tasks, changes processes and reviews with the team. When the outsider leaves, capability and responsibility stay inside."
+        ],
+        [
+          "Why is advisory 30–90 days?",
+          "Thirty days can usually validate one scenario; ninety days is needed to see changes in process, roles and review routines. Shorter than that tends to leave only a demo."
+        ],
+        [
+          "Who must the company commit during advisory?",
+          "The business owner must be involved, front-line executors must take part, and IT/compliance must join at key points. Advisory with one liaison and no business presence rarely moves."
+        ],
+        [
+          "Will you do the work for us?",
+          "I can build samples, prototypes and workflows, but I will not run them long term for the company. The goal is for the company to run it itself, not to add an external employee."
+        ],
+        [
+          "What is left when advisory ends?",
+          "Scenario SOPs, templates, data definitions, a review routine and an internal owner. Without those, the end of advisory is a return to the starting point."
+        ],
+        [
+          "When is advisory not appropriate?",
+          "When the scenario is undefined, the business owner will not participate, the company only wants to buy a system, or it expects an outside team to carry its targets."
+        ]
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Results, acceptance and landing",
+      "intro": "No promises on results that cannot be attributed. Writing down deliverables, verification and owners is more useful than shouting a percentage.",
+      "items": [
+        [
+          "How do we measure whether training worked?",
+          "Not by satisfaction scores on the day. Look at whether people actually used it two to four weeks later, on which tasks, and what they produced. The most direct indicators are usage in the target roles and the number of reusable templates."
+        ],
+        [
+          "How is a diagnostic or workshop accepted?",
+          "By whether it produced an executable scenario list, priorities, owners and next actions. Not by page count, and not by how lively the room was."
+        ],
+        [
+          "How are pilot acceptance criteria set?",
+          "Before starting: which task is being validated, which indicator is watched, how samples are drawn and who reviews. Typical indicators are processing time, rework, human edit rate and delivery cycle — not sales numbers that cannot be attributed."
+        ],
+        [
+          "Can you promise a percentage efficiency gain?",
+          "No. Efficiency depends on process, data, people and execution; results that cannot be attributed do not belong in a commitment. Deliverables, method and verification can be committed to; a made-up percentage cannot."
+        ],
+        [
+          "What if staff do not use it after training?",
+          "That is usually not a course problem but a missing task, permission and review afterwards. Within one to two weeks of training, give the role a real task and someone to follow up, or people drift back to old habits."
+        ],
+        [
+          "How do we keep departments using it?",
+          "Put AI use into department meetings, weekly reports and specific tasks, not just an account. Let one department produce a visible result first, then copy it to similar roles."
+        ],
+        [
+          "How soon do results show?",
+          "A briefing shows alignment the same day; a pilot usually takes 30 days; process and organisational change generally takes 30–90 days. If there is no usable result after three months, check whether the scenario was scoped too large."
+        ],
+        [
+          "When should we stop if results are weak?",
+          "If three months pass without a usable result, or the business owner has disengaged, stop and review rather than adding budget. Cut the scope first, then decide whether to continue."
+        ],
+        [
+          "Can the results in your cases be replicated?",
+          "No. Every company's process, data and people differ. Cases illustrate a mechanism, not a promised outcome. What can be replicated is the judgment method and the order of validation, not the specific numbers."
+        ],
+        [
+          "How do we judge whether a scenario is worth doing?",
+          "Four tests: is it high-frequency, is there an owner, are data or tools sufficient, can the result be verified. If two or more are missing, do not start."
+        ]
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Data, security and compliance",
+      "intro": "Set the data boundary and the owner first, then talk about efficiency. Compliance is not a form filled in before the project closes.",
+      "items": [
+        [
+          "Can company data go straight into an AI model?",
+          "No. Classify data first: public, internal, customer-private and sensitive business data separately. De-identify where possible; anything that cannot leave the intranet does not go into a public model."
+        ],
+        [
+          "Which models can state-owned or government projects use?",
+          "Domestic models and compliant deployment first; actual use depends on the organisation's security review. Overseas models are not suitable for sensitive data and should not be used directly on a state-owned intranet."
+        ],
+        [
+          "When is local deployment needed?",
+          "Only when core data, strong regulation, low latency or high call volume are involved. Validate the scenario with de-identified data and a public model first, then judge whether local deployment is worth the investment."
+        ],
+        [
+          "Can real data be used in a training room?",
+          "Yes, but as de-identified samples with the usage boundary stated in advance. Customer lists, contract text and unpublished financials do not go into a live demo."
+        ],
+        [
+          "What if staff are already using AI quietly?",
+          "Channel it rather than block it. Give compliant tools and clear red lines; that works better than a blanket ban. Also make data flows auditable, so personal accounts are not used for sensitive material."
+        ],
+        [
+          "Do we need an AI usage policy?",
+          "Yes. Even with a dozen people, if AI touches customer data or published content there should be basic rules: what may be entered, what may not, and what must be reviewed by a person."
+        ],
+        [
+          "Should AI-generated content be reviewed?",
+          "Yes. AI-generated content, code, contract clauses and external material all need human review. Whoever publishes owns it; responsibility cannot be pushed onto the model."
+        ],
+        [
+          "How should customer-private data be handled?",
+          "Collect the minimum, de-identify, limit purpose, control access, delete at expiry. Personal information and customer privacy follow company compliance and legal requirements."
+        ],
+        [
+          "Who is responsible when AI gets something wrong?",
+          "AI is a tool; responsibility sits with the organisation and the person using it. External content, contracts, finance and professional judgments must be reviewed by a person. AI does not make the final decision."
+        ],
+        [
+          "Does compliance slow projects down?",
+          "Settled up front, it does not; rework does. Define data classification, a tool whitelist and approval boundaries first, and scenarios move faster afterwards."
+        ]
+      ]
+    },
+    {
+      "id": "park",
+      "title": "Parks, industry and AI",
+      "intro": "Parks do not lack resources. They lack an interface a company can call. Build the service entry point before talking about a big platform.",
+      "items": [
+        [
+          "Why does a park need an Enterprise External Operating System?",
+          "Because parks do not lack resources; they lack an interface companies can call. An external operating system organises space, data, services, tasks and governance so companies no longer depend on acquaintances, group chats and improvised coordination."
+        ],
+        [
+          "Where should a park start with AI?",
+          "Start with high-frequency, low-risk entry points: policy matching, space and desks, company-needs registration, service progress visibility. Do not start with a big platform."
+        ],
+        [
+          "Is the Park Operating P&L a financial statement?",
+          "No. It borrows the name to put income, cost, operating actions and enterprise results on one operating page. It is not an accounting statement and does not replace an audit."
+        ],
+        [
+          "Can a park start without data?",
+          "Yes, but only a qualitative diagnostic. Start with manual records, interviews and a service ledger to get definitions working, then add data. Do not wait for a system before holding the meeting."
+        ],
+        [
+          "How does a park decide whether a service should be charged for?",
+          "Whether it changes an enterprise result, whether someone will pay for it repeatedly, and whether cost can be covered. A public service can be free, but its input and results must be recorded; 'strategic value' cannot excuse it forever."
+        ],
+        [
+          "How does a park turn an event into a product?",
+          "Break the event into audience, entry point, process, deliverables and review. If an event leaves only photographs — no company needs, service leads or reusable content — it is hard to turn into a product."
+        ],
+        [
+          "Can AI be used in investment promotion?",
+          "Yes, but AI should not make the industry judgment. It suits information collection, company profiles, policy matching, lead screening and proposal preparation. The final judgment remains with a person."
+        ],
+        [
+          "How should a park build company profiles?",
+          "Build fields from public information, move-in records, service records, policy applications and interviews — not one label. A profile should answer 'what does this company need most right now'."
+        ],
+        [
+          "How should park AI work with a government platform?",
+          "Separate the government side's oversight, policy and public-service needs from the company side's operating needs, then find the overlap. One interface for every role usually serves none of them well."
+        ],
+        [
+          "Can Xinxiang Group's experience be copied?",
+          "Not directly. It shows some mechanisms work, but every park has a different location, industry, resource base and governance structure. The judgment method can be reused; the conclusions cannot."
+        ]
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Internal momentum, people and content",
+      "intro": "AI deployment does not end with hiring an expert. Users, drivers and builders each need a place.",
+      "items": [
+        [
+          "Nobody inside understands AI. How do we start?",
+          "Pick one high-frequency, low-dependency scenario and let the business owner and front line run a small loop together. Do not hire an 'AI lead' first and then look for something to do."
+        ],
+        [
+          "Should we hire an AI lead?",
+          "Not necessarily. Early on you need someone who can move the business and coordinate resources more than someone who only knows tools. At scale, consider a dedicated role."
+        ],
+        [
+          "Should the boss learn first?",
+          "Yes, but not to become an expert. The boss needs to know what AI can and cannot change, and how to judge investment. The team handles the operation."
+        ],
+        [
+          "How do we choose the first seed users?",
+          "Choose people with many repetitive tasks, openness to AI, and time to try. Let them produce a visible result first, then influence colleagues."
+        ],
+        [
+          "What if staff resist AI?",
+          "Skip the lectures. Show people that AI reduces overtime and rework, then give clear boundaries and training. Resistance usually comes from distrust and extra burden."
+        ],
+        [
+          "How do departments continue on their own after training?",
+          "Give each department one real task, one owner and one review after training, not just materials. A department running it once is worth more than ten external talks."
+        ],
+        [
+          "What AI talent does a company need?",
+          "Three kinds: users who can apply AI to their own role, drivers who can lead a pilot, and builders who can assemble tools and systems. Not everyone needs to be an expert."
+        ],
+        [
+          "Can AI replace consultants?",
+          "No. AI can organise information, draft and analyse, but it cannot carry judgment, relationships and execution for the company. Consulting value sits in judgment and momentum, not in writing reports."
+        ],
+        [
+          "How should company content or a newsletter use AI?",
+          "Build the company's own knowledge base and voice guide first, then use AI for topics, drafts and platform-specific rewrites. A person reviews before publication. Without a knowledge base, output reads like a press release."
+        ],
+        [
+          "Is AI suitable for a personal brand?",
+          "Yes, if you have real experience, steady input and judgment. AI can organise and amplify; it cannot invent your experience. A personal brand still rests on what you keep doing."
+        ]
+      ]
+    }
+  ],
+  "closing_title": "Your question is not here?",
+  "closing_text": "Bring one real business problem. We decide whether it is worth doing, then whether it needs a briefing, a diagnostic or a closed-loop pilot.",
+  "closing_cta": "Bring the question and talk"
+}

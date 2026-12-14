@@ -2025,7 +2025,8 @@ def header_html(prefix: str, current: str = "articles") -> str:
     return (
         f'<header class="knowledge-header"><a class="knowledge-brand" href="{prefix}index.html">'
         f'<span><img src="{prefix}assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>'
-        f'MICANG AI · 李凯思考笔记</a><nav aria-label="知识页导航">{nav}</nav></header>'
+        f'MICANG AI · 李凯思考笔记</a><nav aria-label="知识页导航">{nav}</nav>'
+        '<a class="lang-switch" href="/en/articles/" hreflang="en" lang="en">EN</a></header>'
     )
 
 
@@ -2632,6 +2633,16 @@ def main() -> None:
         (f"{SITE_URL}/podcast/", "weekly", "0.8"),
     ]
     sitemap_urls += [(f"{SITE_URL}{item['path']}", "monthly", "0.7") for item in local_items]
+    sitemap_urls += [
+        (f"{SITE_URL}/en/", "daily", "1.0"),
+        (f"{SITE_URL}/en/about/", "monthly", "0.8"),
+        (f"{SITE_URL}/en/faq/", "weekly", "0.9"),
+        (f"{SITE_URL}/en/cases/", "monthly", "0.8"),
+        (f"{SITE_URL}/en/research/external-operating-system/", "monthly", "0.8"),
+        (f"{SITE_URL}/en/research/operating-pnl/", "monthly", "0.8"),
+        (f"{SITE_URL}/en/articles/", "daily", "0.9"),
+        (f"{SITE_URL}/en/podcast/", "weekly", "0.8"),
+    ]
     sitemap_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
