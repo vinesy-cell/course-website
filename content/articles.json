@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "文章库",
-    "description": "李凯思考笔记的 85 篇公开文章，按四个长期栏目整理。",
+    "description": "李凯思考笔记的 86 篇公开文章，按四个长期栏目整理。",
     "updated": "2026-12-17",
-    "count": 85,
+    "count": 86,
     "localCount": 0,
-    "externalCount": 85
+    "externalCount": 86
   },
   "categories": [
     {
@@ -15,7 +15,7 @@
       "short": "园区从空间转向经营能力",
       "description": "空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。",
       "color": "#0b5cab",
-      "count": 34
+      "count": 35
     },
     {
       "name": "AI进产业",
@@ -46,6 +46,23 @@
     }
   ],
   "items": [
+    {
+      "title": "园区降租，为什么换不来出租率了？",
+      "cardTitle": "园区降租，为什么换不来出租率了？",
+      "subtitle": "",
+      "date": "2026-12-16",
+      "category": "产业园下半场",
+      "categoryId": "park",
+      "summary": "2026 年前三季度，全国园区净吸纳 99 万平方米，创五年新高；可四个一线城市租金全跌，20 只产园 REITs 的出租率 80.56%，比 2022 年峰值低了近 9 个点。上海成交六成是搬家——你多签一家，隔壁就少一家。降价能抢来隔壁的租户，抢不来新增需求，还会把资产估值一起打下去。这一轮，比的不是谁降得起，是谁留得住。",
+      "path": "https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg",
+      "external": "https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "",
+      "image": "/assets/articles/park-2026-12-16.webp",
+      "linkType": "wechat"
+    },
     {
       "title": "AI 这堂课，企业越早补越划算",
       "cardTitle": "AI 这堂课，企业越早补越划算",

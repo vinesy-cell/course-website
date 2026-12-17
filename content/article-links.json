@@ -1,6 +1,6 @@
 {
   "note": "公众号原文链接登记表。键为“发布日期|栏目”，网站在生成文章库时优先使用这里的链接；没有登记的条目，如果有站内原稿就做站内全文。补链接只改这个文件，再跑 npm run articles:generate。",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "links": {
     "2026-12-12|活动与现场|聚力国产化·同芯向未来": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486134&idx=1&sn=46c698aa9b69df2f7b6cb241449ce1c7&chksm=f4c974b8c3befdaedde5d4e95fe86eafec4cd718c1d8fde92f9eba533d93074bd780c104154a",
     "2026-12-09|AI进产业": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
@@ -151,6 +151,7 @@
     "2026-08-26|产业园下半场|企业真正的困难，为什么总是在搬走以后才被园区知道？": "https://mp.weixin.qq.com/s/FwGkcm1ApVTiLrrXoE315A",
     "2026-10-10|活动与现场|当智力成为基础设施，我们该担心什么？": "https://mp.weixin.qq.com/s/Jx77_rWa8FK2CE1xKYRyaw",
     "2026-09-13|活动与现场|30 天搭好，此后它每天自己出报": "https://mp.weixin.qq.com/s/AFKA8M8MrPP1D1fld_BtfQ",
-    "2026-09-06|活动与现场|AI，正在进入真实的企业": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg"
+    "2026-09-06|活动与现场|AI，正在进入真实的企业": "https://mp.weixin.qq.com/s/6-Qh8RNOvmh0KcnrLNpGfg",
+    "2026-12-16|产业园下半场": "https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg"
   }
 }

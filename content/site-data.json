@@ -699,6 +699,15 @@
     "intro": "产业园下半场、AI进产业、城市产业笔记、OPC与学习转型四条线持续写，活动与现场记录判断长出来的过程。",
     "items": [
       {
+        "title": "园区降租，为什么换不来出租率了？",
+        "href": "https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg",
+        "category": "产业园下半场",
+        "date": "2026-12-16",
+        "excerpt": "2026 年前三季度，全国园区净吸纳 99 万平方米，创五年新高；可四个一线城市租金全跌，20 只产园 REITs 的出租率 80.56%，比 2022 年峰值低了近 9 个点。上海成交六成是搬家——你多签一家，隔壁就少一家。降价能抢来隔壁的租户，抢不来新增需求，还会把资产估值一起打下去。这一轮，比的不是谁降得起，是谁留得住。",
+        "urlLabel": "公众号原文",
+        "image": "/assets/articles/park-2026-12-16.webp"
+      },
+      {
         "title": "AI 这堂课，企业越早补越划算",
         "href": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
         "category": "AI进产业",
@@ -742,15 +751,6 @@
         "excerpt": "AI 工具从试验走向正式使用，不能以「做出来了」或「有人打开」作为留用依据；企业需要同时确认它是否减少原有工作、谁负责长期维护，以及停用时如何完成业务交接。",
         "urlLabel": "公众号原文",
         "image": "/assets/articles/ai-2026-11-11.webp"
-      },
-      {
-        "title": "中国企业到越南，真正要重建的是什么？",
-        "href": "https://mp.weixin.qq.com/s/xlq9XpPON_7klivNyzBs3Q",
-        "category": "城市产业笔记",
-        "date": "2026-11-04",
-        "excerpt": "出海不只是把设备、厂房和成本搬到海外，而是在当地重建规则、关系与组织三层协同能力；商会和园区是必要但不充分的两套基础设施。",
-        "urlLabel": "公众号原文",
-        "image": "/assets/articles/city-2026-11-04.webp"
       }
     ],
     "channels": [
@@ -767,8 +767,8 @@
         "value": "凯总聊产城"
       }
     ],
-    "note": "从 85 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 0 篇可站内阅读。",
-    "total": 85
+    "note": "从 86 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 0 篇可站内阅读。",
+    "total": 86
   },
   "contact": {
     "index": "12",

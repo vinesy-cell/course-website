@@ -103,7 +103,7 @@ def header_html(current: str, zh: str) -> str:
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     nav = "".join(links)
     return f'''<header class="knowledge-header">
-<a class="knowledge-brand" href="/en/"><span><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>MICANG AI · Max LI's Notebook</a>
+<a class="mc-brand" href="/en/" aria-label="MICANG AI home"><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /><span class="mc-brand-copy"><strong>MICANG AI</strong><small>Max LI's Notebook</small></span></a>
 <nav aria-label="Knowledge pages">{nav}</nav>
 <a class="lang-switch" href="{zh}" hreflang="zh-CN" lang="zh-CN">中文</a>
 </header>'''
@@ -373,15 +373,15 @@ def scan() -> None:
 
 
 ARTICLES_META = {
-    "title": "Article library: 85 published essays | Max LI's Notebook",
-    "description": "Eighty-five published essays from Max LI's Notebook, organised into four long-running columns: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
-    "og_title": "Article library: 85 published essays",
+    "title": "Article library: 86 published essays | Max LI's Notebook",
+    "description": "Eighty-six published essays from Max LI's Notebook, organised into four long-running columns: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
+    "og_title": "Article library: 86 published essays",
     "og_description": "Four long-running columns, newest first. Every card opens the original essay on WeChat.",
     "type": "website",
 }
 
 ART_CATS = [
-    ("park", "01", "The Second Half of Parks", "34",
+    ("park", "01", "The Second Half of Parks", "35",
      "Space, promotion, services and the operating P&amp;L. What a park really needs is the ability to catch a company&#8217;s problem and turn service into a product.", "#0b5cab"),
     ("ai", "02", "AI Enters Industry", "26",
      "Division of labour, accountability, tool governance and organisational capability once AI reaches real business. Not tool lists &#8212; deployment judgments.", "#e85d00"),
@@ -442,7 +442,7 @@ def build_articles() -> None:
 
     zh_items = json.loads((ROOT / "content" / "articles.json").read_text(encoding="utf-8"))["items"]
     en_items = json.loads((MAPS / "articles.json").read_text(encoding="utf-8"))
-    assert len(en_items) == len(zh_items) == 85, (len(en_items), len(zh_items))
+    assert len(en_items) == len(zh_items) == 86, (len(en_items), len(zh_items))
 
     cat_buttons = "".join(
         f'<button class="articles-cat" type="button" data-filter="{cid}" style="--cat:{color}">\n'
@@ -453,7 +453,7 @@ def build_articles() -> None:
         f'</button>'
         for cid, index, name, count, desc, color in ART_CATS
     )
-    filters = '<button class="articles-filter is-active" type="button" data-filter="all">All <span>85</span></button>' + "".join(
+    filters = '<button class="articles-filter is-active" type="button" data-filter="all">All <span>86</span></button>' + "".join(
         f'<button class="articles-filter" type="button" data-filter="{cid}">{name} <span>{count}</span></button>'
         for cid, _, name, count, _, _ in ART_CATS
     )
@@ -501,15 +501,15 @@ def build_articles() -> None:
         "url": "https://lkaiopc.com/en/articles/",
         "inLanguage": "en",
         "isPartOf": {"@id": "https://lkaiopc.com/#website"},
-        "mainEntity": {"@type": "ItemList", "numberOfItems": 85, "itemListElement": ld_items},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": 86, "itemListElement": ld_items},
     }
 
     body = f'''<body>
 {header_html("articles", "/articles/")}
 <main class="articles-main">
-<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">Max LI's Notebook &#183; Article library</p><h1>Write the problem deep,<br /><span>keep the judgment.</span></h1><p class="articles-deck">Long essays already published in &#8220;Max LI's Notebook&#8221;, kept in four long-running columns instead of chasing volume. Every card opens the original on WeChat &#8212; this page is an index, not a reprint.</p><div class="articles-stats"><div><strong>85</strong><span>published essays</span></div><div><strong>04</strong><span>long-running columns</span></div><div><strong>85</strong><span>WeChat originals</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>threads,<br />still writing.</span></div></div></section>
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">Max LI's Notebook &#183; Article library</p><h1>Write the problem deep,<br /><span>keep the judgment.</span></h1><p class="articles-deck">Long essays already published in &#8220;Max LI's Notebook&#8221;, kept in four long-running columns instead of chasing volume. Every card opens the original on WeChat &#8212; this page is an index, not a reprint.</p><div class="articles-stats"><div><strong>86</strong><span>published essays</span></div><div><strong>04</strong><span>long-running columns</span></div><div><strong>86</strong><span>WeChat originals</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>threads,<br />still writing.</span></div></div></section>
 <section class="articles-categories" aria-label="Article columns">{cat_buttons}</section>
-<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="Filter by column">{filters}</div><label class="articles-search"><span class="sr-only">Search articles</span><input id="article-search" type="search" placeholder="Search titles, summaries or columns" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">Showing 85 articles</p><p>Newest first &#183; every card opens the original on WeChat</p></div><div class="articles-grid">{"".join(cards)}</div><p class="articles-empty" hidden>No matching articles. Try another keyword.</p></section>
+<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="Filter by column">{filters}</div><label class="articles-search"><span class="sr-only">Search articles</span><input id="article-search" type="search" placeholder="Search titles, summaries or columns" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">Showing 86 articles</p><p>Newest first &#183; every card opens the original on WeChat</p></div><div class="articles-grid">{"".join(cards)}</div><p class="articles-empty" hidden>No matching articles. Try another keyword.</p></section>
 <section class="articles-note"><p><strong>Reading note</strong>Every essay first appeared on the WeChat account &#8220;Max LI's Notebook&#8221;. This site only indexes them; the published version is authoritative.</p><a href="/en/#contact">Bring a real question and talk <span aria-hidden="true">\u2192</span></a></section>
 </main>
 {FOOTER}
@@ -536,6 +536,7 @@ def build_articles() -> None:
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="../../knowledge.css" />
+<link rel="stylesheet" href="/assets/brand/brand.css" />
 <link rel="stylesheet" href="../../articles/articles.css" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 '''
