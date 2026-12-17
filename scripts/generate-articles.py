@@ -2023,9 +2023,10 @@ def header_html(prefix: str, current: str = "articles") -> str:
         for key, label, href in links
     )
     return (
-        f'<header class="knowledge-header"><a class="knowledge-brand" href="{prefix}index.html">'
-        f'<span><img src="{prefix}assets/brand/micang-mark.png" alt="" width="180" height="170" /></span>'
-        f'MICANG AI · 李凯思考笔记</a><nav aria-label="知识页导航">{nav}</nav>'
+        f'<header class="knowledge-header"><a class="mc-brand" href="{prefix}" aria-label="MICANG AI 首页">'
+        f'<img src="{prefix}assets/brand/micang-mark.png" alt="" width="180" height="170" />'
+        f'<span class="mc-brand-copy"><strong>MICANG AI</strong><small>李凯思考笔记</small></span></a>'
+        f'<nav aria-label="知识页导航">{nav}</nav>'
         '<a class="lang-switch" href="/en/articles/" hreflang="en" lang="en">EN</a></header>'
     )
 
@@ -2322,7 +2323,7 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/articles/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章库", "description": description, "url": f"{SITE_URL}/articles/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="./articles.css"></head>
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="./articles.css"></head>
 <body class="articles-page">
 {header_html("../")}
 <main class="articles-main">
@@ -2434,7 +2435,7 @@ def scene_hub_html(items: list[dict]) -> str:
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/scenes/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "活动与现场", "description": description, "url": f"{SITE_URL}/scenes/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../articles/articles.css"></head>
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="../articles/articles.css"></head>
 <body class="articles-page scene-page">
 {header_html("../", "scenes")}
 <main class="articles-main">
@@ -2501,7 +2502,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{attr(image_url)}"><meta property="og:image:width" content="1680"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{attr(image_url)}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../articles.css"></head>
+<link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}
 <main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内只做索引，正文以公众号发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
