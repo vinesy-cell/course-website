@@ -2321,8 +2321,8 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <title>文章库｜{total} 篇公开文章 · 李凯思考笔记</title><link rel="canonical" href="{SITE_URL}/articles/"><meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="文章库｜{total} 篇公开文章">
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/articles/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章库", "description": description, "url": f"{SITE_URL}/articles/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章库", "description": description, "url": f"{SITE_URL}/articles/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
 <link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="./articles.css"></head>
 <body class="articles-page">
 {header_html("../")}
@@ -2433,8 +2433,8 @@ def scene_hub_html(items: list[dict]) -> str:
 <title>活动与现场｜{total} 条记录 · 李凯思考笔记</title><link rel="canonical" href="{SITE_URL}/scenes/"><meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="活动与现场｜{total} 条记录">
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/scenes/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "活动与现场", "description": description, "url": f"{SITE_URL}/scenes/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "活动与现场", "description": description, "url": f"{SITE_URL}/scenes/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
 <link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="../articles/articles.css"></head>
 <body class="articles-page scene-page">
 {header_html("../", "scenes")}
@@ -2500,8 +2500,8 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <meta name="description" content="{attr(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <title>{esc(title)}</title><link rel="canonical" href="{canonical}"><meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{attr(image_url)}"><meta property="og:image:width" content="1680"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{attr(image_url)}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#002a56" />
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}

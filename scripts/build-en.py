@@ -533,8 +533,8 @@ def build_articles() -> None:
 <meta property="og:description" content="{ARTICLES_META["og_description"]}" />
 <meta property="og:url" content="https://lkaiopc.com/en/articles/" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 <link rel="stylesheet" href="../../knowledge.css" />
 <link rel="stylesheet" href="/assets/brand/brand.css" />
 <link rel="stylesheet" href="../../articles/articles.css" />
