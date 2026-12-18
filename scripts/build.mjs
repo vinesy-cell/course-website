@@ -43,6 +43,12 @@ function injectIcpLicense() {
   if (!icp) return;
 
   const badge = `<span class="footer-icp">ICP备案号：<a data-icp href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${icp}</a></span>`;
+  const police = String((siteData.footer && siteData.footer.police) || "").trim();
+  const policeCode = String((siteData.footer && siteData.footer.policeCode) || "").trim();
+  const policeBadge = police && policeCode
+    ? `<span class="footer-police"><a data-police href="https://beian.mps.gov.cn/#/query/webSearch?code=${policeCode}" target="_blank" rel="noreferrer"><img src="/beian-icon.png" alt="" width="16" height="16">${police}</a></span>`
+    : "";
+  const badges = policeBadge ? `${badge}\n          ${policeBadge}` : badge;
   const htmlFiles = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -62,16 +68,16 @@ function injectIcpLicense() {
     if (html.includes('data-footer-email')) {
       next = html.replace(
         /(<a class="footer-email" data-footer-email href=""><\/a>)/,
-        `$1\n          ${badge}`
+        `$1\n          ${badges}`
       );
     }
     if (next === html) {
-      next = html.replace(/(\s*)<\/footer>/g, (match, space) => `${space}${badge}${space}</footer>`);
+      next = html.replace(/(\s*)<\/footer>/g, (match, space) => `${space}${badges}${space}</footer>`);
     }
     if (next !== html) {
       fs.writeFileSync(file, next, "utf8");
       touched += 1;
     }
   }
-  console.log(`备案号已注入 ${touched} 个页面：${icp}`);
+  console.log(`备案号已注入 ${touched} 个页面：${icp}${police ? ` / ${police}` : ""}`);
 }
