@@ -165,9 +165,9 @@ def localise_head(head: str, meta: dict, canonical: str, zh: str, mapping: dict 
     head = re.sub(r'<meta\s+name="description"[\s\S]*?>', f'<meta name="description" content="{meta["description"]}">', head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*"[^>]*>',
                   f'<link rel="canonical" href="{canonical}" />\n    '
-                  f'<link rel="alternate" hreflang="zh-CN" href="https://lkaiopc.com{zh}" />\n    '
+                  f'<link rel="alternate" hreflang="zh-CN" href="https://micangai.com{zh}" />\n    '
                   f'<link rel="alternate" hreflang="en" href="{canonical}" />\n    '
-                  f'<link rel="alternate" hreflang="x-default" href="https://lkaiopc.com{zh}" />', head)
+                  f'<link rel="alternate" hreflang="x-default" href="https://micangai.com{zh}" />', head)
     head = re.sub(r'<meta property="og:locale" content="zh_CN"\s*/>', '<meta property="og:locale" content="en_US">', head)
     head = re.sub(r'<meta property="og:title"[\s\S]*?>', f'<meta property="og:title" content="{meta["og_title"]}" />', head)
     head = re.sub(r'<meta property="og:description"[\s\S]*?>', f'<meta property="og:description" content="{meta["og_description"]}" />', head)
@@ -177,7 +177,7 @@ def localise_head(head: str, meta: dict, canonical: str, zh: str, mapping: dict 
     head = head.replace('"name": "李凯",\n        "alternateName": "Max LI"', '"name": "Max LI",\n        "alternateName": "Li Kai"')
     head = head.replace('"name": "李凯"', '"name": "Max LI"')
     head = head.replace('"alternateName": "Max LI"', '"alternateName": "Li Kai"')
-    head = head.replace('"url": "https://lkaiopc.com/', '"url": "' + canonical.rsplit("/", 2)[0] + "/")
+    head = head.replace('"url": "https://micangai.com/', '"url": "' + canonical.rsplit("/", 2)[0] + "/")
     if mapping:
         head = apply_map(head, {k: v for k, v in mapping.items() if "description" in k or "knows" in k})
     head = rewrite_links(head, base, zh)
@@ -207,7 +207,7 @@ def build_page(key: str, cfg: dict) -> None:
     body = re.sub(r'<footer class="knowledge-footer">[\s\S]*?</footer>', FOOTER, body)
 
     meta = cfg["meta"]
-    canonical = f'https://lkaiopc.com/en/{cfg["out"].replace("index.html", "")}'
+    canonical = f'https://micangai.com/en/{cfg["out"].replace("index.html", "")}'
     head = localise_head(head, meta, canonical, cfg["zh"], mapping, base)
 
     out_file = EN / cfg["out"]
@@ -299,9 +299,9 @@ def build_faq() -> None:
     body = re.sub(r'<header class="knowledge-header">[\s\S]*?</header>', header_html("faq", "/faq/"), body)
     body = re.sub(r'<footer class="knowledge-footer">[\s\S]*?</footer>', FOOTER, body)
 
-    head = localise_head(head, FAQ_META, "https://lkaiopc.com/en/faq/", "/faq/", None, "/faq")
+    head = localise_head(head, FAQ_META, "https://micangai.com/en/faq/", "/faq/", None, "/faq")
     head = head.replace('"name":"企业 AI 应用问答中心"', '"name":"Enterprise AI Q&A"')
-    head = head.replace('"url":"https://lkaiopc.com/faq/"', '"url":"https://lkaiopc.com/en/faq/"')
+    head = head.replace('"url":"https://micangai.com/faq/"', '"url":"https://micangai.com/en/faq/"')
     head = re.sub(r'"description":"[^"]*"', lambda m: '"description":' + json.dumps(FAQ_META["description"], ensure_ascii=False), head, count=1)
     head = head.replace('"name":"李凯"', '"name":"Max LI"')
 
@@ -498,9 +498,9 @@ def build_articles() -> None:
         "@type": "CollectionPage",
         "name": "Article library",
         "description": ARTICLES_META["description"],
-        "url": "https://lkaiopc.com/en/articles/",
+        "url": "https://micangai.com/en/articles/",
         "inLanguage": "en",
-        "isPartOf": {"@id": "https://lkaiopc.com/#website"},
+        "isPartOf": {"@id": "https://micangai.com/#website"},
         "mainEntity": {"@type": "ItemList", "numberOfItems": 86, "itemListElement": ld_items},
     }
 
@@ -522,16 +522,16 @@ def build_articles() -> None:
 <meta name="description" content="{ARTICLES_META["description"]}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>{ARTICLES_META["title"]}</title>
-<link rel="canonical" href="https://lkaiopc.com/en/articles/" />
-<link rel="alternate" hreflang="zh-CN" href="https://lkaiopc.com/articles/" />
-<link rel="alternate" hreflang="en" href="https://lkaiopc.com/en/articles/" />
-<link rel="alternate" hreflang="x-default" href="https://lkaiopc.com/articles/" />
+<link rel="canonical" href="https://micangai.com/en/articles/" />
+<link rel="alternate" hreflang="zh-CN" href="https://micangai.com/articles/" />
+<link rel="alternate" hreflang="en" href="https://micangai.com/en/articles/" />
+<link rel="alternate" hreflang="x-default" href="https://micangai.com/articles/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="MICANG AI" />
 <meta property="og:title" content="{ARTICLES_META["og_title"]}" />
 <meta property="og:description" content="{ARTICLES_META["og_description"]}" />
-<meta property="og:url" content="https://lkaiopc.com/en/articles/" />
+<meta property="og:url" content="https://micangai.com/en/articles/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
@@ -590,17 +590,17 @@ def build_podcast_player() -> None:
         "name": "Kai on Industry and Cities",
         "alternateName": "Max LI's Notebook · Kai on Industry and Cities",
         "description": "An audio series on industry, cities and AI, part of Max LI's Notebook: the second half of industrial parks, AI entering industry, city industry notes, and OPC and learning.",
-        "url": "https://lkaiopc.com/en/podcast/",
+        "url": "https://micangai.com/en/podcast/",
         "inLanguage": "en",
         "numberOfEpisodes": 62,
-        "author": {"@type": "Person", "@id": "https://lkaiopc.com/#li-kai", "name": "Max LI"},
+        "author": {"@type": "Person", "@id": "https://micangai.com/#li-kai", "name": "Max LI"},
         "partOfSeries": {"@type": "CreativeWorkSeries", "name": "Max LI's Notebook"},
         "sameAs": ["https://www.ximalaya.com/album/119665578"],
-        "isPartOf": {"@id": "https://lkaiopc.com/#website"},
+        "isPartOf": {"@id": "https://micangai.com/#website"},
     }
     head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
                   '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", head, count=1)
-    head = localise_head(head, PODCAST_META, "https://lkaiopc.com/en/podcast/", "/podcast/", None, "/podcast")
+    head = localise_head(head, PODCAST_META, "https://micangai.com/en/podcast/", "/podcast/", None, "/podcast")
     head = head.replace('<html lang="zh-CN">', '<html lang="en">')
 
     out = EN / "podcast/index.html"

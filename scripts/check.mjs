@@ -322,14 +322,14 @@ for (const item of articleItems.filter((item) => item.local)) {
 }
 const sitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "utf8");
 for (const loc of [
-  "https://lkaiopc.com/",
-  "https://lkaiopc.com/about/",
-  "https://lkaiopc.com/faq/",
-  "https://lkaiopc.com/cases/",
-  "https://lkaiopc.com/research/external-operating-system/",
-  "https://lkaiopc.com/research/operating-pnl/",
-  "https://lkaiopc.com/articles/",
-    "https://lkaiopc.com/podcast/",
+  "https://micangai.com/",
+  "https://micangai.com/about/",
+  "https://micangai.com/faq/",
+  "https://micangai.com/cases/",
+  "https://micangai.com/research/external-operating-system/",
+  "https://micangai.com/research/operating-pnl/",
+  "https://micangai.com/articles/",
+    "https://micangai.com/podcast/",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     console.error(`站点地图缺少：${loc}`);
@@ -341,7 +341,7 @@ if ((sitemap.match(/<loc>/g) || []).length !== 17 + localArticleCount) {
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
-  if (!sitemap.includes(`https://lkaiopc.com${item.path}`)) {
+  if (!sitemap.includes(`https://micangai.com${item.path}`)) {
     console.error(`站点地图缺少文章页：${item.path}`);
     process.exit(1);
   }
@@ -462,7 +462,7 @@ if (enArticleCount !== articleTotal) {
 }
 
 const enSitemap = fs.readFileSync(path.join(projectRoot, "dist", "sitemap.xml"), "utf8");
-const enSitemapCount = (enSitemap.match(/https:\/\/lkaiopc\.com\/en\//g) || []).length;
+const enSitemapCount = (enSitemap.match(/https:\/\/micangai\.com\/en\//g) || []).length;
 if (enSitemapCount < 8) {
   console.error(`sitemap 缺少英文页：${enSitemapCount} 条`);
   process.exit(1);
