@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "version": "20261212-park13",
   "decks": [
     {
       "slug": "park-scene-first-order-linping",
-      "version": "20261219-park8",
+      "version": "20261222-park9",
       "title": "AI＋科创园区：从场景开放到服务升级 @ 临平区小创园区联盟",
       "subtitle": "杭州市临平区小创园区联盟一届七次理事会暨一届四次会员大会 · 15 分钟主题分享",
       "category": "园区分享",
       "date": "2026-12-23",
       "description": "从场景开放到服务升级：园区服务产品化、杭州三张清单、从清单到首单的五步路径。",
-      "slides": 8,
+      "slides": 9,
       "cover": "decks/park-scene-first-order-linping/cover.webp",
       "status": "待开讲",
       "dateNote": "12 月 23 日（周三）下午",
-      "htmlPreview": "decks/park-scene-first-order-linping/html-preview/?v=20261219-park8",
-      "htmlPreviewLabel": "HTML 版（8 页）",
+      "htmlPreview": "decks/park-scene-first-order-linping/html-preview/?v=20261222-park9",
+      "htmlPreviewLabel": "HTML 版（9 页）",
       "htmlPreviewNote": "文字可改 · 电脑手机都能翻页",
       "primary": "html"
     },
