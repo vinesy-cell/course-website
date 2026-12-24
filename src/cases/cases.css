@@ -639,3 +639,34 @@
     max-width: 240px;
   }
 }
+
+/* 餐饮社群：日报与周报成品展示 */
+.case-shots--reports .case-shots-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  border-color: #dcd8f4;
+  background: linear-gradient(180deg, #f7f5ff 0%, #f4f8fd 100%);
+}
+
+.case-shots--reports .case-shot img {
+  width: auto;
+  max-width: 100%;
+  height: 480px;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(43, 36, 120, 0.16), 0 2px 6px rgba(0, 42, 86, 0.08);
+}
+
+.case-shots--reports .case-shot:last-child img {
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .case-shots--reports .case-shot img {
+    height: auto;
+    width: 100%;
+    max-width: 270px;
+  }
+}
