@@ -654,6 +654,21 @@
   font-weight: 650;
 }
 
+.article-body p.article-em {
+  margin: 30px 0 8px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--orange);
+  color: var(--blue-800);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.75;
+}
+
+.article-body p.article-em strong {
+  font-weight: inherit;
+}
+
 .article-body a {
   color: var(--blue-700);
 }
@@ -914,6 +929,10 @@
 
   .article-body p {
     font-size: 15.5px;
+  }
+
+  .article-body p.article-em {
+    font-size: 16.5px;
   }
 
   .article-source {

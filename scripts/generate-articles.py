@@ -1852,17 +1852,25 @@ def extract_body(text: str) -> str:
     # 少数归档把 Meta 放在正文开头（如 2026-09-27 三个人的小工厂），
     # 先整段剥掉，否则下面的截断规则会把正文直接切空。
     body = re.sub(r"^##\s*Meta\s*$[\s\S]*?(?=^##\s)", "", body, count=1, flags=re.M)
-    body = re.sub(r"^#\s+.*?\n", "", body, count=1)
+    body = body.replace("<!-- ARTICLE_START -->", "").replace("<!-- ARTICLE_END -->", "")
+    body = body.lstrip("\n")
+    body = re.sub(r"^#\s+[^\n]*\n", "", body, count=1)
     body = re.sub(r"^\s*\*\*\s*——[^\n]*\*\*\s*\n+", "", body, count=1)
     body = re.sub(r"^\s*\*\*\s*一句话概括[：:][^\n]*\*\*\s*\n+", "", body, count=1)
     body = re.sub(r"^——[^\n]*\n+", "", body, count=1)
     cut = re.search(
-        r"^##\s*(?:发布前核验清单|标题备选|朋友圈转发语|发布排期|编审与来源说明|资料说明|配图说明|Meta|发布信息|一句话判断|原稿与差异|备注|合作入口)\b.*$",
+        r"^##\s*(?:发布前核验清单|标题备选|朋友圈转发语|发布排期|编审与来源说明|资料说明|配图说明|Meta|发布信息|一句话判断|原稿与差异|备注|合作入口|图片|[^\n]*核验说明).*$",
         body,
         re.M,
     )
     if cut:
         body = body[: cut.start()]
+    # 个别归档把正文整段粘了两遍（2026-05-27 / 2026-05-29），去掉重复的一半
+    parts = [p for p in re.split(r"\n\s*\n", body) if p.strip()]
+    if len(parts) >= 4 and len(parts) % 2 == 0:
+        half = len(parts) // 2
+        if re.sub(r"\s+", "", "".join(parts[:half])) == re.sub(r"\s+", "", "".join(parts[half:])):
+            body = "\n\n".join(parts[:half])
     return body.strip()
 
 
@@ -1880,6 +1888,8 @@ def inline_md(text: str) -> str:
     text = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(1).split("/")[-1], text)
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = text.replace("**", "")
+    text = re.sub(r"(?<!\*)\*(?!\*)([^*\n]+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", text)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(
         r"\[([^\]]+)\]\((https?://[^)]+)\)",
@@ -1910,6 +1920,15 @@ def render_table(rows: list[str]) -> str:
     return f"<table><thead><tr>{head_html}</tr></thead><tbody>{body_html}</tbody></table>"
 
 
+def is_plain_heading(line: str) -> bool:
+    """没有加粗也没有 # 的纯文字小标题，如「一、……」「结语」。"""
+    if len(line) > 50:
+        return False
+    if re.match(r"^[一二三四五六七八九十]+、", line):
+        return True
+    return bool(re.match(r"^(?:结语|写在最后)[：:]?$", line))
+
+
 def markdown_to_html(markdown: str) -> str:
     lines = markdown.replace("\r\n", "\n").split("\n")
     out: list[str] = []
@@ -1923,6 +1942,15 @@ def markdown_to_html(markdown: str) -> str:
             i += 1
             continue
         if line.startswith("!["):
+            i += 1
+            continue
+        bold_line = re.match(r"^\*\*([^*]+)\*\*$", line)
+        if bold_line and len(line) <= 120:
+            title = bold_line.group(1).strip()
+            if re.match(r"^(?:[一二三四五六七八九十]+[、.．]|（[一二三四五六七八九十]+）|\d+[、.．])", title):
+                out.append(f"<h2>{inline_md(title)}</h2>")
+            else:
+                out.append(f'<p class="article-em">{inline_md(line)}</p>')
             i += 1
             continue
         if re.match(r"^\*[^*].*\*$", line) and len(line) < 180:
@@ -1945,6 +1973,11 @@ def markdown_to_html(markdown: str) -> str:
         if heading:
             level = min(3, len(heading.group(1)))
             out.append(f"<h{level}>{inline_md(heading.group(2).strip())}</h{level}>")
+            i += 1
+            continue
+
+        if is_plain_heading(line):
+            out.append(f"<h2>{inline_md(re.sub(r'[：:]$', '', line))}</h2>")
             i += 1
             continue
 
@@ -1991,7 +2024,14 @@ def markdown_to_html(markdown: str) -> str:
         while i < len(lines):
             nxt = lines[i]
             s = nxt.strip()
-            if not s or s.startswith(("#", "|", "![", "```", ">")) or re.match(r"^\s*[-*+]\s+", nxt) or re.match(r"^\s*\d+\.\s+", nxt):
+            if (
+                not s
+                or s.startswith(("#", "|", "![", "```", ">"))
+                or re.match(r"^\s*[-*+]\s+", nxt)
+                or re.match(r"^\s*\d+\.\s+", nxt)
+                or (re.match(r"^\*\*[^*]+\*\*$", s) and len(s) <= 120)
+                or is_plain_heading(s)
+            ):
                 break
             paragraph.append(nxt)
             i += 1
