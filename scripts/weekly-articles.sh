@@ -57,7 +57,7 @@ if ! npm run check >"$CHECK_LOG" 2>&1; then
   exit 5
 fi
 
-git add content/articles.json content/site-data.json src/articles src/assets/articles
+git add content/articles.json content/site-data.json content/article-bodies.json public/sitemap.xml src/articles src/assets/articles
 if git diff --cached --quiet; then
   echo "NO_UPDATE: 生成后没有可提交的变化。"
   exit 0
