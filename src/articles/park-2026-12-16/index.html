@@ -61,7 +61,7 @@
 <h2>九、明年比的，是谁留得住企业</h2>
 <p>降价是最后一张牌，不是第一张。明年园区之间的差别，可能不在谁降得起，在谁留得住。你们园区今年降了几次价，又留下了几家企业？</p>
 <h2>写在最后</h2>
-<p>如果你手上也有一栋这样的楼，可以把情况说说。不一定谈合作，先把账算清楚；也可以聊聊 AI 在园区里，先从哪一步插进去。</p></div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · 2026-12-16</p><a href="https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg" target="_blank" rel="noopener">查看公众号原文 <span aria-hidden="true">↗</span></a></div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页"><a class="article-adjacent" href="../ai-2026-12-09/"><span>下一篇 · 2026-12-09</span><strong>AI 这堂课，企业越早补越划算</strong></a></nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">01 · 产业园下半场</p><strong>园区从空间转向经营能力</strong><p>空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。</p><ul class="aside-links"><li><a href="../">全部文章<span>86</span></a></li><li><a href="../#park">产业园下半场<span>35</span></a></li><li><a href="../#ai">AI进产业<span>26</span></a></li><li><a href="../#city">城市产业笔记<span>18</span></a></li><li><a href="../#opc">OPC与学习转型<span>7</span></a></li></ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<p>如果你手上也有一栋这样的楼，可以把情况说说。不一定谈合作，先把账算清楚；也可以聊聊 AI 在园区里，先从哪一步插进去。</p></div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · 2026-12-16</p><a href="https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg" target="_blank" rel="noopener">查看公众号原文 <span aria-hidden="true">↗</span></a></div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="https://micangai.com/articles/park-2026-12-16/">复制文章链接</button></div></div><section class="article-related" aria-label="同栏目推荐"><h2 class="article-related-title">同栏目继续看</h2><div class="article-related-list"><a class="article-related-item" href="../park-2026-10-21/"><span>2026-10-21</span><strong>学张江，谁来承担“还没成功”的那些年（下篇）</strong></a><a class="article-related-item" href="../park-2026-10-07/"><span>2026-10-07</span><strong>空间都租出去了，园区为什么反而没有未来？</strong></a><a class="article-related-item" href="../park-2026-09-27/"><span>2026-09-27</span><strong>三个人的小工厂，为什么能接住大厂做不起的订单？园区也该想明白这件事</strong></a></div></section><nav class="article-adjacent-nav" aria-label="文章翻页"><a class="article-adjacent" href="../ai-2026-12-09/"><span>下一篇 · 2026-12-09</span><strong>AI 这堂课，企业越早补越划算</strong></a></nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">01 · 产业园下半场</p><strong>园区从空间转向经营能力</strong><p>空间、招商、服务与运营损益表。园区真正要补的，是把企业问题接住、把服务做成产品的能力。</p><ul class="aside-links"><li><a href="../">全部文章<span>86</span></a></li><li><a href="../#park">产业园下半场<span>35</span></a></li><li><a href="../#ai">AI进产业<span>26</span></a></li><li><a href="../#city">城市产业笔记<span>18</span></a></li><li><a href="../#opc">OPC与学习转型<span>7</span></a></li></ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 <footer class="knowledge-footer"><span>© 2026 MICANG AI · 李凯思考笔记</span><span><a href="../../articles/">文章库</a> · <a href="../../about/">关于李凯</a></span></footer>
 <script>
 (function () {
@@ -98,6 +98,39 @@
       node.appendChild(span);
       if (index < compact.length - 1) node.appendChild(document.createElement('wbr'));
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.article-copy-btn');
+  if (!btn) return;
+  var url = btn.getAttribute('data-copy-url') || location.href;
+  function done() {
+    var old = btn.textContent;
+    btn.textContent = '已复制';
+    btn.classList.add('is-copied');
+    setTimeout(function () {
+      btn.textContent = old;
+      btn.classList.remove('is-copied');
+    }, 1600);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
   });
 })();
 </script>

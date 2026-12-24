@@ -83,6 +83,40 @@ ARTICLE_TITLE_SCRIPT = r"""<script>
 })();
 </script>"""
 
+COPY_LINK_SCRIPT = r"""<script>
+(function () {
+  var btn = document.querySelector('.article-copy-btn');
+  if (!btn) return;
+  var url = btn.getAttribute('data-copy-url') || location.href;
+  function done() {
+    var old = btn.textContent;
+    btn.textContent = '已复制';
+    btn.classList.add('is-copied');
+    setTimeout(function () {
+      btn.textContent = old;
+      btn.classList.remove('is-copied');
+    }, 1600);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>"""
+
 CATEGORY_ORDER = ["产业园下半场", "AI进产业", "城市产业笔记", "OPC与学习转型", "活动与现场"]
 COLUMN_ALIASES = {"AI 进产业": "AI进产业"}
 
@@ -2579,6 +2613,19 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     subtitle_html = esc(item.get("subtitle", ""))
     if len(item.get("subtitle", "")) > 26 and "，" in subtitle_html:
         subtitle_html = subtitle_html.replace("，", "，<br>", 1)
+    related_items = [x for x in items if x["categoryId"] == item["categoryId"] and x["slug"] != item["slug"]][:3]
+    related_links = []
+    for r in related_items:
+        r_href = f'../{r["slug"]}/' if r["local"] else r["external"]
+        r_target = "" if r["local"] else ' target="_blank" rel="noopener"'
+        related_links.append(
+            f'<a class="article-related-item" href="{attr(r_href)}"{r_target}><span>{esc(r["date"])}</span><strong>{esc(r.get("cardTitle", r["title"]))}</strong></a>'
+        )
+    related_html = (
+        '<section class="article-related" aria-label="同栏目推荐"><h2 class="article-related-title">同栏目继续看</h2>'
+        f'<div class="article-related-list">{"".join(related_links)}</div></section>'
+        if related_links else ""
+    )
     cover_html = (
         f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="" width="1680" height="720" decoding="async" /></figure>'
         if item.get("image")
@@ -2594,9 +2641,10 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="{canonical}">复制文章链接</button></div></div>{related_html}<nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
+{COPY_LINK_SCRIPT}
 </body></html>'''
 
 
