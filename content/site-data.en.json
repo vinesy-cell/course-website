@@ -4,7 +4,7 @@
     "brand": "MICANG AI",
     "company": "Hangzhou Xiahe Micang Cultural & Creative Co., Ltd.",
     "title": "Max LI | Putting AI into the real work · MICANG AI",
-    "description": "Max LI is an AI enterprise-application practitioner from the Zhejiang University community, founder of MICANG AI and the writer behind Max LI's Notebook, a publication of thinking notes on industry, cities and AI. Zhejiang University MBA, former vice president of Xinxiang Group, with 20 years in industrial real estate, park operations and organisational management. His work focuses on where AI actually lands: investment promotion, park operations, enterprise services and how teams work.",
+    "description": "Max LI is an AI enterprise-application practitioner from the Zhejiang University community, founder of MICANG AI and the writer behind Max LI's Notebook, a publication of thinking notes on industry, cities and AI. Zhejiang University MBA, former vice president of Xinxiang Group, with 20+ years in industrial real estate, park operations and organisational management. His work focuses on where AI actually lands: investment promotion, park operations, enterprise services and how teams work.",
     "syncedAt": "2026-12-05T00:00:00.000Z",
     "publicPrices": true
   },
@@ -61,7 +61,7 @@
       "Hello, I'm",
       "Max LI."
     ],
-    "lead": "An AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA, former vice president of Xinxiang Group, 20 years in industrial real estate, park operations and organisational management.",
+    "lead": "An AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA, former vice president of Xinxiang Group, 20+ years in industrial real estate, park operations and organisational management.",
     "description": "What I do is specific: help companies, industrial parks and government platforms choose an AI scenario that is actually worth doing. Not sure where to start? Book a limited 30-minute call and we name the problem. If the team needs a shared language, run a briefing. If you need results, prove one scenario in a 30-day closed-loop pilot, then turn the method into processes and templates the team keeps using. Decide first; buy systems later.",
     "primaryCta": {
       "label": "Message me on WeChat",
@@ -83,11 +83,11 @@
       "Former vice president, Xinxiang Group",
       "500+ enterprise and industry clients",
       "Hangzhou · remote or on-site",
-      "20 years in parks and industry"
+      "20+ years in industrial real estate, park operations and organisational management"
     ],
     "stats": [
       {
-        "value": "20",
+        "value": "20+",
         "unit": "years",
         "label": "Industrial real estate, park operations and organisational management"
       },
@@ -214,10 +214,10 @@
     "index": "03",
     "label": "The numbers",
     "title": "These numbers come from real projects and real rooms.",
-    "intro": "The first four reflect twenty years of project appraisal, investment promotion, government-enterprise work and organisational management. The last two come from sessions delivered one room at a time, online and offline.",
+    "intro": "The first four reflect 20+ years of project appraisal, investment promotion, government-enterprise work and organisational management. The last two come from sessions delivered one room at a time, online and offline.",
     "items": [
       {
-        "value": "20",
+        "value": "20+",
         "unit": "years",
         "label": "Industrial real estate, park operations and organisational management"
       },
@@ -736,7 +736,7 @@
       {
         "no": "01",
         "title": "Industry floor",
-        "description": "20 years in industrial real estate, park operations and organisational management, from project appraisal and promotion to government-enterprise work."
+        "description": "Industrial real estate and on-site park operations, from project appraisal and promotion to government-enterprise work."
       },
       {
         "no": "02",

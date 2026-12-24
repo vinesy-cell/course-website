@@ -35,9 +35,9 @@ PAGES = {
         "zh": "/about/",
         "meta": {
             "title": "About Max LI | AI enterprise-application practitioner · MICANG AI",
-            "description": "Max LI, an AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA, former vice president of Xinxiang Group, 20 years in industrial real estate, park operations and organisational management.",
+            "description": "Max LI, an AI enterprise-application practitioner from the Zhejiang University community. Zhejiang University MBA, former vice president of Xinxiang Group, 20+ years in industrial real estate, park operations and organisational management.",
             "og_title": "About Max LI | AI enterprise-application practitioner",
-            "og_description": "Zhejiang University MBA, former vice president of Xinxiang Group. Twenty years of park and organisational work, now focused on where AI lands in industry.",
+            "og_description": "Zhejiang University MBA, former vice president of Xinxiang Group. 20+ years in industrial real estate, park operations and organisational management, now focused on AI inside real industry scenarios.",
             "type": "profile",
         },
     },
@@ -179,7 +179,7 @@ def localise_head(head: str, meta: dict, canonical: str, zh: str, mapping: dict 
     head = head.replace('"alternateName": "Max LI"', '"alternateName": "Li Kai"')
     head = head.replace('"url": "https://micangai.com/', '"url": "' + canonical.rsplit("/", 2)[0] + "/")
     if mapping:
-        head = apply_map(head, {k: v for k, v in mapping.items() if "description" in k or "knows" in k})
+        head = apply_map(head, mapping)
     head = rewrite_links(head, base, zh)
     return head
 

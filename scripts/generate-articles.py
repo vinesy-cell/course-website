@@ -2587,7 +2587,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
         "alternateName": "Max LI",
         "url": f"{SITE_URL}/about/",
         "jobTitle": "浙大系 AI 企业应用实践专家",
-        "description": "MICANG AI 创始人，浙江大学 MBA，20 年产业地产园区运营与组织管理经验，聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
+        "description": "MICANG AI 创始人，浙江大学 MBA，20 多年产业地产、园区运营与组织管理经验，聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
         "knowsAbout": ["AI 企业培训", "AI 企业内训", "园区运营", "产业招商", "产业地产", "组织协同"],
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "浙江大学 MBA"},
     }
