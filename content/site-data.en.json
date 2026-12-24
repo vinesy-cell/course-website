@@ -507,9 +507,9 @@
         "no": "CASE 02",
         "tag": "Education product",
         "title": "Word Agents: an 8-week reading programme inside a mini app",
-        "client": "A reading-aloud product for primary school children, 56 daily sessions across 8 weeks.",
-        "summary": "Speech recognition, character-level feedback, comprehension questions and weekly reports form one learning loop. Validate first, iterate second.",
-        "result": "v1.0.0 in beta, 8-week loop",
+        "client": "A reading-aloud mini app for primary school children, 56 daily sessions across 8 weeks. Live since 16 December 2026.",
+        "summary": "Speech recognition, character-level feedback, comprehension questions and weekly reports form one learning loop, joined by multiple child accounts, pet rewards and payment.",
+        "result": "Live since 16 December 2026",
         "href": "./cases/#word-agent",
         "featured": true,
         "titleLines": [
