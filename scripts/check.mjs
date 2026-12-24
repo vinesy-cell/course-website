@@ -337,8 +337,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 18 + localArticleCount) {
-  console.error(`站点地图应有 ${18 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 19 + localArticleCount) {
+  console.error(`站点地图应有 ${19 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {

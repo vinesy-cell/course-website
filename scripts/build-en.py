@@ -29,6 +29,18 @@ NAV = [
 ]
 
 PAGES = {
+    "ai-training": {
+        "src": "ai-training/index.html",
+        "out": "ai-training/index.html",
+        "zh": "/ai-training/",
+        "meta": {
+            "title": "AI Enterprise Training | In-house Sessions · Diagnostics · Workshops · MICANG AI",
+            "description": "AI enterprise training and deployment for companies, parks and government platforms in Hangzhou and the Yangtze River Delta: keynotes, in-house sessions, scenario diagnostics, action workshops and 30–90 days of embedded advisory. Led by Max LI, Zhejiang University MBA, 20+ years in industrial real estate, park operations and organisational management, 500+ clients, 50+ sessions.",
+            "og_title": "AI enterprise training: putting AI into real work",
+            "og_description": "From one briefing to a 30-day closed loop: four service lines matched to four kinds of blockers.",
+            "type": "website",
+        },
+    },
     "about": {
         "src": "about/index.html",
         "out": "about/index.html",

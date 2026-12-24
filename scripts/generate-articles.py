@@ -2802,6 +2802,7 @@ def main() -> None:
         (f"{SITE_URL}/en/research/external-operating-system/", "monthly", "0.8"),
         (f"{SITE_URL}/en/research/operating-pnl/", "monthly", "0.8"),
         (f"{SITE_URL}/en/articles/", "daily", "0.9"),
+        (f"{SITE_URL}/en/ai-training/", "monthly", "0.9"),
         (f"{SITE_URL}/en/podcast/", "weekly", "0.8"),
     ]
     sitemap_lines = [
