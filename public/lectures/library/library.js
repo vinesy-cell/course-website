@@ -35,7 +35,7 @@
   function deckStatus(deck) {
     var status = deck.status || "";
     if (status === "待开讲" && deck.date && String(deck.date).slice(0, 10) < todayStr()) {
-      return "已讲完";
+      return "";
     }
     return status;
   }
