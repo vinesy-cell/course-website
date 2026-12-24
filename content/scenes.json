@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "活动与现场",
-    "description": "李凯思考笔记的 144 条活动与现场记录。",
+    "description": "李凯思考笔记的 145 条活动与现场记录。",
     "updated": "2026-12-24",
-    "count": 144
+    "count": 145
   },
   "categories": [
     {
@@ -13,10 +13,27 @@
       "short": "在会议、走访和现场里留下的判断",
       "description": "活动、走访、随笔与日常贴图。不是正式长文，是判断在真实现场里长出来的过程。",
       "color": "#5b4a8a",
-      "count": 144
+      "count": 145
     }
   ],
   "items": [
+    {
+      "title": "场景开放的最后一公里，在园区！",
+      "cardTitle": "场景开放的最后一公里，在园区！",
+      "subtitle": "",
+      "date": "2026-12-24",
+      "category": "活动与现场",
+      "categoryId": "scene",
+      "summary": "12 月 23 日下午在临平，参加了临平区小创园区联盟一届四次会员大会。非常感谢联盟的邀请，让我做此次大会的主题分享。也见到了很多老朋友，聊得很尽兴。 这次大会的主题是「拥抱 AI，共筑新生态」。我把我的主要观点浓缩一下在这里和大家分享： 园区靠收租「吃饭」越来越难。房租在降，出租率也在降，物业费不一定收得上。",
+      "path": "https://mp.weixin.qq.com/s/fqp_TQa84sidHVViUmZI0w",
+      "external": "https://mp.weixin.qq.com/s/fqp_TQa84sidHVViUmZI0w",
+      "local": false,
+      "slug": "",
+      "reading": null,
+      "imageKey": "scene-2026-12-24",
+      "image": "/assets/articles/scene-2026-12-24.webp",
+      "linkType": "wechat"
+    },
     {
       "title": "聚力国产化·同芯向未来",
       "cardTitle": "聚力国产化·同芯向未来",

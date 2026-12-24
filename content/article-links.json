@@ -1,7 +1,8 @@
 {
   "note": "公众号原文链接登记表。键为“发布日期|栏目”，网站在生成文章库时优先使用这里的链接；没有登记的条目，如果有站内原稿就做站内全文。补链接只改这个文件，再跑 npm run articles:generate。",
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "links": {
+    "2026-12-24|活动与现场|场景开放的最后一公里，在园区！": "https://mp.weixin.qq.com/s/fqp_TQa84sidHVViUmZI0w",
     "2026-12-12|活动与现场|聚力国产化·同芯向未来": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486134&idx=1&sn=46c698aa9b69df2f7b6cb241449ce1c7&chksm=f4c974b8c3befdaedde5d4e95fe86eafec4cd718c1d8fde92f9eba533d93074bd780c104154a",
     "2026-12-09|AI进产业": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
     "2026-12-02|城市产业笔记": "https://mp.weixin.qq.com/s/SZ2skLmXO8kMVGOpp92fbw",
