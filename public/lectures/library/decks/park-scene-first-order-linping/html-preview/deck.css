@@ -287,3 +287,30 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .slide, .deck-stage { transition: none; }
 }
+
+.slide-table {
+  position: absolute;
+  display: grid;
+  background: #FFFFFF;
+}
+.slide-table .cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 13.33px;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 23.36px;
+  line-height: 1.0;
+  color: #1F2937;
+}
+.slide-table .cell.center { align-items: center; text-align: center; }
+.slide-table .cell.head {
+  background: #003F88;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 25.02px;
+}
+.slide-table .cell.label { background: #EEF4FB; color: #003F88; font-weight: 700; }
+.slide-table .cell p { margin: 0; }
