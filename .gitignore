@@ -7,6 +7,7 @@ dist/
 .robot-service.log
 .publish.log
 .last-sync.json
+.push-state/
 tmp/
 00_历史与备份/
 
