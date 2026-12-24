@@ -1648,6 +1648,36 @@ def norm(value: str) -> str:
     return re.sub(r"[\s“”\"‘’'（）()《》〈〉：:，,。.！!？?、·\-—_/\\]", "", value).lower()
 
 
+# 站内正文来源表：键为“发布日期|栏目|标题”，补齐 LOCAL_DRAFTS 没覆盖的文章，也避开同日同栏目撞键。
+BODIES_FILE = ROOT / "content" / "article-bodies.json"
+
+
+def load_article_bodies() -> dict[tuple[str, str, str], str]:
+    if not BODIES_FILE.exists():
+        return {}
+    data = json.loads(BODIES_FILE.read_text(encoding="utf-8"))
+    out: dict[tuple[str, str, str], str] = {}
+    for key, rel in (data.get("bodies") or {}).items():
+        parts = [part.strip() for part in key.split("|")]
+        if len(parts) != 3 or not isinstance(rel, str) or not rel:
+            continue
+        out[(parts[0], canonical_column(parts[1]), norm(parts[2]))] = rel
+    return out
+
+
+ARTICLE_BODIES = load_article_bodies()
+
+
+def resolve_body_path(rel: str) -> Path:
+    """普通条目相对公众号归档目录；vault: 开头的条目相对 MaxNote 根目录。"""
+    if rel.startswith("vault:"):
+        for parent in [MAXNOTE, *MAXNOTE.parents]:
+            if parent.name == "MAXNOTE":
+                return parent / rel[6:]
+        return MAXNOTE.parents[4] / rel[6:]
+    return MAXNOTE / rel
+
+
 def article_image_key(item: dict) -> str:
     if item.get("imageKey"):
         return str(item["imageKey"])
@@ -2150,21 +2180,27 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
     rows.sort(key=lambda row: (row["date"], CATEGORY_ORDER.index(row["column"])), reverse=True)
 
     items = []
+    used_slugs: set[str] = set()
     for row in rows:
         column = row["column"]
         if column not in CATEGORY_META:
             continue
         meta = CATEGORY_META[column]
         key = (row["date"], column)
-        draft_rel = LOCAL_DRAFTS.get(key)
+        draft_rel = ARTICLE_BODIES.get((row["date"], column, norm(row["title"]))) or LOCAL_DRAFTS.get(key)
         local = False
         body_md = ""
         body_html = ""
         reading = None
         if draft_rel:
-            draft = MAXNOTE / draft_rel
+            draft = resolve_body_path(draft_rel)
             if draft.exists():
-                body_md = extract_body(draft.read_text(encoding="utf-8"))
+                try:
+                    draft_text = draft.read_text(encoding="utf-8")
+                except OSError as exc:
+                    print(f"unreadable draft: {draft} ({exc})")
+                    draft_text = ""
+                body_md = extract_body(draft_text)
                 body_html = markdown_to_html(body_md)
                 if len(re.sub(r"<[^>]+>", "", body_html)) > 700:
                     local = True
@@ -2178,14 +2214,20 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
         for (odate, ocolumn, otitle), olink in TITLE_LINK_OVERRIDES.items():
             if odate == row["date"] and ocolumn == column and row["title"].startswith(otitle):
                 override = olink
-        if override:
-            local = False
-            reading = None
+        # 有站内正文就生成站内页，override 保留作「查看公众号原文」的外链，不再把站内页顶掉。
 
         url = override or row.get("url", "")
         link_type = row.get("link_type", "wechat")
         if local:
-            slug = f"{meta['id']}-{row['date']}"
+            # 同日同栏目会有多篇（如 2026-08-26 两篇），优先用已登记配图 key 里的后缀区分 slug。
+            slug = str(row.get("image_key") or "").strip() or IMAGE_KEY_OVERRIDES.get(spaced_title(row["title"]), "")
+            if not slug:
+                slug = f"{meta['id']}-{row['date']}"
+            base, n = slug, 2
+            while slug in used_slugs:
+                slug = f"{base}-{n}"
+                n += 1
+            used_slugs.add(slug)
             path = f"/articles/{slug}/"
         elif link_type == "image":
             slug = ""
@@ -2327,10 +2369,10 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <body class="articles-page">
 {header_html("../")}
 <main class="articles-main">
-<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的长文，按四个长期栏目整理，不追热点堆量。每篇都直接跳到公众号原文。会议、走访和日常贴图另放在<a href="../scenes/">活动与现场</a>。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{external_count}</strong><span>篇公众号原文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
+<section class="articles-hero"><div class="articles-hero-inner"><div><p class="articles-kicker">李凯思考笔记 · 文章库</p><h1>把问题写深，<br><span>把判断留下来。</span></h1><p class="articles-deck">这里收录「李凯思考笔记」已经公开发表的长文，按四个长期栏目整理，不追热点堆量。站内直接读全文，文末附公众号原文。会议、走访和日常贴图另放在<a href="../scenes/">活动与现场</a>。</p><div class="articles-stats"><div><strong>{total}</strong><span>篇公开文章</span></div><div><strong>04</strong><span>个长期栏目</span></div><div><strong>{local_count}</strong><span>篇站内全文</span></div></div></div><div class="articles-hero-mark"><strong>04</strong><span>条线，<br>持续写。</span></div></div></section>
 <section class="articles-categories" aria-label="文章栏目">{cat_cards}</section>
-<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · 全部跳转公众号原文</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
-<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」，站内只做索引，正文以公众号发布版为准。活动现场另有一页：<a href="../scenes/">活动与现场</a>。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
+<section class="articles-library" id="library"><div class="articles-toolbar"><div class="articles-filters" role="group" aria-label="按栏目筛选">{filters}</div><label class="articles-search"><span class="sr-only">搜索文章</span><input id="article-search" type="search" placeholder="搜标题、摘要或栏目" autocomplete="off" /></label></div><div class="articles-list-head"><p class="articles-count" aria-live="polite">显示 {total} 篇</p><p>按发布时间倒序 · {local_count} 篇可站内阅读</p></div><div class="articles-grid">{cards}</div><p class="articles-empty" hidden>没有找到匹配的文章，换一个关键词试试。</p></section>
+<section class="articles-note"><p><strong>阅读说明</strong>所有文章首发于公众号「李凯思考笔记」，站内全文按发布前原稿整理，文末附公众号原文链接。活动现场另有一页：<a href="../scenes/">活动与现场</a>。</p><a href="../index.html#contact">带着一个真实问题来聊 <span aria-hidden="true">→</span></a></section>
 </main>
 {footer_html("../")}
 <script>
@@ -2505,7 +2547,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内只做索引，正文以公众号发布版为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p></div><nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
 </body></html>'''

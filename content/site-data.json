@@ -700,56 +700,56 @@
     "items": [
       {
         "title": "园区降租，为什么换不来出租率了？",
-        "href": "https://mp.weixin.qq.com/s/S9UA4cWLR5-TbGR9vbMmkg",
+        "href": "./articles/park-2026-12-16/",
         "category": "产业园下半场",
         "date": "2026-12-16",
         "excerpt": "2026 年前三季度，全国园区净吸纳 99 万平方米，创五年新高；可四个一线城市租金全跌，20 只产园 REITs 的出租率 80.56%，比 2022 年峰值低了近 9 个点。上海成交六成是搬家——你多签一家，隔壁就少一家。降价能抢来隔壁的租户，抢不来新增需求，还会把资产估值一起打下去。这一轮，比的不是谁降得起，是谁留得住。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/park-2026-12-16.webp"
       },
       {
         "title": "AI 这堂课，企业越早补越划算",
-        "href": "https://mp.weixin.qq.com/s/trjaYksLN7TsCgETOagbAg",
+        "href": "./articles/ai-2026-12-09/",
         "category": "AI进产业",
         "date": "2026-12-09",
         "excerpt": "AI 工具越来越便宜，多数企业却还用不起来——卡住的不是工具，是没人把 AI 翻译进自己的业务。先让关键岗位会用、拿小闭环清单替采购排雷，再决定买什么。工具越便宜，会用的人越值钱。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/ai-2026-12-09.webp"
       },
       {
         "title": "十五五第一年城市招商的底牌换了",
-        "href": "https://mp.weixin.qq.com/s/SZ2skLmXO8kMVGOpp92fbw",
+        "href": "./articles/city-2026-12-02/",
         "category": "城市产业笔记",
         "date": "2026-12-02",
         "excerpt": "抢一个总部，地方能拿到这家企业所得税的十分之一；抢一个独立法人，拿全部。这套算法在十五五要改了：往后按营收、薪酬、资产来分，三样都搬不走。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/city-2026-12-02.webp"
       },
       {
         "title": "中国企业做熟的那些事，能不能成为下一批 AI 出口产品？",
-        "href": "https://mp.weixin.qq.com/s?__biz=MzcwNzIyNjQ2NQ==&mid=2247486052&idx=1&sn=7088637e6bad95fb4ad8fc2550e5ba5c&chksm=f4c9746ac3befd7ccf1a02f6cb600b0fc041fecc53330e4d1e5968fc7f3084bcfb5007f336b0#wechat_redirect",
+        "href": "./articles/ai-2026-11-25/",
         "category": "AI进产业",
         "date": "2026-11-25",
         "excerpt": "模型越来越容易获得，应用出海更考验行业经验的可复制程度、本地交付成本，以及客户关系由谁掌握。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/ai-2026-11-25.webp"
       },
       {
         "title": "FDE 做到最后，为什么还得把本事留在企业里？",
-        "href": "https://mp.weixin.qq.com/s/CIUTYLf5W_6SBghgjifGjQ",
+        "href": "./articles/ai-2026-11-18/",
         "category": "AI进产业",
         "date": "2026-11-18",
         "excerpt": "外部 FDE 可以长期提供技术支持，但企业需要在真实项目里培养能讲清业务问题、组织试验并判断结果的骨干，使这套本事留在内部而不只留在顾问手里。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/ai-2026-11-18.webp"
       },
       {
         "title": "AI 工具陆续上线，谁来决定哪些应当退出？",
-        "href": "https://mp.weixin.qq.com/s/LUtJYLMS3pYBzDvVtxOmIw",
+        "href": "./articles/ai-2026-11-11/",
         "category": "AI进产业",
         "date": "2026-11-11",
         "excerpt": "AI 工具从试验走向正式使用，不能以「做出来了」或「有人打开」作为留用依据；企业需要同时确认它是否减少原有工作、谁负责长期维护，以及停用时如何完成业务交接。",
-        "urlLabel": "公众号原文",
+        "urlLabel": "站内阅读",
         "image": "/assets/articles/ai-2026-11-11.webp"
       }
     ],
@@ -767,7 +767,7 @@
         "value": "凯总聊产城"
       }
     ],
-    "note": "从 86 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 0 篇可站内阅读。",
+    "note": "从 86 篇公开文章里选最新 6 篇；完整目录已按五个栏目整理，其中 86 篇可站内阅读。",
     "total": 86
   },
   "contact": {

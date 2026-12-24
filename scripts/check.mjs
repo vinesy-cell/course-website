@@ -185,7 +185,7 @@ if (casePage.includes("case-disclaimer") || casePage.includes("case-source")) {
 const articleItems = articlesData.items || [];
 const articleTotal = articleItems.length;
 const localArticleCount = articleItems.filter((item) => item.local).length;
-const externalArticleCount = articleTotal - localArticleCount;
+const externalArticleCount = articleItems.filter((item) => /^https:\/\//.test(item.external || "")).length;
 if (articlesData.meta?.count !== articleTotal || articleTotal < 55) {
   console.error(`文章库数量异常：应有 55 篇以上，实际 ${articleTotal} 篇`);
   process.exit(1);
@@ -206,7 +206,7 @@ for (const category of articlesData.categories || []) {
   }
 }
 if (localArticleCount > 0) {
-  console.log(`站内阅读 ${localArticleCount} 篇（归档里没有公众号原文链接）`);
+  console.log(`站内全文 ${localArticleCount} 篇，带公众号原文链接 ${externalArticleCount} 篇`);
 }
 if (externalArticleCount < 1) {
   console.error("公众号原文链接数量异常");
@@ -226,7 +226,7 @@ for (const item of articleItems) {
     process.exit(1);
   }
   if (item.local) {
-    if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(item.slug)) {
+    if (!/^\/articles\/[a-z0-9-]+\/$/.test(item.path) || !/^[a-z]+-\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+)?$/.test(item.slug)) {
       console.error(`站内文章路径不合法：${item.path}`);
       process.exit(1);
     }
