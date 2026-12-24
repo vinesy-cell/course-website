@@ -812,6 +812,10 @@
         "href": "./about/"
       },
       {
+        "label": "AI 企业培训",
+        "href": "./ai-training/"
+      },
+      {
         "label": "文章库",
         "href": "./articles/"
       },

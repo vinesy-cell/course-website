@@ -329,6 +329,7 @@ for (const loc of [
   "https://micangai.com/research/external-operating-system/",
   "https://micangai.com/research/operating-pnl/",
   "https://micangai.com/articles/",
+  "https://micangai.com/ai-training/",
     "https://micangai.com/podcast/",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
@@ -336,8 +337,8 @@ for (const loc of [
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 17 + localArticleCount) {
-  console.error(`站点地图应有 ${17 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 18 + localArticleCount) {
+  console.error(`站点地图应有 ${18 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {

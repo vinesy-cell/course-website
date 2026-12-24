@@ -2672,6 +2672,7 @@ def main() -> None:
         (f"{SITE_URL}/research/external-operating-system/", "monthly", "0.8"),
         (f"{SITE_URL}/research/operating-pnl/", "monthly", "0.8"),
         (f"{SITE_URL}/articles/", "daily", "0.9"),
+        (f"{SITE_URL}/ai-training/", "monthly", "0.9"),
         (f"{SITE_URL}/scenes/", "daily", "0.8"),
         (f"{SITE_URL}/podcast/", "weekly", "0.8"),
     ]
