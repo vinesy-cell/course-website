@@ -2394,7 +2394,7 @@ def card_html(item: dict, index: int) -> str:
     media = ""
     if item.get("image"):
         media = (
-            f'<div class="article-card-media"><img src="{attr(item["image"])}" alt="" '
+            f'<div class="article-card-media"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" '
             'width="1680" height="720" loading="lazy" decoding="async" /></div>'
         )
     return f'''<a class="article-card article-card--{kind}" href="{attr(href)}"{target} data-category="{attr(item["categoryId"])}" data-search="{attr(search.lower())}" data-index="{index}">
@@ -2446,7 +2446,7 @@ def hub_html(items: list[dict], categories: list[dict]) -> str:
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/articles/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章库", "description": description, "url": f"{SITE_URL}/articles/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="./articles.css?v=20261224"></head>
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="./articles.css?v=20261224b"></head>
 <body class="articles-page">
 {header_html("../")}
 <main class="articles-main">
@@ -2558,7 +2558,7 @@ def scene_hub_html(items: list[dict]) -> str:
 <meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{SITE_URL}/scenes/"><meta property="og:image" content="{SITE_URL}/assets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/assets/og-cover.jpg">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "活动与现场", "description": description, "url": f"{SITE_URL}/scenes/", "isPartOf": {"@id": f"{SITE_URL}/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items_ld)]}}, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="../articles/articles.css?v=20261224"></head>
+<link rel="stylesheet" href="../knowledge.css"><link rel="stylesheet" href="../assets/brand/brand.css"><link rel="stylesheet" href="../articles/articles.css?v=20261224b"></head>
 <body class="articles-page scene-page">
 {header_html("../", "scenes")}
 <main class="articles-main">
@@ -2580,6 +2580,17 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     description = clean_summary(item["summary"], 150)
     image_url = f"{SITE_URL}{item['image']}" if item.get("image") else f"{SITE_URL}/assets/og-cover.jpg"
     title = f"{item['title']}｜{item['category']} · 李凯思考笔记"
+    author_person = {
+        "@type": "Person",
+        "@id": f"{SITE_URL}/about/#li-kai",
+        "name": "李凯",
+        "alternateName": "Max LI",
+        "url": f"{SITE_URL}/about/",
+        "jobTitle": "浙大系 AI 企业应用实践专家",
+        "description": "MICANG AI 创始人，浙江大学 MBA，20 年产业地产、园区运营与组织管理经验，聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
+        "knowsAbout": ["AI 企业培训", "AI 企业内训", "园区运营", "产业招商", "产业地产", "组织协同"],
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "浙江大学 MBA"},
+    }
     ld = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -2588,9 +2599,20 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
         "datePublished": item["date"],
         "dateModified": item["date"],
         "articleSection": item["category"],
+        "about": f"{item['category']}｜{item['title']}",
+        "keywords": f"{item['category']},李凯,Max LI,MICANG AI,AI 企业应用,AI 企业培训",
         "image": [image_url],
-        "author": {"@type": "Person", "name": "李凯", "url": f"{SITE_URL}/about/"},
+        "author": author_person,
         "publisher": {"@type": "Organization", "name": "MICANG AI", "url": SITE_URL},
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE_URL},
+                {"@type": "ListItem", "position": 2, "name": "文章", "item": f"{SITE_URL}/articles/"},
+                {"@type": "ListItem", "position": 3, "name": item["category"], "item": f"{SITE_URL}/articles/#{item['categoryId']}"},
+                {"@type": "ListItem", "position": 4, "name": item["title"], "item": canonical},
+            ],
+        },
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "isPartOf": {"@id": f"{SITE_URL}/#website"},
     }
@@ -2627,7 +2649,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
         if related_links else ""
     )
     cover_html = (
-        f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="" width="1680" height="720" decoding="async" /></figure>'
+        f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" width="1680" height="720" decoding="async" /></figure>'
         if item.get("image")
         else ""
     )
@@ -2638,10 +2660,10 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="MICANG AI"><meta property="og:title" content="{attr(item["title"])}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{attr(image_url)}"><meta property="og:image:width" content="1680"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{attr(image_url)}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" /><link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="64x64" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" /><meta name="theme-color" content="#002a56" />
-<link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css?v=20261224"></head>
+<link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css?v=20261224b"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline">李凯 · 李凯思考笔记</p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="{canonical}">复制文章链接</button></div></div>{related_html}<nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline"><span class="article-byline-author">李凯 · MICANG AI 创始人，浙大 MBA，AI 企业应用实践专家</span><span class="article-byline-source">李凯思考笔记 · {esc(item["date"])}</span></p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="{canonical}">复制文章链接</button></div></div>{related_html}<nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
 {COPY_LINK_SCRIPT}

@@ -591,6 +591,14 @@
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+.article-byline-author {
+  display: block;
+  color: var(--muted);
+}
+.article-byline-source {
+  display: block;
 }
 
 .article-cover {
