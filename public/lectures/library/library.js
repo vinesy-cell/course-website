@@ -25,6 +25,21 @@
     return String(value).slice(0, 10).replace(/-/g, ".");
   }
 
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    return d.getFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (day.length < 2 ? "0" + day : day);
+  }
+
+  function deckStatus(deck) {
+    var status = deck.status || "";
+    if (status === "待开讲" && deck.date && String(deck.date).slice(0, 10) < todayStr()) {
+      return "已讲完";
+    }
+    return status;
+  }
+
   function splitTitle(value) {
     var text = String(value || "");
     var index = text.lastIndexOf(" @ ");
@@ -52,8 +67,9 @@
     var client = parts.client
       ? '<p class="deck-client">@ ' + escapeHtml(parts.client) + "</p>"
       : "";
-    var status = deck.status
-      ? '<span class="deck-status">' + escapeHtml(deck.status) + "</span>"
+    var statusText = deckStatus(deck);
+    var status = statusText
+      ? '<span class="deck-status">' + escapeHtml(statusText) + "</span>"
       : "";
     var dateNote = deck.dateNote
       ? '<p class="deck-note">' + escapeHtml(deck.dateNote) + "</p>"
