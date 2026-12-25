@@ -2135,7 +2135,7 @@ def header_html(prefix: str, current: str = "articles") -> str:
     )
     return (
         f'<header class="knowledge-header"><a class="mc-brand" href="{prefix}" aria-label="MICANG AI 首页">'
-        f'<img src="{prefix}assets/brand/micang-mark.png" alt="" width="180" height="170" />'
+        f'<img src="{prefix}assets/brand/micang-mark.png" alt="MICANG AI" width="180" height="170" />'
         f'<span class="mc-brand-copy"><strong>MICANG AI</strong><small>李凯思考笔记</small></span></a>'
         f'<nav aria-label="知识页导航">{nav}</nav>'
         '<a class="lang-switch" href="/en/articles/" hreflang="en" lang="en">EN</a></header>'
@@ -2649,7 +2649,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
         if related_links else ""
     )
     cover_html = (
-        f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" width="1680" height="720" decoding="async" /></figure>'
+        f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" width="1680" height="720" fetchpriority="high" decoding="async" /></figure>'
         if item.get("image")
         else ""
     )

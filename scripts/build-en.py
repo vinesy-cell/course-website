@@ -115,7 +115,7 @@ def header_html(current: str, zh: str) -> str:
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     nav = "".join(links)
     return f'''<header class="knowledge-header">
-<a class="mc-brand" href="/en/" aria-label="MICANG AI home"><img src="/assets/brand/micang-mark.png" alt="" width="180" height="170" /><span class="mc-brand-copy"><strong>MICANG AI</strong><small>Max LI's Notebook</small></span></a>
+<a class="mc-brand" href="/en/" aria-label="MICANG AI home"><img src="/assets/brand/micang-mark.png" alt="MICANG AI" width="180" height="170" /><span class="mc-brand-copy"><strong>MICANG AI</strong><small>Max LI's Notebook</small></span></a>
 <nav aria-label="Knowledge pages">{nav}</nav>
 <a class="lang-switch" href="{zh}" hreflang="zh-CN" lang="zh-CN">中文</a>
 </header>'''
