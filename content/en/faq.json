@@ -1,7 +1,7 @@
 {
   "kicker": "FAQ · ENTERPRISE AI, ANSWERED",
   "title": "100 questions,<br /><span>answered directly.</span>",
-  "deck": "These come from real conversations in training rooms, diagnostics, closed-loop pilots and park projects. They are grouped in the order a decision is usually made, with no detours. Where an answer is a judgment rather than a commitment, it says so.",
+  "deck": "These come from real conversations in AI training, in-house sessions, AI workshops and park digital-transformation projects, as well as diagnostics and closed-loop pilots. They are grouped in the order a decision is usually made, with no detours. Where an answer is a judgment rather than a commitment, it says so.",
   "stats": [
     [
       "100",
@@ -30,7 +30,7 @@
       "items": [
         [
           "Should I book training first, or a diagnostic?",
-          "If neither is clear, take a 30-minute call first, at no charge. If the team has no shared language for what AI can do and where to start, book the 3-hour briefing. If the business problem is already specific and only the breakdown is unclear, go straight to a diagnostic."
+          "If neither is clear, take a 30-minute call first, at no charge. If the team has no shared language for what AI can do and where to start, book a 3-hour AI training or in-house AI session. If the business problem is already specific and only the breakdown is unclear, go straight to a diagnostic."
         ],
         [
           "What can a 3-hour briefing actually settle?",
@@ -171,7 +171,7 @@
       "items": [
         [
           "Is the training a fixed syllabus?",
-          "No. Content is adjusted after pre-session interviews to fit the business, roles, baseline and compliance requirements. The delivery boundary is written down in advance so the scope does not expand on the day."
+          "No. An in-house AI session fits each company; content is adjusted after pre-session interviews to match the business, roles, baseline and compliance requirements. The delivery boundary is written down in advance so the scope does not expand on the day."
         ],
         [
           "What happens before the session?",
@@ -410,7 +410,7 @@
         ],
         [
           "Where should a park start with AI?",
-          "Start with high-frequency, low-risk entry points: policy matching, space and desks, company-needs registration, service progress visibility. Do not start with a big platform."
+          "Park digital transformation starts with high-frequency, low-risk entry points: policy matching, space and desks, company-needs registration, service progress visibility. Do not start with a big platform."
         ],
         [
           "Is the Park Operating P&L a financial statement?",

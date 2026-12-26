@@ -827,6 +827,19 @@
   line-height: 1.5;
 }
 
+.article-related-inline {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted-light);
+  font-size: 14px;
+}
+
+.article-related-inline a {
+  color: var(--blue-800);
+  font-weight: 600;
+}
+
 .article-adjacent-nav {
   display: grid;
   margin-top: 34px;

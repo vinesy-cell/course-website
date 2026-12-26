@@ -2682,6 +2682,19 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
             '<section class="article-related" aria-label="主题相关推荐"><h2 class="article-related-title">相关主题</h2>'
             f'<div class="article-related-list">{"".join(_rel_link(r) for r in related_topic)}</div></section>'
         )
+
+    inline_html = ""
+    if item["local"]:
+        linked_slugs = {r["slug"] for r in related_items + related_topic}
+        inline_cand = [x for x in items if x["local"] and x["slug"] != item["slug"] and x["slug"] not in linked_slugs]
+        inline_cand.sort(key=lambda x: related_score(item, x), reverse=True)
+        if inline_cand and related_score(item, inline_cand[0]) >= 0.08:
+            r = inline_cand[0]
+            inline_html = (
+                '<p class="article-related-inline">延伸阅读：'
+                f'<a href="../{r["slug"]}/">{esc(r.get("cardTitle", r["title"]))}</a></p>'
+            )
+    body_with_inline = item["bodyHtml"] + inline_html
     cover_html = (
         f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" width="1680" height="720" fetchpriority="high" decoding="async" /></figure>'
         if item.get("image")
@@ -2697,7 +2710,7 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
 <link rel="stylesheet" href="../../knowledge.css"><link rel="stylesheet" href="../../assets/brand/brand.css"><link rel="stylesheet" href="../articles.css?v=20261224b"></head>
 <body class="article-page">
 {header_html("../../")}
-<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline"><span class="article-byline-author">李凯 · MICANG AI 创始人，浙大 MBA，AI 企业应用实践专家</span><span class="article-byline-source">李凯思考笔记 · {esc(item["date"])}</span></p>{cover_html}<div class="article-body">{item["bodyHtml"]}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="{canonical}">复制文章链接</button></div></div>{related_html}<nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
+<main class="knowledge-layout article-layout"><article class="knowledge-article article-article"><p class="article-kicker"><span>{esc(item["category"])} · {esc(item["date"])}</span><span>约 {item["reading"]} 分钟</span></p><h1>{esc(item.get("cardTitle", item["title"]))}</h1>{f'<p class="article-subtitle">—— {subtitle_html}</p>' if item.get("subtitle") else ''}<p class="article-deck">{esc(item["summary"])}</p><p class="article-byline"><span class="article-byline-author">李凯 · MICANG AI 创始人，浙大 MBA，AI 企业应用实践专家</span><span class="article-byline-source">李凯思考笔记 · {esc(item["date"])}</span></p>{cover_html}<div class="article-body">{body_with_inline}</div><div class="article-end"><div class="article-source"><p>首发于公众号「李凯思考笔记」 · {esc(item["date"])}</p>{source_note}</div><p class="article-note">站内全文按发布前原稿整理；与公众号发布版如有出入，以原文为准。</p><div class="article-share"><button type="button" class="article-copy-btn" data-copy-url="{canonical}">复制文章链接</button></div></div>{related_html}<nav class="article-adjacent-nav" aria-label="文章翻页">{"".join(adjacent)}</nav><p class="article-back"><a href="../">← 回到文章库</a></p></article><aside class="knowledge-aside article-aside"><p class="aside-label">{cat["index"]} · {esc(item["category"])}</p><strong>{esc(cat["short"])}</strong><p>{esc(cat["description"])}</p><ul class="aside-links"><li><a href="../">全部文章<span>{len(items)}</span></a></li>{category_links}</ul><div class="aside-contact"><p>公众号</p><span>李凯思考笔记</span></div><a href="../../index.html#contact">带着真实问题沟通</a></aside></main>
 {footer_html("../../")}
 {ARTICLE_TITLE_SCRIPT}
 {COPY_LINK_SCRIPT}
