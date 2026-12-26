@@ -2356,6 +2356,32 @@ def build_items(rows: list[dict] | None = None) -> list[dict]:
     return items
 
 
+_RELATED_STOP = set("的了是在和与及或我你他它我们他们这那一个之上下里中为有把被将对从向到说看走好把")
+_RELATED_TOPICS = {
+    "park": ["园区", "产业园", "招商", "开发区", "楼宇", "空间", "运营", "产业地产", "片区", "平台公司", "出租率", "企业服务", "产业服务"],
+    "ai": ["ai", "智能体", "agent", "大模型", "落地", "场景", "提效", "工作流", "办公", "数字化", "转型", "效率", "模型", "工具", "智能", "算力"],
+    "org": ["组织", "团队", "管理", "认知", "学习", "个人", "成长", "项目", "人才", "城市", "区域", "县域"],
+}
+
+
+def _related_grams(text: str) -> set[str]:
+    text = re.sub(r"[^一-龥a-z0-9]", "", (text or "").lower())
+    return {text[i : i + 2] for i in range(len(text) - 1) if text[i] not in _RELATED_STOP and text[i + 1] not in _RELATED_STOP}
+
+
+def _related_topics(text: str) -> set[str]:
+    text = (text or "").lower()
+    return {topic for topic, words in _RELATED_TOPICS.items() if any(w in text for w in words)}
+
+
+def related_score(a: dict, b: dict) -> float:
+    ta, tb = _related_grams(a["title"] + a.get("summary", "")), _related_grams(b["title"] + b.get("summary", ""))
+    jac = len(ta & tb) / len(ta | tb) if ta and tb else 0.0
+    pa, pb = _related_topics(a["title"] + a.get("summary", "")), _related_topics(b["title"] + b.get("summary", ""))
+    topic = len(pa & pb) / len(pa | pb) if pa and pb else 0.0
+    return jac * 0.6 + topic * 0.4
+
+
 def article_json(item: dict) -> dict:
     return {
         "title": item["title"],
@@ -2582,14 +2608,14 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     title = f"{item['title']}｜{item['category']} · 李凯思考笔记"
     author_person = {
         "@type": "Person",
-        "@id": f"{SITE_URL}/about/#li-kai",
+        "@id": f"{SITE_URL}/#li-kai",
         "name": "李凯",
         "alternateName": "Max LI",
         "url": f"{SITE_URL}/about/",
         "jobTitle": "浙大系 AI 企业应用实践专家",
         "description": "MICANG AI 创始人，浙江大学 MBA，20 多年产业地产、园区运营与组织管理经验，聚焦 AI 在产业招商、园区运营、企业服务与组织协同中的落地应用。",
-        "knowsAbout": ["AI 企业培训", "AI 企业内训", "园区运营", "产业招商", "产业地产", "组织协同"],
-        "alumniOf": {"@type": "CollegeOrUniversity", "name": "浙江大学 MBA"},
+        "knowsAbout": ["AI企业应用", "产业园区运营", "产业招商", "政企协同", "组织管理", "FDE式AI场景落地", "企业外部操作系统"],
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "浙江大学"},
     }
     ld = {
         "@context": "https://schema.org",
@@ -2635,19 +2661,27 @@ def article_html(item: dict, items: list[dict], categories: list[dict]) -> str:
     subtitle_html = esc(item.get("subtitle", ""))
     if len(item.get("subtitle", "")) > 26 and "，" in subtitle_html:
         subtitle_html = subtitle_html.replace("，", "，<br>", 1)
-    related_items = [x for x in items if x["categoryId"] == item["categoryId"] and x["slug"] != item["slug"]][:3]
-    related_links = []
-    for r in related_items:
+    def _rel_link(r: dict) -> str:
         r_href = f'../{r["slug"]}/' if r["local"] else r["external"]
         r_target = "" if r["local"] else ' target="_blank" rel="noopener"'
-        related_links.append(
-            f'<a class="article-related-item" href="{attr(r_href)}"{r_target}><span>{esc(r["date"])}</span><strong>{esc(r.get("cardTitle", r["title"]))}</strong></a>'
+        return f'<a class="article-related-item" href="{attr(r_href)}"{r_target}><span>{esc(r["date"])}</span><strong>{esc(r.get("cardTitle", r["title"]))}</strong></a>'
+
+    related_items = [x for x in items if x["categoryId"] == item["categoryId"] and x["slug"] != item["slug"]][:3]
+    cross = [x for x in items if x["categoryId"] != item["categoryId"] and x["slug"] != item["slug"]]
+    cross.sort(key=lambda x: related_score(item, x), reverse=True)
+    related_topic = [x for x in cross[:2] if related_score(item, x) >= 0.08]
+
+    related_html = ""
+    if related_items:
+        related_html += (
+            '<section class="article-related" aria-label="同栏目推荐"><h2 class="article-related-title">同栏目继续看</h2>'
+            f'<div class="article-related-list">{"".join(_rel_link(r) for r in related_items)}</div></section>'
         )
-    related_html = (
-        '<section class="article-related" aria-label="同栏目推荐"><h2 class="article-related-title">同栏目继续看</h2>'
-        f'<div class="article-related-list">{"".join(related_links)}</div></section>'
-        if related_links else ""
-    )
+    if related_topic:
+        related_html += (
+            '<section class="article-related" aria-label="主题相关推荐"><h2 class="article-related-title">相关主题</h2>'
+            f'<div class="article-related-list">{"".join(_rel_link(r) for r in related_topic)}</div></section>'
+        )
     cover_html = (
         f'<figure class="article-cover"><img src="{attr(item["image"])}" alt="{esc(item["title"])}" width="1680" height="720" fetchpriority="high" decoding="async" /></figure>'
         if item.get("image")
