@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://micangai.com/film/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://micangai.com/articles/park-2026-12-16/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>

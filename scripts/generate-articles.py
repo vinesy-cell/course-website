@@ -2839,6 +2839,7 @@ def main() -> None:
         (f"{SITE_URL}/ai-training/", "monthly", "0.9"),
         (f"{SITE_URL}/scenes/", "daily", "0.8"),
         (f"{SITE_URL}/podcast/", "weekly", "0.8"),
+        (f"{SITE_URL}/film/", "monthly", "0.6"),
     ]
     sitemap_urls += [(f"{SITE_URL}{item['path']}", "monthly", "0.7") for item in local_items]
     sitemap_urls += [

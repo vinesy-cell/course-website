@@ -33,6 +33,7 @@ if (fs.existsSync(scenesFile)) {
 fs.writeFileSync(path.join(dist, ".nojekyll"), "", "utf8");
 
 injectIcpLicense();
+injectFaqSchema();
 
 console.log(`网站构建完成：${dist}`);
 
@@ -80,4 +81,43 @@ function injectIcpLicense() {
     }
   }
   console.log(`备案号已注入 ${touched} 个页面：${icp}${police ? ` / ${police}` : ""}`);
+}
+
+// 把 FAQ 页可见的问答同步进 FAQPage 结构化数据，方便搜索引擎与 AI 助手抽取问答对。
+function injectFaqSchema() {
+  const faqFiles = [
+    path.join(dist, "faq", "index.html"),
+    path.join(dist, "en", "faq", "index.html"),
+  ];
+  let touched = 0;
+  let totalQuestions = 0;
+  for (const file of faqFiles) {
+    if (!fs.existsSync(file)) continue;
+    let html = fs.readFileSync(file, "utf8");
+    const blocks = [...html.matchAll(/<details class="qa"[\s\S]*?<\/details>/g)].map((m) => m[0]);
+    const questions = blocks.map((block) => {
+      const q = (block.match(/<span class="qa-q">([\s\S]*?)<\/span>/) || [])[1] || "";
+      const body = (block.match(/<div class="qa-body">([\s\S]*?)<\/div>/) || [])[1] || "";
+      const name = q.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      return { "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } };
+    }).filter((item) => item.name && item.acceptedAnswer.text);
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!ldMatch) continue;
+    let ld;
+    try {
+      ld = JSON.parse(ldMatch[1]);
+    } catch {
+      continue;
+    }
+    if (ld["@type"] !== "FAQPage") continue;
+    ld.mainEntity = questions;
+    totalQuestions += questions.length;
+    const script = `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+    html = html.replace(ldMatch[0], script);
+    fs.writeFileSync(file, html, "utf8");
+    touched += 1;
+  }
+  if (touched) console.log(`FAQ 结构化数据已注入 ${touched} 个页面，共 ${totalQuestions} 组问答`);
 }

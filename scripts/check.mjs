@@ -330,15 +330,16 @@ for (const loc of [
   "https://micangai.com/research/operating-pnl/",
   "https://micangai.com/articles/",
   "https://micangai.com/ai-training/",
-    "https://micangai.com/podcast/",
+  "https://micangai.com/podcast/",
+  "https://micangai.com/film/",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     console.error(`站点地图缺少：${loc}`);
     process.exit(1);
   }
 }
-if ((sitemap.match(/<loc>/g) || []).length !== 19 + localArticleCount) {
-  console.error(`站点地图应有 ${19 + localArticleCount} 个公开 URL`);
+if ((sitemap.match(/<loc>/g) || []).length !== 20 + localArticleCount) {
+  console.error(`站点地图应有 ${20 + localArticleCount} 个公开 URL`);
   process.exit(1);
 }
 for (const item of (articlesData.items || []).filter((item) => item.local)) {
