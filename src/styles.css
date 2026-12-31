@@ -394,6 +394,15 @@ a:hover .arrow,
   transform: scaleX(1);
 }
 
+.site-nav a.nav-zaime-home {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.site-nav a.nav-zaime-home:hover {
+  color: var(--orange-300);
+}
+
 .header-actions {
   display: flex;
   flex: 0 0 auto;
@@ -2765,6 +2774,17 @@ a:hover .arrow,
   }
 }
 
+@media (max-width: 1000px) {
+  .site-nav {
+    gap: 9px;
+  }
+
+  .site-nav a {
+    font-size: 10.5px;
+    letter-spacing: 0.01em;
+  }
+}
+
 @media (max-width: 900px) {
   .container,
   .header-inner {
@@ -2816,6 +2836,11 @@ a:hover .arrow,
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.82);
     font-size: 14px;
+  }
+
+  .mobile-nav nav a.nav-zaime-home {
+    color: var(--orange);
+    font-weight: 800;
   }
 
   .mobile-nav-actions {

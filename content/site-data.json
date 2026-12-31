@@ -56,6 +56,11 @@
     {
       "label": "播客",
       "href": "./podcast/"
+    },
+    {
+      "label": "在呢",
+      "href": "./research/external-operating-system/zaime/",
+      "className": "nav-zaime-home"
     }
   ],
   "hero": {

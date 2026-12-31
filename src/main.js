@@ -94,7 +94,10 @@ function renderNavigation(data) {
   if (!nav || !mobile) return;
 
   const links = data.navigation
-    .map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`)
+    .map((item) => {
+      const className = item.className ? ` class="${escapeHtml(item.className)}"` : "";
+      return `<a href="${escapeHtml(item.href)}"${className}>${escapeHtml(item.label)}</a>`;
+    })
     .join("");
 
   nav.innerHTML = links;
